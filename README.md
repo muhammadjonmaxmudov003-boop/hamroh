@@ -10,7 +10,15 @@ Hamroh — O‘zbekiston yoshlariga chet elda o‘qishga topshirish, viza, hujja
 - **Grantlar** — 17 ta dastur: El-yurt umidi, GKS, KOICA, DAAD, FLEX, Fulbright, Chevening, Erasmus Mundus, Stipendium Hungaricum, Türkiye Bursları, CSC, MEXT, MAECI, Invest Your Talent, DSU, Eiffel, Rossiya kvotasi.
 - **Yordamchi, Hujjatlar, Hamjamiyat, Hamkorlik** bo‘limlari.
 
-## Ishga tushirish
+## Ilovani ochish va o‘rnatish
+**https://muhammadjonmaxmudov003-boop.github.io/hamroh/** — havolani telefonda oching:
+- **Android (Chrome):** «O‘rnatish» tugmasi yoki ⋮ menyusidan «Ilovani o‘rnatish».
+- **iPhone (Safari):** «Ulashish» → «Bosh ekranga qo‘shish».
+- **Kompyuter (Chrome/Edge):** manzil qatoridagi o‘rnatish belgisi.
+
+Yangilanishlar avtomatik keladi — qayta o‘rnatish shart emas. O‘rnatilgan ilova internetsiz ham ochiladi.
+
+## Ishga tushirish (dasturchilar uchun)
 Ilova bitta fayldan iborat: `index.html` ni brauzerda oching. Ma’lumotlar faqat brauzerning o‘zida (localStorage) saqlanadi.
 
 ## Tuzilma
