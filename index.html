@@ -48,14 +48,27 @@ textarea{padding:12px 14px;min-height:120px;resize:vertical}
 <style>
 .top{padding:16px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
-.mark{width:34px;height:34px;border-radius:10px;background:var(--pri);display:grid;place-items:center;flex:none}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden}
 .me{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:var(--pri2);color:var(--link);font-weight:700}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="hmark" viewBox="-50 -50 100 100">
+<rect x="-50" y="-50" width="100" height="100" rx="22" fill="#145B78"/>
+<g transform="translate(-3.8 5.7) scale(1.12)">
+<line x1="-7.00" y1="-32.12" x2="14.32" y2="4.80" stroke="#F1CAA1" stroke-width="11.5" stroke-linecap="round"/>
+<line x1="31.32" y1="10.00" x2="-11.32" y2="10.00" stroke="#C68A58" stroke-width="11.5" stroke-linecap="round"/>
+<line x1="-24.32" y1="22.12" x2="-3.00" y2="-14.80" stroke="#9E623E" stroke-width="11.5" stroke-linecap="round"/>
+<g transform="translate(16.57 8.70) rotate(60.00)"><rect x="0" y="-7.45" width="9.5" height="3.7" rx="1.85" fill="#F1CAA1" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="-3.75" width="11" height="3.7" rx="1.85" fill="#F1CAA1" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="0.05" width="10.6" height="3.7" rx="1.85" fill="#F1CAA1" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="3.75" width="8.8" height="3.7" rx="1.85" fill="#F1CAA1" stroke="#145B78" stroke-width="0.9"/><rect x="-3" y="-2.1" width="9" height="4.2" rx="2.1" fill="#F1CAA1" stroke="#145B78" stroke-width="0.9" transform="translate(-2 -6.5) rotate(-38)"/><rect x="-8" y="-7.6" width="11" height="15.2" rx="5.5" fill="#F1CAA1"/></g>
+<g transform="translate(-15.82 10.00) rotate(180.00)"><rect x="0" y="-7.45" width="9.5" height="3.7" rx="1.85" fill="#C68A58" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="-3.75" width="11" height="3.7" rx="1.85" fill="#C68A58" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="0.05" width="10.6" height="3.7" rx="1.85" fill="#C68A58" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="3.75" width="8.8" height="3.7" rx="1.85" fill="#C68A58" stroke="#145B78" stroke-width="0.9"/><rect x="-3" y="-2.1" width="9" height="4.2" rx="2.1" fill="#C68A58" stroke="#145B78" stroke-width="0.9" transform="translate(-2 -6.5) rotate(-38)"/><rect x="-8" y="-7.6" width="11" height="15.2" rx="5.5" fill="#C68A58"/></g>
+<g transform="translate(-0.75 -18.70) rotate(-60.00)"><rect x="0" y="-7.45" width="9.5" height="3.7" rx="1.85" fill="#9E623E" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="-3.75" width="11" height="3.7" rx="1.85" fill="#9E623E" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="0.05" width="10.6" height="3.7" rx="1.85" fill="#9E623E" stroke="#145B78" stroke-width="0.9"/><rect x="0" y="3.75" width="8.8" height="3.7" rx="1.85" fill="#9E623E" stroke="#145B78" stroke-width="0.9"/><rect x="-3" y="-2.1" width="9" height="4.2" rx="2.1" fill="#9E623E" stroke="#145B78" stroke-width="0.9" transform="translate(-2 -6.5) rotate(-38)"/><rect x="-8" y="-7.6" width="11" height="15.2" rx="5.5" fill="#9E623E"/></g>
+<rect x="-3.30" y="-3.30" width="6.60" height="6.60" rx="0.5" fill="#DFB35F" transform="rotate(0)"/>
+<rect x="-3.30" y="-3.30" width="6.60" height="6.60" rx="0.5" fill="#DFB35F" transform="rotate(45)"/>
+<circle r="1.25" fill="#145B78"/>
+</g></symbol>
   <symbol id="star" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor"/><rect x="6" y="6" width="12" height="12" fill="currentColor" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="3" fill="var(--pri)"/></symbol>
 </defs></svg>
 <header class="top" id="top" hidden>
-  <div class="logo"><span class="mark"><svg width="20" height="20" style="color:#E7C784"><use href="#star"/></svg></span>Hamroh <span class="pill p-pri">sinov</span></div>
+  <div class="logo"><span class="mark"><svg width="34" height="34" aria-hidden="true"><use href="#hmark"/></svg></span>Hamroh <span class="pill p-pri">sinov</span></div>
   <button class="me" id="meBtn" aria-label="Profil"></button>
 </header>
 
@@ -63,7 +76,7 @@ textarea{padding:12px 14px;min-height:120px;resize:vertical}
 <style>
 .onb{padding:0 0 24px}
 .band{background:var(--pri);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 0;border-radius:0 0 28px 28px;margin-top:calc(-1 * env(safe-area-inset-top));overflow:hidden}
-.band .logo{color:#fff}.band .mark{background:rgba(255,255,255,.14)}
+.band .logo{color:#fff}.band .mark{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
 .band svg.route{display:block;width:100%;height:auto;margin-top:6px}
 .inner{padding:22px 20px 0}
 .steps-dots{display:flex;gap:6px;margin-bottom:18px}.steps-dots i{height:5px;flex:1;border-radius:9px;background:var(--line)}.steps-dots i.on{background:var(--tq)}
@@ -1485,7 +1498,7 @@ const opts=(a,sel)=>a.map(u=>`<option${u===sel?" selected":""}>${esc(u)}</option
 const fullName=()=>(S.user.name+" "+(S.user.sur||"")).trim();
 const IC={plan:'<path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c3 2 7 2 10 0v-4"/>',got:'<path d="M5 12l4 4 10-10"/>',study:'<path d="M4 19c4-1 5-12 8-13s4 6 8 6"/><circle cx="20" cy="12" r="1.6"/>'};
 const ico=k=>`<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${IC[k]}</svg></span>`;
-const LOGO=`<span class="logo"><span class="mark"><svg width="20" height="20" style="color:#E7C784"><use href="#star"/></svg></span>Hamroh</span>`;
+const LOGO=`<span class="logo"><span class="mark"><svg width="34" height="34" aria-hidden="true"><use href="#hmark"/></svg></span>Hamroh</span>`;
 async function copy(t,el){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}el.textContent=ok?"Nusxalandi ✓":"Nusxalab boʻlmadi — matnni qoʻlda belgilab oling: "+t;setTimeout(()=>{el.textContent=""},4000)}
 function daysLeft(d){if(!d)return null;const p=d.split("-").map(Number),t=new Date(p[0],p[1]-1,p[2]),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
 
