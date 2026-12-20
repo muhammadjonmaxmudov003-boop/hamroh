@@ -3,6 +3,7 @@
 Hamroh — O‘zbekiston yoshlariga chet elda o‘qishga topshirish, viza, hujjatlar, grantlar va kelgandan keyingi hayotda yordam beradigan ilova.
 
 ## Imkoniyatlar
+- **3 til** — oʻzbek, rus va ingliz tillari (birinchi ekranda va Profilda almashtiriladi).
 - **Yo‘lim** — bosqichma-bosqich yo‘riqnoma (Italiya uchun to‘liq, 12 davlat uchun qisqa).
 - **Arizalar** — bir nechta universitetga ariza, holatlarni kuzatish, muddatlar, universitet xatini tahlil qilish.
 - **Universitetlar** — QS TOP 1000 (QS 2027), THE 2027 va ARWU 2026 reytinglari bilan.
