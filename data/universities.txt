@@ -1,0 +1,1000 @@
+1~Massachusetts Institute of Technology (MIT)~0~Cambridge~2~3~massachusetts-institute-technology-mit
+=2~Imperial College London~1~London~8~29~imperial-college-london
+=2~Stanford University~0~Stanford~=3~2~stanford-university
+4~University of Oxford~1~Oxford~1~7~university-oxford
+5~Harvard University~0~Cambridge~6~1~harvard-university
+6~University of Cambridge~1~Cambridge~5~4~university-cambridge
+7~California Institute of Technology (Caltech)~0~Pasadena~7~10~california-institute-technology-caltech
+=8~ETH Zurich~2~Zürich~12~19~eth-zurich
+=8~UCL~1~London~=17~17~ucl
+10~National University of Singapore (NUS)~3~Singapore~15~53~national-university-singapore-nus
+11~The University of Hong Kong~4~Hong Kong~33~62~university-hong-kong
+12~Nanyang Technological University, Singapore (NTU Singapore)~3~Singapore~28~84~nanyang-technological-university-singapore-ntu-singapore
+13~Peking University~5~Beijing~13~22~peking-university
+14~Tsinghua University~5~Beijing~11~18~tsinghua-university
+15~University of Pennsylvania~0~Philadelphia~14~14~university-pennsylvania
+=16~Cornell University~0~Ithaca~21~12~cornell-university
+=16~Yale University~0~New Haven~=9~11~yale-university
+18~The Chinese University of Hong Kong (CUHK)~4~Hong Kong~42~101-150~chinese-university-hong-kong-cuhk
+19~The University of New South Wales (UNSW Sydney)~6~Sydney~=75~81~university-new-south-wales-unsw-sydney
+=20~Johns Hopkins University~0~Baltimore~=17~23~johns-hopkins-university
+=20~University of California, Berkeley (UCB)~0~Berkeley~=9~5~university-california-berkeley-ucb
+=22~EPFL – École polytechnique fédérale de Lausanne~2~Lausanne~36~43~epfl-ecole-polytechnique-federale-de-lausanne
+=22~The University of Melbourne~6~Melbourne~=34~37~university-melbourne
+24~University of Chicago~0~Chicago~16~9~university-chicago
+25~Technical University of Munich~7~Munich~25~45~technical-university-munich
+26~Fudan University~5~Shanghai~38~41~fudan-university
+27~Princeton University~0~Princeton~=3~6~princeton-university
+28~The University of Sydney~6~Sydney~=51~79~university-sydney
+29~Australian National University (ANU)~6~Canberra~77~101-150~australian-national-university-anu
+30~McGill University~8~Montreal~43~73~mcgill-university
+31~Monash University~6~Melbourne~61~76~monash-university
+32~University of Toronto~8~Toronto~22~24~university-toronto
+33~The Hong Kong University of Science and Technology~4~Hong Kong~58~201-300~hong-kong-university-science-technology
+34~Université PSL~9~Paris~57~33~universite-psl
+35~The University of Edinburgh~1~Edinburgh~=29~38~university-edinburgh
+36~Shanghai Jiao Tong University~5~Shanghai~39~27~shanghai-jiao-tong-university
+37~King's College London~1~London~40~67~kings-college-london
+38~Seoul National University~10~Seoul~56~87~seoul-national-university
+39~The University of Tokyo~11~Tokyo~27~30~university-tokyo
+=40~The University of Manchester~1~Manchester~60~51~university-manchester
+=40~The University of Queensland~6~Brisbane~=73~73~university-queensland
+42~Yonsei University~10~Seoul~80~151-200~yonsei-university
+=43~Columbia University~0~New York City~19~8~columbia-university
+=43~Institut Polytechnique de Paris~9~Paris~=75~201-300~institut-polytechnique-de-paris
+=45~Northwestern University~0~Evanston~=29~31~northwestern-university
+=45~University of British Columbia~8~Vancouver~44~54~university-british-columbia
+47~Zhejiang University~5~Hangzhou~=34~24~zhejiang-university
+48~Delft University of Technology~12~Delft~50~151-200~delft-university-technology
+49~University of California, Los Angeles (UCLA)~0~Los Angeles~20~14~university-california-los-angeles-ucla
+50~The Hong Kong Polytechnic University~4~Hong Kong~79~101-150~hong-kong-polytechnic-university
+51~University of Michigan-Ann Arbor~0~Ann Arbor~23~35~university-michigan-ann-arbor
+=52~City University of Hong Kong (CityUHK)~4~Kowloon~70~95~city-university-hong-kong-cityuhk
+=52~Korea University~10~Seoul~128~201-300~korea-university
+54~National Taiwan University (NTU)~13~Taipei~=126~201-300~national-taiwan-university-ntu
+55~Carnegie Mellon University~0~Pittsburgh~24~101-150~carnegie-mellon-university
+56~Universiti Malaya (UM)~14~Kuala Lumpur~=194~601-700~universiti-malaya-um
+57~University of Bristol~1~Bristol~82~91~university-bristol
+58~New York University (NYU)~0~New York City~=29~26~new-york-university-nyu
+59~KU Leuven~15~Leuven~=45~87~ku-leuven
+60~University of Amsterdam~12~Amsterdam~=62~101-150~university-amsterdam
+61~Ludwig-Maximilians-Universität München~7~Munich~41~49~ludwig-maximilians-universitat-munchen
+62~The London School of Economics and Political Science (LSE)~1~London~47~101-150~london-school-economics-political-science-lse
+63~KFUPM~16~Dhahran~=176~~kfupm
+64~Kyoto University~11~Kyoto~=62~43~kyoto-university
+65~KAIST~10~Daejeon~64~201-300~kaist
+66~Brown University~0~Providence~=73~101-150~brown-university
+67~The University of Auckland~17~Auckland~=168~201-300~university-auckland
+=68~University of Warwick~1~Coventry~=113~101-150~university-warwick
+=68~University of Birmingham~1~Birmingham~=97~101-150~university-birmingham
+70~Duke University~0~Durham~32~48~duke-university
+71~Lund University~18~Lund~=104~101-150~lund-university
+72~University of Texas at Austin~0~Austin~=53~47~university-texas-austin
+73~Sorbonne University~9~Paris~~55~sorbonne-university
+74~University of Illinois Urbana-Champaign~0~Champaign~48~46~university-illinois-urbana-champaign
+75~Trinity College Dublin, The University of Dublin~19~Dublin~=171~201-300~trinity-college-dublin-university-dublin
+76~Université Paris-Saclay~9~Paris~78~13~universite-paris-saclay
+=77~The University of Western Australia~6~Perth~=173~101-150~university-western-australia
+=77~University of Leeds~1~Leeds~=113~151-200~university-leeds
+79~Adelaide University~6~Adelaide~=141~101-150~adelaide-university
+80~University of Glasgow~1~Glasgow~83~151-200~university-glasgow
+81~University of California, San Diego (UCSD)~0~San Diego~37~20~university-california-san-diego-ucsd
+=82~KTH Royal Institute of Technology~18~Stockholm~=106~201-300~kth-royal-institute-technology
+=82~The University of Sheffield~1~Sheffield~=104~151-200~university-sheffield
+84~Universidad de Buenos Aires (UBA)~20~Buenos Aires~~201-300~universidad-de-buenos-aires-uba
+85~Durham University~1~Durham~=157~201-300~durham-university
+86~Universität Heidelberg~7~Heidelberg~=45~59~universitat-heidelberg
+=87~Politecnico di Milano~21~Milan~=157~201-300~politecnico-di-milano
+=87~The University of Technology Sydney (UTS)~6~Sydney~152~201-300~university-technology-sydney-uts
+=87~Uppsala University~18~Uppsala~=133~94~uppsala-university
+=90~Nanjing University~5~Nanjing~59~70~nanjing-university
+=90~University of Copenhagen~22~Copenhagen~81~34~university-copenhagen
+=92~Pennsylvania State University~0~University Park~~101-150~pennsylvania-state-university
+=92~University of Washington~0~Seattle~26~16~university-washington
+94~Boston University~0~Boston~86~101-150~boston-university
+95~The University of Osaka~11~Osaka~=147~101-150~university-osaka
+96~University of Alberta~8~Edmonton~=118~101-150~university-alberta
+=97~Institute of Science Tokyo~11~Tokyo~=185~151-200~institute-science-tokyo
+=97~University of Nottingham~1~Nottingham~=157~101-150~university-nottingham
+=98~Freie Universitaet Berlin~7~Berlin~=113~~freie-universitaet-berlin
+=98~University of Zurich~2~Zürich~~65~university-zurich
+=100~Purdue University~0~West Lafayette~84~100~purdue-university
+=100~University College Dublin~19~Dublin~=212~301-400~university-college-dublin
+102~Tohoku University~11~Sendai~=106~201-300~tohoku-university
+103~Queen Mary University of London~1~London~=129~201-300~queen-mary-university-london
+104~RWTH Aachen University~7~Aachen~90~201-300~rwth-aachen-university
+105~Technical University of Denmark~22~Kongens Lyngby~110~101-150~technical-university-denmark
+106~Pohang University of Science And Technology (POSTECH)~10~Pohang~=143~301-400~pohang-university-science-technology-postech
+107~King Saud University~16~Riyadh~216~151-200~king-saud-university
+108~Sungkyunkwan University (SKKU)~10~Seoul~68~201-300~sungkyunkwan-university-skku
+109~Qatar University~23~Doha~=222~601-700~qatar-university
+110~KIT, Karlsruhe Institute of Technology~7~Karlsruhe~=143~201-300~kit-karlsruhe-institute-technology
+=111~Sapienza University of Rome~21~Rome~=147~151-200~sapienza-university-rome
+=111~University of Southampton~1~Southampton~=136~201-300~university-southampton
+=113~University of Waterloo~8~Waterloo~178~151-200~university-waterloo
+=113~Utrecht University~12~Utrecht~~60~utrecht-university
+=115~Lomonosov Moscow State University~24~Moscow~~151-200~lomonosov-moscow-state-university
+=115~University of St Andrews~1~St Andrews~=185~301-400~university-st-andrews
+118~Indian Institute of Technology Delhi (IITD)~25~New Delhi~~801-900~indian-institute-technology-delhi-iitd
+=119~Leiden University~12~Leiden~69~101-150~leiden-university
+=119~Pontificia Universidad Católica de Chile (UC)~26~Santiago~451-500~501-600~pontificia-universidad-catolica-de-chile-uc
+=119~RMIT University~6~Melbourne~=239~301-400~rmit-university
+122~Rice University~0~Houston~=101~101-150~rice-university
+=123~Alma Mater Studiorum - Università di Bologna~21~Bologna~=111~201-300~alma-mater-studiorum-universita-di-bologna
+=123~University of Helsinki~27~Helsinki~=118~101-150~university-helsinki
+125~University of Bath~1~Bath~=284~501-600~university-bath
+=126~Aalto University~27~Espoo~=183~401-500~aalto-university
+=126~Macquarie University~6~Sydney~=161~301-400~macquarie-university-sydney-australia
+=128~Aarhus University~22~Aarhus~=97~81~aarhus-university
+=128~Universiti Sains Malaysia (USM)~14~Penang~326-350~~universiti-sains-malaysia-usm
+130~Universiti Kebangsaan Malaysia (UKM)~14~Bangi~301-325~~universiti-kebangsaan-malaysia-ukm
+=131~University of Oslo~28~Oslo~=118~86~university-oslo
+=131~University of Wisconsin-Madison~0~Madison~=53~35~university-wisconsin-madison
+133~Universidade de São Paulo~29~São Paulo~=141~101-150~universidade-de-sao-paulo
+=134~Indian Institute of Technology Bombay (IITB)~25~Mumbai~~801-900~indian-institute-technology-bombay-iitb
+=134~University of Science and Technology of China~5~Hefei~=51~39~university-science-technology-china
+136~University of Exeter~1~Exeter~=157~151-200~university-exeter
+137~University of California, Davis~0~Davis~65~101-150~university-california-davis
+138~Universiti Putra Malaysia (UPM)~14~Serdang~451-500~801-900~universiti-putra-malaysia-upm
+139~University of Liverpool~1~Liverpool~=154~151-200~university-liverpool
+=140~Humboldt-Universität zu Berlin~7~Berlin~91~~humboldt-universitat-zu-berlin
+=140~University of Vienna~30~Vienna~95~101-150~university-vienna
+=142~Georgia Institute of Technology~0~Atlanta~49~151-200~georgia-institute-technology
+=142~National Tsing Hua University (NTHU)~13~Hsinchu~351-375~401-500~national-tsing-hua-university-nthu
+=142~Western University~8~London (Canada)~=212~201-300~western-university
+145~Universidad Nacional Autónoma de México (UNAM)~31~Mexico City~701-800~201-300~universidad-nacional-autonoma-de-mexico-unam
+146~Tongji University~5~Shanghai~124~101-150~tongji-university
+147~Khalifa University~32~Abu Dhabi~=235~601-700~khalifa-university
+148~Erasmus University Rotterdam~12~Rotterdam~109~101-150~erasmus-university-rotterdam
+149~Newcastle University~1~Newcastle upon Tyne~=154~201-300~newcastle-university
+=150~Ghent University~15~Ghent~=116~98~ghent-university
+=150~University of Basel~2~Basel~=111~91~university-basel
+152~Eindhoven University of Technology~12~Eindhoven~=180~301-400~eindhoven-university-technology
+153~University of Southern California~0~Los Angeles~=71~68~university-southern-california
+154~Wageningen University & Research~12~Wageningen~=66~101-150~wageningen-university-research
+155~Hanyang University~10~Seoul~=296~301-400~hanyang-university
+156~Nagoya University~11~Nagoya~=242~101-150~nagoya-university
+157~University of Groningen~12~Groningen~87~84~university-groningen
+=158~Technische Universität Berlin (TU Berlin)~7~Berlin~=171~201-300~technische-universitat-berlin-tu-berlin
+=158~Universiti Teknologi Malaysia (UTM)~14~Skudai~401-450~~universiti-teknologi-malaysia-utm
+=158~University of North Carolina at Chapel Hill~0~Chapel Hill~85~40~university-north-carolina-chapel-hill
+=158~University of York~1~York~=168~301-400~university-york
+=162~Université de Montréal~8~Montreal~132~151-200~universite-de-montreal
+=162~Washington University in St. Louis~0~St. Louis~=66~28~washington-university-st-louis
+164~Lancaster University~1~Lancaster~=183~301-400~lancaster-university
+=165~Universitat de Barcelona~33~Barcelona~=143~151-200~universitat-de-barcelona
+=165~Wuhan University~5~Wuhan~=121~77~wuhan-university
+167~Stockholm University~18~Stockholm~=231~101-150~stockholm-university
+168~University of Geneva~2~Geneva~=163~55~university-geneva
+169~Texas A&M University~0~College Station~153~151-200~texas-am-university
+170~Indian Institute of Technology Madras (IITM)~25~Chennai~~701-800~indian-institute-technology-madras-iitm
+171~Kyushu University~11~Fukuoka~301-325~301-400~kyushu-university
+172~Arizona State University~0~Phoenix~200~101-150~arizona-state-university
+173~University of California, Santa Barbara (UCSB)~0~Santa Barbara~=71~61~university-california-santa-barbara-ucsb
+=174~Chalmers University of Technology~18~Gothenburg~=257~301-400~chalmers-university-technology
+=174~McMaster University~8~Hamilton~=116~101-150~mcmaster-university
+=174~Queen's University Belfast~1~Belfast~=196~201-300~queens-university-belfast
+=177~Farabi University~34~Almaty~1401-1600~~farabi-university
+=177~National Yang Ming Chiao Tung University (NYCU Taiwan)~13~Hsinchu~401-450~401-500~national-yang-ming-chiao-tung-university-nycu-taiwan
+=179~Cardiff University~1~Cardiff~=257~201-300~cardiff-university
+=179~Hokkaido University~11~Sapporo~376-400~201-300~hokkaido-university
+=179~Queen's University at Kingston~8~Kingston~=269~201-300~queens-university-kingston
+182~Michigan State University~0~East Lansing~93~151-200~michigan-state-university
+183~Emory University~0~Atlanta~108~101-150~emory-university
+184~University of Cape Town~35~Cape Town~=147~201-300~university-cape-town
+=185~Technische Universität Dresden~7~Dresden~=168~151-200~technische-universitat-dresden
+=185~Universidad de Chile~26~Santiago~801-1000~501-600~universidad-de-chile
+=185~Vrije Universiteit Amsterdam~12~Amsterdam~=176~151-200~vrije-universiteit-amsterdam
+188~Tecnológico de Monterrey~31~Monterrey~501-550~~tecnologico-de-monterrey
+189~Curtin University~6~Perth~=292~201-300~curtin-university
+190~Harbin Institute of Technology~5~Harbin~96~97~harbin-institute-technology
+=191~National Cheng Kung University (NCKU)~13~Tainan~451-500~401-500~national-cheng-kung-university-ncku
+=191~Technische Universität Wien~30~Vienna~301-325~301-400~technische-universitat-wien
+=191~Universitas Indonesia~36~Depok~651-700~~universitas-indonesia
+=191~University of Bern~2~Bern~=121~151-200~university-bern
+195~University of Wollongong~6~Wollongong~=247~301-400~university-wollongong
+=196~Université catholique de Louvain (UCLouvain)~15~Louvain-la-Neuve~=205~201-300~universite-catholique-de-louvain-uclouvain
+=196~University of Reading~1~Reading~=219~501-600~university-reading
+198~University of Otago~17~Dunedin~351-375~401-500~university-otago
+199~Complutense University of Madrid~33~Madrid~401-450~201-300~complutense-university-madrid
+200~King Abdulaziz University (KAU)~16~Jeddah~401-450~501-600~king-abdulaziz-university-kau
+=201~The Ohio State University~0~Columbus~=97~93~ohio-state-university
+=201~Waseda University~11~Tokyo~801-1000~601-700~waseda-university
+203~Loughborough University~1~Loughborough~326-350~601-700~loughborough-university
+204~Università di Padova~21~Padova~=224~151-200~universita-di-padova
+205~Indian Institute of Technology Kharagpur (IIT-KGP)~25~Kharagpur~~801-900~indian-institute-technology-kharagpur-iit-kgp
+=206~Gadjah Mada University~36~Yogyakarta~801-1000~~gadjah-mada-university
+=206~Politecnico di Torino~21~Turin~401-450~701-800~politecnico-di-torino
+208~Tel Aviv University~37~Tel Aviv~=209~151-200~tel-aviv-university
+=209~Rheinische Friedrich-Wilhelms-Universität Bonn~7~Bonn~89~69~rheinische-friedrich-wilhelms-universitat-bonn
+=209~Universität Hamburg~7~Hamburg~=129~201-300~universitat-hamburg
+211~Universitat Autònoma de Barcelona~33~Barcelona~175~201-300~universitat-autonoma-de-barcelona
+212~Chulalongkorn University~38~Bangkok~501-550~601-700~chulalongkorn-university
+=213~Hamad Bin Khalifa University (HBKU)~23~Doha~=126~~hamad-bin-khalifa-university-hbku
+=213~Keio University~11~Tokyo~801-1000~301-400~keio-university
+215~Massey University~17~Palmerston North~501-550~901-1000~massey-university
+216~Hong Kong Baptist University~4~Hong Kong~=205~601-700~hong-kong-baptist-university
+217~United Arab Emirates University~32~Al Ain~=235~601-700~united-arab-emirates-university
+=218~Friedrich-Alexander-Universität Erlangen-Nürnberg~7~Erlangen~=201~201-300~friedrich-alexander-universitat-erlangen-nurnberg
+=218~The Hebrew University of Jerusalem~37~Jerusalem~=296~89~hebrew-university-jerusalem
+220~University College Cork~19~Cork~301-325~401-500~university-college-cork
+=221~Indian Institute of Science (IISc) Bangalore~25~Bangalore~=254~501-600~indian-institute-science-iisc-bangalore
+=221~Indian Institute of Technology Kanpur (IITK)~25~Kanpur~~801-900~indian-institute-technology-kanpur-iitk
+=223~American University of Beirut (AUB)~39~Beirut~~~american-university-beirut-aub
+=223~University of Twente~12~Enschede~=201~501-600~university-twente
+225~University of Gothenburg~18~Gothenburg~=219~151-200~university-gothenburg
+226~Universidad Autónoma de Madrid~33~Madrid~351-375~301-400~universidad-autonoma-de-madrid
+227~Deakin University~6~Melbourne~218~201-300~deakin-university
+=228~University of Florida~0~Gainesville~138~151-200~university-florida
+=228~University of Ottawa~8~Ottawa~=185~201-300~university-ottawa
+=230~Eberhard Karls Universität Tübingen~7~Tübingen~=101~151-200~eberhard-karls-universitat-tubingen
+=230~Griffith University~6~Brisbane~266~301-400~griffith-university
+=230~University of Strathclyde~1~Glasgow~351-375~701-800~university-strathclyde
+=233~Universidad de los Andes - Colombia~40~Bogotá~801-1000~~universidad-de-los-andes-colombia
+=233~University of Lausanne~2~Lausanne~=129~151-200~university-lausanne
+=235~École Normale Supérieure de Lyon~9~Lyon~326-350~301-400~ecole-normale-superieure-de-lyon
+=235~Tianjin University~5~Tianjin~=196~98~tianjin-university
+=237~Beijing Normal University~5~Beijing~125~101-150~beijing-normal-university
+=237~University of Lisbon~41~Lisbon~376-400~301-400~university-lisbon
+239~Central European University~30~Vienna~=269~~central-european-university
+240~Queensland University of Technology (QUT)~6~Brisbane~=222~301-400~queensland-university-technology-qut
+=241~La Trobe University~6~Melbourne~291~401-500~la-trobe-university
+=241~Victoria University of Wellington~17~Wellington~401-450~501-600~victoria-university-wellington
+243~Beijing Institute of Technology~5~Beijing~234~101-150~beijing-institute-technology
+244~The University of Newcastle, Australia (UON)~6~Newcastle~295~401-500~university-newcastle-australia-uon
+245~Albert-Ludwigs-Universitaet Freiburg~7~Freiburg~=139~101-150~albert-ludwigs-universitaet-freiburg
+=246~Université Paris 1 Panthéon-Sorbonne~9~Paris~801-1000~~universite-paris-1-pantheon-sorbonne
+=246~University of Surrey~1~Guildford~=237~401-500~university-surrey
+248~Universite libre de Bruxelles~15~Brussels~=252~101-150~universite-libre-de-bruxelles
+249~University of Calgary~8~Calgary~=185~201-300~university-calgary
+250~Technical University of Darmstadt~7~Darmstadt~=284~501-600~technical-university-darmstadt
+251~University of Rochester~0~Rochester~=136~201-300~university-rochester
+=252~University of California, Irvine~0~Irvine~=97~75~university-california-irvine
+=252~University of Maryland, College Park~0~College Park~123~57~university-maryland-college-park
+254~Maastricht University~12~Maastricht~=133~301-400~maastricht-university
+=255~University of Minnesota (System)~0~Minneapolis~88~52~university-minnesota-system
+=255~University of Porto~41~Porto~401-450~301-400~university-porto
+257~University of Canterbury~17~Christchurch~551-600~501-600~university-canterbury-te-whare-wananga-o-waitaha
+=258~American University of Sharjah~32~Sharjah~501-550~~american-university-sharjah
+=258~Sun Yat-sen University~5~Guangzhou~=205~62~sun-yat-sen-university
+260~University of Massachusetts Amherst~0~Amherst~=143~201-300~university-massachusetts-amherst
+=261~Universiti Teknologi PETRONAS (UTP)~14~Seri Iskandar~=242~~universiti-teknologi-petronas-utp
+=261~University of Göttingen~7~Göttingen~=133~151-200~university-gottingen
+263~Universitat Pompeu Fabra (Barcelona)~33~Barcelona~=205~401-500~universitat-pompeu-fabra-barcelona
+264~Norwegian University of Science And Technology~28~Trondheim~=299~151-200~norwegian-university-science-technology
+265~Vanderbilt University~0~Nashville~92~66~vanderbilt-university
+266~Singapore University of Technology and Design~3~Singapore~301-325~~singapore-university-technology-design
+267~University of Macau~42~Macau~=154~301-400~university-macau
+268~University of Virginia~0~Charlottesville~179~201-300~university-virginia
+269~University of Cologne~7~Cologne~=163~151-200~university-cologne
+=270~Dartmouth College~0~Hanover~167~201-300~dartmouth-college
+=270~University of Milan~21~Milan~351-375~201-300~university-milan
+272~Taylor's University~14~Kuala Lumpur~~~taylors-university
+=273~Charles University~43~Prague~451-500~401-500~charles-university
+=273~University of Sussex~1~Brighton~=273~201-300~university-sussex
+275~University of Galway~19~Galway~326-350~601-700~university-galway
+276~Universitas Airlangga~36~Surabaya~1201-1400~~universitas-airlangga
+=277~Universidade Estadual de Campinas (Unicamp)~29~Campinas~326-350~401-500~universidade-estadual-de-campinas-unicamp
+=277~University of Antwerp~15~Antwerp~=185~201-300~university-antwerp
+=279~Istanbul Technical University~44~Istanbul~651-700~801-900~istanbul-technical-university
+=279~University of Navarra~33~Pamplona~=275~401-500~university-navarra
+=279~University of Pittsburgh~0~Pittsburgh~166~101-150~university-pittsburgh
+282~UCSI University~14~Kuala Lumpur~~~ucsi-university
+=283~Radboud University~12~Nijmegen~=161~151-200~radboud-university
+=283~University of Bergen~28~Bergen~=273~301-400~university-bergen
+=283~University of Sharjah~32~Sharjah~301-325~~university-sharjah
+=283~University of Southern Denmark (SDU)~22~Odense~=277~301-400~university-southern-denmark-sdu
+287~Institut Teknologi Bandung (ITB)~36~Bandung~1401-1600~~institut-teknologi-bandung-itb
+288~University of Aberdeen~1~Aberdeen~233~301-400~university-aberdeen
+=289~Georgetown University~0~Washington D.C.~=196~601-700~georgetown-university
+=289~University of Warsaw~45~Warsaw~801-1000~401-500~university-warsaw
+291~Swinburne University of Technology~6~Melbourne~294~201-300~swinburne-university-technology
+292~University of Johannesburg~35~Johannesburg~351-375~601-700~university-johannesburg
+=293~Universidad Nacional de Colombia~40~Bogotá~1601-1800~801-900~universidad-nacional-de-colombia
+=293~University of Waikato~17~Hamilton~551-600~~university-waikato
+295~Vrije Universiteit Brussel (VUB)~15~Brussels~=261~201-300~vrije-universiteit-brussel-vub
+=296~Stellenbosch University~35~Stellenbosch~326-350~401-500~stellenbosch-university
+=296~Xi’an Jiaotong University~5~Xi'an~=196~79~xian-jiaotong-university
+298~Dalhousie University~8~Halifax~351-375~301-400~dalhousie-university
+299~Ulsan National Institute of Science and Technology (UNIST)~10~Ulsan~=281~301-400~ulsan-national-institute-science-technology-unist
+=300~Sichuan University~5~Chengdu~=224~77~sichuan-university
+=300~University of Notre Dame~0~Notre Dame~=191~301-400~university-notre-dame
+302~University of Witwatersrand~35~Johannesburg~301-325~301-400~university-witwatersrand
+=303~Université Paris Cité~9~Paris~=201~57~universite-paris-cite
+=303~Xiamen University~5~Xiamen~=224~101-150~xiamen-university
+305~Middle East Technical University~44~Ankara~326-350~901-1000~middle-east-technical-university
+306~Sultan Qaboos University~46~Muscat~501-550~~sultan-qaboos-university
+307~Huazhong University of Science and Technology~5~Wuhan~=191~72~huazhong-university-science-technology
+308~Linköping University~18~Linköping~=242~301-400~linkoping-university
+=309~Kyung Hee University~10~Seoul~=237~301-400~kyung-hee-university
+=309~Shandong University~5~Jinan~=263~101-150~shandong-university
+311~University of Tasmania~6~Hobart~=277~301-400~university-tasmania
+312~Simon Fraser University~8~Burnaby~351-375~401-500~simon-fraser-university
+313~The University of Arizona~0~Tucson~=139~151-200~university-arizona
+=314~Rutgers University–New Brunswick~0~New Brunswick~=299~101-150~rutgers-university-new-brunswick
+=314~Universidad Carlos III de Madrid (UC3M)~33~Madrid~801-1000~~universidad-carlos-iii-de-madrid-uc3m
+=314~University of Leicester~1~Leicester~=209~301-400~university-leicester
+317~Southern University of Science and Technology (SUSTech)~5~Shenzhen~=163~101-150~southern-university-science-technology-sustech
+=318~Bauman Moscow State Technical University~24~Moscow~551-600~~bauman-moscow-state-technical-university
+=318~Universität Stuttgart~7~Stuttgart~301-325~301-400~universitat-stuttgart
+=320~North Carolina State University~0~Raleigh~301-325~201-300~north-carolina-state-university
+=320~University of Colorado Boulder~0~Boulder~~49~university-colorado-boulder
+=322~Swansea University~1~Swansea~351-375~801-900~swansea-university
+=322~University of Delhi~25~New Delhi~701-800~601-700~university-delhi
+=322~York University~8~Toronto~451-500~501-600~york-university
+325~Heriot-Watt University~1~Edinburgh~451-500~701-800~heriot-watt-university
+=326~Case Western Reserve University~0~Cleveland~=147~151-200~case-western-reserve-university
+=326~University of Jordan~47~Amman~~~university-jordan
+=326~University of Pretoria~35~Pretoria~451-500~501-600~university-pretoria
+=329~Aalborg University~22~Aalborg~=224~301-400~aalborg-university
+=329~Jagiellonian University~45~Krakow~551-600~501-600~jagiellonian-university
+=329~Koç University~44~Istanbul~326-350~701-800~koc-university
+=329~Nankai University~5~Tianjin~=173~101-150~nankai-university
+333~Universität Innsbruck~30~Innsbruck~301-325~201-300~universitat-innsbruck
+334~Technion - Israel Institute of Technology~37~Haifa~326-350~101-150~technion-israel-institute-technology
+=335~Indian Institute of Technology Roorkee (IITR)~25~Roorkee~~801-900~indian-institute-technology-roorkee-iitr
+=335~Southeast University~5~Nanjing~=247~89~southeast-university
+337~Universidade Nova de Lisboa~41~Lisbon~501-550~701-800~universidade-nova-de-lisboa
+=338~L.N. Gumilyov Eurasian National University (ENU)~34~Astana~1601-1800~~ln-gumilyov-eurasian-national-university-enu
+=338~Tufts University~0~Medford~=209~201-300~tufts-university
+=338~University of Miami~0~Miami~=224~301-400~university-miami
+341~University of Pisa~21~Pisa~401-450~201-300~university-pisa
+=342~South China University of Technology~5~Guangzhou~265~101-150~south-china-university-technology
+=342~University of Coimbra~41~Coimbra~401-450~401-500~university-coimbra
+=342~University of Rome "Tor Vergata"~21~Rome~326-350~401-500~university-rome-tor-vergata
+=345~Boğaziçi University~44~Istanbul~401-450~~bogazici-university
+=345~Mahidol University~38~Nakhon Pathom~551-600~501-600~mahidol-university
+=345~Universiti Brunei Darussalam (UBD)~48~Bandar Seri Begawan~301-325~~universiti-brunei-darussalam-ubd
+348~Abu Dhabi University~32~Abu Dhabi~301-325~~abu-dhabi-university
+=349~Beihang University (former BUAA)~5~Beijing~=185~101-150~beihang-university-former-buaa
+=349~Indian Institute of Technology Guwahati (IITG)~25~Guwahati~~~indian-institute-technology-guwahati-iitg
+=351~Satbayev University~34~Almaty~1401-1600~~satbayev-university
+=351~University of Tsukuba~11~Tsukuba~376-400~301-400~university-tsukuba
+353~Brunel University of London~1~London~401-450~701-800~brunel-university-london
+=354~Birkbeck, University of London~1~London~326-350~801-900~birkbeck-university-london
+=354~Sciences Po~9~Paris~551-600~~sciences-po
+=354~Sunway University~14~Kuala Lumpur~283~901-1000~sunway-university
+=357~Pontificia Universidad Catolica del Peru (PUCP)~49~Lima~~~pontificia-universidad-catolica-del-peru-pucp
+=357~Sabanci University~44~Istanbul~~~sabanci-university
+359~RUDN University~24~Moscow~801-1000~~rudn-university
+=360~Indiana University Bloomington~0~Bloomington~=212~151-200~indiana-university-bloomington
+=360~University of Chinese Academy of Sciences (UCAS)~5~Beijing~~~university-chinese-academy-sciences-ucas
+=360~University of Oulu~27~Oulu~=284~401-500~university-oulu
+=361~City St George’s, University of London~1~London~326-350~601-700~city-st-georges-university-london
+363~Cairo University~50~Giza~801-1000~401-500~cairo-university
+=364~Universidad Politécnica de Madrid (UPM)~33~Madrid~~501-600~universidad-politecnica-de-madrid-upm
+=364~Université de Liège~15~Liège~326-350~401-500~universite-de-liege
+366~Virginia Polytechnic Institute and State University~0~Blacksburg~=277~201-300~virginia-polytechnic-institute-state-university
+=367~Universidade Federal do Rio de Janeiro~29~Rio de Janeiro~601-650~501-600~universidade-federal-do-rio-de-janeiro
+=367~University of Tartu~51~Tartu~376-400~501-600~university-tartu
+=367~University of Tehran~52~Tehran~451-500~501-600~university-tehran
+=370~University of Illinois Chicago (UIC)~0~Chicago~272~301-400~university-illinois-chicago-uic
+=370~University of Münster~7~Münster~=194~~university-munster
+=370~University of Victoria (UVic)~8~Victoria~301-325~301-400~university-victoria-uvic
+=370~Western Sydney University~6~Sydney~301-325~301-400~western-sydney-university
+=374~Flinders University~6~Adelaide~301-325~401-500~flinders-university
+=376~Goethe-University Frankfurt am Main~7~Frankfurt~193~151-200~goethe-university-frankfurt-am-main
+=376~University of Luxembourg~53~Esch-sur-Alzette~=252~601-700~university-luxembourg
+378~National Technical University of Athens~54~Athens~801-1000~701-800~national-technical-university-athens
+=379~Gwangju Institute of Science and Technology (GIST)~10~Gwangju~376-400~~gwangju-institute-science-technology-gist
+=379~National Taiwan University of Science and Technology (Taiwan Tech)~13~Taipei~451-500~601-700~national-taiwan-university-science-technology-taiwan-tech
+=381~George Washington University~0~Washington D.C.~=254~301-400~george-washington-university
+=381~Quaid-i-Azam University~55~Islamabad~551-600~801-900~quaid-i-azam-university
+=381~University of East Anglia (UEA)~1~Norwich~301-325~301-400~university-east-anglia-uea
+384~National University of Sciences & Technology (NUST) Islamabad~55~Islamabad~601-650~~national-university-sciences-technology-nust-islamabad
+=385~Daegu Gyeongbuk Institute of Science and Technology (DGIST)~10~Daegu~351-375~~daegu-gyeongbuk-institute-science-technology-dgist
+=385~Northeastern University~0~Boston~=254~201-300~northeastern-university
+387~Université Grenoble Alpes~9~Grenoble~401-450~151-200~universite-grenoble-alpes
+=388~Università Cattolica del Sacro Cuore~21~Milan~301-325~~universita-cattolica-del-sacro-cuore
+=388~University of Limerick~19~Limerick~501-550~~university-limerick
+=390~LUT University~27~Lappeenranta~326-350~~lut-university
+=390~Saint Petersburg State University~24~Saint Petersburg~~~saint-petersburg-state-university
+=390~Sharif University of Technology~52~Tehran~451-500~901-1000~sharif-university-technology
+=390~The American University in Cairo~50~Cairo~701-800~~american-university-cairo
+394~East China Normal University~5~Shanghai~=242~201-300~east-china-normal-university
+=395~Pontificia Universidad Javeriana~40~Bogotá~1801-2000~~pontificia-universidad-javeriana
+=395~Università degli Studi di Pavia~21~Pavia~401-450~401-500~universita-degli-studi-di-pavia
+=397~Ajman University~32~Ajman~376-400~~ajman-university
+=397~University of Turin~21~Turin~376-400~201-300~university-turin
+=398~Macau University of Science and Technology~42~Macau~=269~601-700~macau-university-science-technology
+=398~Sejong University~10~Seoul~=281~501-600~sejong-university
+=398~University of California, Riverside~0~Riverside~326-350~201-300~university-california-riverside
+=398~University of Turku~27~Turku~351-375~301-400~university-turku
+401~University of Naples - Federico II~21~Naples~376-400~201-300~university-naples-federico-ii
+=402~National and Kapodistrian University of Athens~54~Athens~451-500~301-400~national-kapodistrian-university-athens
+=402~Ruhr-Universität Bochum~7~Bochum~=261~301-400~ruhr-universitat-bochum
+=402~University of the Philippines~56~Quezon City~1201-1400~~university-philippines
+=406~INTI International University~14~Nilai~~~inti-international-university
+=406~The Education University of Hong Kong~4~Hong Kong~=212~~education-university-hong-kong
+408~Dublin City University~19~Dublin~=284~~dublin-city-university
+=409~Graz University of Technology~30~Graz~401-450~601-700~graz-university-technology
+=409~University of Florence~21~Florence~351-375~301-400~university-florence
+=411~Oxford Brookes University~1~Oxford~701-800~~oxford-brookes-university
+=411~Singapore Management University~3~Singapore~~~singapore-management-university
+=411~University of Saskatchewan~8~Saskatoon~351-375~401-500~university-saskatchewan
+=411~University of Southern Queensland~6~Toowoomba~376-400~701-800~university-southern-queensland
+415~University of Kent~1~Canterbury~451-500~401-500~university-kent
+=416~Aston University~1~Birmingham~401-450~~aston-university
+=416~Shenzhen University~5~Shenzhen~351-375~151-200~shenzhen-university
+=416~University at Buffalo SUNY~0~Buffalo~326-350~401-500~university-buffalo-suny
+=419~IPB University~36~Bogor~1401-1600~~ipb-university-aka-bogor-agricultural-university
+=419~Lincoln University~17~Lincoln~701-800~~lincoln-university
+421~Prince Mohammad Bin Fahd University~16~Al Khobar~401-450~~prince-mohammad-bin-fahd-university
+422~Murdoch University~6~Perth~401-450~801-900~murdoch-university
+=423~HSE University~24~Moscow~601-650~801-900~hse-university
+=423~National Taiwan Normal University (NTNU)~13~Taipei~501-550~~national-taiwan-normal-university-ntnu
+=425~Northwestern Polytechnical University~5~Xi'an~=224~151-200~northwestern-polytechnical-university
+=425~Universität Konstanz~7~Konstanz~=275~401-500~universitat-konstanz
+=425~Universität Mannheim~7~Mannheim~=224~701-800~universitat-mannheim
+=425~University of Aveiro~41~Aveiro~701-800~501-600~university-aveiro
+429~Tilburg University~12~Tilburg~326-350~801-900~tilburg-university
+430~Julius-Maximilians-Universität Würzburg~7~Würzburg~~~julius-maximilians-universitat-wurzburg
+431~Auckland University of Technology (AUT)~17~Auckland~551-600~801-900~auckland-university-technology-aut
+=432~Chung-Ang University (CAU)~10~Seoul~401-450~601-700~chung-ang-university-cau
+=432~Czech Technical University in Prague~43~Prague~1001-1200~801-900~czech-technical-university-prague
+=434~Universitat Politècnica de Catalunya - BarcelonaTech (UPC)~33~Barcelona~~~universitat-politecnica-de-catalunya-barcelonatech-upc
+=434~Universitat Politecnica de Valencia~33~Valencia~701-800~401-500~universitat-politecnica-de-valencia
+=436~Central Queensland University~6~Rockhampton~451-500~~central-queensland-university-cquniversity-australia
+=436~Tampere University~27~Tampere~326-350~501-600~tampere-university
+=438~University of Essex~1~Colchester~351-375~501-600~essex-university
+=438~James Cook University~6~Townsville~326-350~301-400~james-cook-university
+=438~National Sun Yat-sen University (NSYSU)~13~Kaohsiung~701-800~601-700~national-sun-yat-sen-university-nsysu
+=438~Umeå University~18~Umeå~351-375~601-700~umea-university
+=438~University of Trento~21~Trento~351-375~301-400~university-trento
+=443~Aix-Marseille University~9~Marseille~~151-200~aix-marseille-university
+=443~Shanghai University~5~Shanghai~501-550~301-400~shanghai-university
+=443~University of Science and Technology Beijing~5~Beijing~~201-300~university-science-technology-beijing
+446~IE University~33~Segovia~~~ie-university
+=447~University of Dundee~1~Dundee~326-350~401-500~university-dundee
+=447~University of Granada~33~Granada~651-700~301-400~university-granada
+=449~Jordan University of Science & Technology~47~Irbid~~~jordan-university-science-technology
+=449~Pusan National University~10~Busan~551-600~401-500~pusan-national-university
+=449~Universitat de Valencia~33~Valencia~501-550~301-400~universitat-de-valencia
+=452~Central South University~5~Changsha~=277~83~central-south-university
+=452~Shoolini University of Biotechnology and Management Sciences~25~Solan~451-500~~shoolini-university-biotechnology-management-sciences
+=454~Bilkent University~44~Ankara~651-700~~bilkent-university
+=454~Masaryk University~43~Brno~601-650~401-500~masaryk-university
+=456~Université de Strasbourg~9~Strasbourg~~101-150~universite-de-strasbourg
+=456~USI - Università della Svizzera italiana~2~Lugano~301-325~601-700~usi-universita-della-svizzera-italiana
+=458~Johannes Kepler University Linz~30~Linz~401-450~901-1000~johannes-kepler-university-linz
+=458~SOAS University of London~1~London~401-450~~soas-university-london
+=458~Tashkent Institute of Irrigation and Agricultural Mechanization Engineers (TIIAME)~57~Tashkent~551-600~~tashkent-institute-irrigation-agricultural-mechanization-engineers-national-research-university
+=458~University of California, Santa Cruz~0~Santa Cruz~=201~151-200~university-california-santa-cruz
+=458~University of Connecticut~0~Storrs~301-325~201-300~university-connecticut
+=463~Dalian University of Technology~5~Dalian~326-350~151-200~dalian-university-technology
+=463~Universidad de Costa Rica~58~San José~1801-2000~~universidad-de-costa-rica
+=465~Chongqing University~5~Chongqing~376-400~151-200~chongqing-university
+=465~Università Vita-Salute San Raffaele~21~Milan~=247~501-600~universita-vita-salute-san-raffaele
+=465~Vilnius University~59~Vilnius~801-1000~401-500~vilnius-university
+=468~Kazan Federal University~24~Kazan~1001-1200~~kazan-volga-region-federal-university
+=468~Stony Brook University~0~Stony Brook~326-350~151-200~stony-brook-university-state-university-new-york
+=470~Anna University~25~Chennai~1001-1200~~anna-university
+=470~Leibniz University Hannover~7~Hanover~351-375~401-500~leibniz-university-hannover
+472~University of Bayreuth~7~Bayreuth~301-325~401-500~university-bayreuth
+473~Université de Montpellier~9~Montpellier~401-450~151-200~universite-de-montpellier
+=474~Imam Abdulrahman Bin Faisal University (IAU)~16~Dammam~651-700~~imam-abdulrahman-bin-faisal-university-iau
+=474~Universidad Nacional de La Plata (UNLP)~20~La Plata~1801-2000~~universidad-nacional-de-la-plata-unlp
+=474~Universitat Ramon Llull~33~Barcelona~801-1000~~universitat-ramon-llull
+=477~China Agricultural University~5~Beijing~~151-200~china-agricultural-university
+=477~Hunan University~5~Changsha~=263~151-200~hunan-university
+=477~Lebanese American University~39~Beirut~351-375~~lebanese-american-university
+=477~University of Canberra~6~Canberra~401-450~~university-canberra
+=481~Hiroshima University~11~Higashihiroshima~601-650~401-500~hiroshima-university
+=481~Kyungpook National University~10~Daegu~501-550~401-500~kyungpook-national-university
+=483~Amirkabir University of Technology~52~Tehran~401-450~801-900~amirkabir-university-technology
+=483~Jinan University (China)~5~Guangzhou~501-550~201-300~jinan-university-china
+=485~Royal Holloway, University of London~1~London~401-450~801-900~royal-holloway-university-london
+=485~Universidad de Sevilla~33~Seville~~~universidad-de-sevilla
+=485~University of Bordeaux~9~Bordeaux~551-600~301-400~university-bordeaux
+=488~Ewha Womans University~10~Seoul~501-550~701-800~ewha-womans-university
+=488~Jilin University~5~Changchun~376-400~101-150~jilin-university
+=488~Novosibirsk State University~24~Novosibirsk~1201-1400~~novosibirsk-state-university
+=488~Prince Sultan University~16~Riyadh~376-400~~prince-sultan-university
+=488~University of Electronic Science and Technology of China~5~Chengdu~351-375~151-200~university-electronic-science-technology-china
+=494~National Taipei University of Technology~13~Taipei~~~national-taipei-university-technology
+=494~Sogang University~10~Seoul~801-1000~~sogang-university
+496~Universitas Padjadjaran (UNPAD)~36~Bandung~1001-1200~~universitas-padjadjaran-unpad
+=497~Concordia University~8~Montreal~651-700~601-700~concordia-university
+=497~Institut Teknologi Sepuluh Nopember (ITS Surabaya)~36~Surabaya~1401-1600~~institut-teknologi-sepuluh-nopember-its-surabaya
+=497~University of Bradford~1~Bradford~601-650~~university-bradford
+=500~Johannes Gutenberg Universität Mainz~7~Mainz~=296~201-300~johannes-gutenberg-universitat-mainz
+=500~Universität Potsdam~7~Potsdam~=247~301-400~universitat-potsdam
+=502~Aristotle University of Thessaloniki~54~Thessaloniki~801-1000~601-700~aristotle-university-thessaloniki
+=502~University of Genoa~21~Genoa~401-450~401-500~university-genoa
+=504~Duy Tan University~61~Da Nang~701-800~~duy-tan-university
+=504~Iran University of Science and Technology~52~Tehran~401-450~~iran-university-science-technology
+=504~Kobe University~11~Kobe City~701-800~501-600~kobe-university
+=504~Moscow Institute of Physics and Technology (MIPT / Moscow Phystech)~24~Dolgoprudny~401-450~701-800~moscow-institute-physics-technology-mipt/moscow-phystech
+=504~Ural Federal University - UrFU~24~Ekaterinburg~801-1000~701-800~ural-federal-university-urfu
+=504~Warsaw University of Technology~45~Warsaw~1401-1600~901-1000~warsaw-university-technology
+=510~Indian Institute of Technology BHU Varanasi (IIT BHU Varanasi)~25~Varanasi~~~indian-institute-technology-bhu-varanasi-iit-bhu-varanasi
+=510~Tomsk State University~24~Tomsk~701-800~~tomsk-state-university
+=510~Washington State University~0~Pullman~451-500~401-500~washington-state-university
+513~UNESP~29~Sao Paulo~~~unesp
+514~King Khalid University~16~Abha~301-325~401-500~king-khalid-university
+=515~China Medical University~13~Taichung~351-375~~china-medical-university
+=515~Conservatoire National des Arts et Métiers (CNAM)~9~Paris~~~conservatoire-national-des-arts-et-metiers-cnam
+=515~University of Kansas~0~Lawrence~376-400~301-400~university-kansas
+=518~Bond University~6~Gold Coast~401-450~901-1000~bond-university
+=518~Universiti Tenaga Nasional (UNITEN)~14~Kajang~551-600~~universiti-tenaga-nasional-uniten
+520~Dongguk University~10~Seoul~~901-1000~dongguk-university
+=521~Justus-Liebig-University Giessen~7~Giessen~401-450~~justus-liebig-university-giessen
+=521~Renmin (People's) University of China~5~Beijing~~301-400~renmin-peoples-university-china
+=521~University of Huddersfield~1~Huddersfield~451-500~~university-huddersfield
+=521~University of Jyväskylä~27~Jyväskylä~501-550~601-700~university-jyvaskyla
+525~University of Cyprus (UCY)~64~Nicosia~501-550~801-900~university-cyprus-ucy
+=526~Chandigarh University (Punjab)~25~Mohali~~~chandigarh-university-punjab
+=526~Université Laval~8~Québec~301-325~501-600~universite-laval
+=528~Asia Pacific University of Technology and Innovation (APU) Malaysia~14~Kuala Lumpur~1001-1200~~asia-pacific-university-technology-innovation-apu-malaysia
+=528~Northumbria University QAHE- London campus~1~Newcastle upon Tyne~~~northumbria-university-qahe-london-campus
+=530~Pontificia Universidad Católica Argentina~20~Buenos Aires~~~pontificia-universidad-catolica-argentina
+=530~Universidad Austral~20~Pilar~~~universidad-austral
+=530~University of Ljubljana~69~Ljubljana~801-1000~601-700~university-ljubljana
+=533~Belarusian State University~74~Minsk~2001+~~belarusian-state-university
+=533~Ben-Gurion University of The Negev~37~Be'er Sheva~551-600~401-500~ben-gurion-university-negev
+=533~University of Utah~0~Salt Lake City~=242~151-200~university-utah
+536~The University of Georgia~0~Athens~376-400~301-400~university-georgia
+=537~Saint Joseph University of Beirut (USJ)~39~Beirut~~~saint-joseph-university-beirut-usj
+=537~University of Iceland~81~Reykjavík~501-550~601-700~university-iceland
+=537~University of Windsor~8~Windsor~551-600~901-1000~university-windsor
+=540~Colorado State University~0~Fort Collins~~201-300~colorado-state-university
+=540~Iowa State University~0~Ames~401-450~401-500~iowa-state-university
+=540~Universität  Leipzig~7~Leipzig~~201-300~universitat-leipzig
+=540~Universiti Utara Malaysia (UUM)~14~Sintok~451-500~~universiti-utara-malaysia-uum
+544~University of Milano-Bicocca~21~Milano~~301-400~university-milano-bicocca
+545~Edith Cowan University~6~Joondalup~351-375~901-1000~edith-cowan-university
+=546~Florida State University~0~Tallahassee~326-350~301-400~florida-state-university
+=546~Indian Institute of Technology Indore~25~Indore~651-700~~indian-institute-technology-indore
+=546~University of Guelph~8~Guelph~451-500~701-800~university-guelph
+=549~Boston College~0~Chestnut Hill~=284~501-600~boston-college
+=549~Universiti Teknologi MARA - UiTM~14~Shah Alam~1401-1600~~universiti-teknologi-mara-uitm
+=551~Ain Shams University in Cairo (ASU, Cairo)~50~Cairo~1001-1200~701-800~ain-shams-university-cairo-asu-cairo
+=551~Charles Darwin University~6~Casuarina~451-500~~charles-darwin-university
+=551~Universidad de Santiago de Chile (USACH)~26~Santiago~1601-1800~~universidad-de-santiago-de-chile-usach
+=551~University of Houston~0~Houston~401-450~301-400~university-houston
+=555~Chiang Mai University~38~Chiang Mai~1001-1200~701-800~chiang-mai-university
+=555~Inha University~10~Incheon~701-800~901-1000~inha-university
+=555~Jawaharlal Nehru University~25~New Delhi~701-800~~jawaharlal-nehru-university
+=555~Thammasat University~38~Bangkok~1401-1600~~thammasat-university
+559~Al Ain University~32~Al Ain~401-450~~al-ain-university
+=560~Pakistan Institute of Engineering and Applied Sciences (PIEAS)~55~Islamabad~~~pakistan-institute-engineering-applied-sciences-pieas
+=560~University of Manitoba~8~Winnipeg~551-600~401-500~university-manitoba
+=560~University of Salamanca~33~Salamanca~801-1000~801-900~university-salamanca
+=560~University of Stirling~1~Stirling~501-550~801-900~university-stirling
+=560~Zhejiang University of Technology~5~Zhejiang~501-550~201-300~zhejiang-university-technology
+=565~Baku State University~87~Baku~1601-1800~~baku-state-university
+=565~Université Paul Sabatier Toulouse III~9~Toulouse~~~universite-paul-sabatier-toulouse-iii
+=567~Bangor University~1~Bangor~501-550~401-500~bangor-university
+=567~King Faisal University~16~Hofuf~551-600~701-800~king-faisal-university
+=567~Universität Jena~7~Jena~~401-500~universitat-jena
+=570~Ajou University~10~Suwon~451-500~901-1000~ajou-university
+=570~Hacettepe University~44~Ankara~801-1000~601-700~hacettepe-university
+=572~Paris Lodron University of Salzburg~30~Salzburg~701-800~~paris-lodron-university-salzburg
+=572~University of Minho~41~Braga~601-650~801-900~university-minho
+=572~University of Siena~21~Siena~376-400~701-800~university-siena
+=575~Birla Institute of Technology and Science, Pilani~25~Pilani~~~birla-institute-technology-science-pilani
+=575~Colorado School of Mines~0~Golden~451-500~601-700~colorado-school-mines
+=575~Hitotsubashi University~11~Tokyo~1001-1200~~hitotsubashi-university
+=575~Ulm University~7~Ulm~=239~401-500~ulm-university
+=575~University of Delaware~0~Newark~451-500~201-300~university-delaware
+=575~University of Hull~1~Hull~551-600~801-900~university-hull
+=581~Ateneo de Manila University~56~Quezon City~1001-1200~~ateneo-de-manila-university
+=581~Coventry University~1~Coventry~601-650~~coventry-university
+=581~Lingnan University, Hong Kong~4~Hong Kong~=257~~lingnan-university-hong-kong
+=581~Rensselaer Polytechnic Institute~0~Troy~601-650~501-600~rensselaer-polytechnic-institute
+=581~Universität Bremen~7~Bremen~351-375~501-600~universitat-bremen
+=581~University of Brescia~21~Brescia~401-450~601-700~university-brescia
+=581~Zhengzhou University~5~Zhengzhou~651-700~151-200~zhengzhou-university
+=588~Brno University of Technology~43~Brno~1201-1400~~brno-university-technology
+=588~Indian Institute of Technology Hyderabad (IITH)~25~Sangareddy~~~indian-institute-technology-hyderabad-iith
+=588~Saarland University~7~Saarbrücken~401-450~401-500~saarland-university
+=588~Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)~14~Pekan~601-650~~universiti-malaysia-pahang-al-sultan-abdullah-umpsa
+=588~University of the Punjab~55~Lahore~801-1000~801-900~university-punjab
+=588~Zayed University~32~Abu Dhabi~501-550~~zayed-university
+594~Technische Universität Bergakademie Freiberg~7~Freiberg~~~technische-universitat-bergakademie-freiberg
+=595~Eötvös Loránd University~60~Budapest~801-1000~501-600~eotvos-lorand-university
+=595~Ulster University~1~Belfast~651-700~801-900~ulster-university
+=597~Tulane University~0~New Orleans~401-450~501-600~tulane-university
+=597~University of Iowa~0~Iowa City~326-350~301-400~university-iowa
+=597~Vellore Institute of Technology (VIT), Vellore, India~25~Vellore~~601-700~vellore-institute-technology-vit-vellore-india
+=600~Ca' Foscari University of Venice~21~Venice~451-500~~ca-foscari-university-venice
+=600~China University of Petroleum, Beijing~5~Beijing~501-550~401-500~china-university-petroleum-beijing
+=600~Federal University of Minas Gerais (UFMG)~29~Belo Horizonte~801-1000~501-600~federal-university-minas-gerais-ufmg
+=600~Manchester Metropolitan University~1~Manchester~551-600~~manchester-metropolitan-university
+=600~Tallinn University of Technology (TalTech)~51~Tallinn~801-1000~~tallinn-university-technology-taltech
+=600~University of Debrecen~60~Debrecen~801-1000~~university-debrecen
+=600~University of Dhaka~67~Dhaka~1001-1200~~university-dhaka
+=600~University of Kwazulu-Natal~35~Durban~501-550~601-700~university-kwazulu-natal
+=608~American University of Ras Al Khaimah~32~Ras Al Khaimah~~~american-university-ras-al-khaimah
+=608~Free University of Bozen-Bolzano~21~Bolzano~401-450~~free-university-bozen-bolzano
+=608~Lahore University of Management Sciences (LUMS)~55~Lahore~1001-1200~~lahore-university-management-sciences-lums
+=608~Management and Science University~14~Shah Alam~501-550~~management-science-university
+=608~Taipei Medical University (TMU)~13~Taipei~326-350~~taipei-medical-university-tmu
+=613~National Chengchi University~13~Taipei City~1201-1400~~national-chengchi-university
+=613~Université Claude Bernard Lyon 1~9~Villeurbanne~701-800~201-300~universite-claude-bernard-lyon-1
+=613~Universiti Teknologi Brunei~48~Bandar Seri Begawan~~~universiti-teknologi-brunei
+=616~American University of the Middle East~65~Egaila~651-700~~american-university-middle-east
+=616~Canadian University Dubai~32~Dubai~~~canadian-university-dubai
+=616~Universitas Brawijaya~36~Malang~1401-1600~~universitas-brawijaya
+619~Peter the Great St. Petersburg Polytechnic University~24~St. Petersburg~1001-1200~~peter-great-st-petersburg-polytechnic-university
+=620~American University in Dubai~32~Dubai~~~american-university-dubai
+=620~Christian-Albrechts-University zu Kiel~7~Kiel~~~christian-albrechts-university-zu-kiel
+=620~HUFS - Hankuk (Korea) University of Foreign Studies~10~Seoul~~~hufs-hankuk-korea-university-foreign-studies
+=620~Illinois Institute of Technology~0~Chicago~301-325~901-1000~illinois-institute-technology
+=620~Isfahan University of Technology~52~Isfahan~701-800~~isfahan-university-technology
+=620~Pontifícia Universidade Católica do Rio de Janeiro~29~Rio de Janeiro~~~pontificia-universidade-catolica-do-rio-de-janeiro
+=626~Lebanese University~39~Beirut~1601-1800~~lebanese-university
+=626~National Research Nuclear University MEPhI (Moscow Engineering Physics Institute)~24~Moscow~801-1000~~national-research-nuclear-university-mephi-moscow-engineering-physics-institute
+=626~University of Eastern Finland~27~Kuopio~451-500~501-600~university-eastern-finland
+=629~Istanbul University~44~Istanbul~1001-1200~601-700~istanbul-university
+=629~Universidade de Santiago de Compostela~33~Santiago de Compostela~801-1000~501-600~universidade-de-santiago-de-compostela
+=629~University of Agriculture, Faisalabad~55~Faisalabad~701-800~~university-agriculture-faisalabad
+=629~University of Tromsø The Arctic University of Norway~28~Tromsø~~~university-tromso-arctic-university-norway
+633~University of Szeged~60~Szeged~1001-1200~501-600~university-szeged
+=634~Abai Kazakh National Pedagogical University (Abai University)~34~Almaty~2001+~~abai-kazakh-national-pedagogical-university-abai-university
+=634~Azerbaijan State University of Economics (UNEC)~87~Baku~701-800~~azerbaijan-state-university-economics-unec
+=634~National Chung Hsing University~13~Taichung City~1001-1200~~national-chung-hsing-university
+=634~Southern Cross University~6~Lismore~551-600~~southern-cross-university
+=634~Yildiz Technical University~44~Istanbul~801-1000~901-1000~yildiz-technical-university
+=639~COMSATS University Islamabad~55~Islamabad~651-700~801-900~comsats-university-islamabad
+=639~Hasselt University~15~Diepenbeek~351-375~701-800~hasselt-university
+=639~MGIMO University~24~Moscow~~~mgimo-university
+=639~Nottingham Trent University~1~Nottingham~601-650~701-800~nottingham-trent-university
+=643~Al-Ahliyya Amman University~47~Amman~376-400~~al-ahliyya-amman-university
+=643~Comillas Pontifical University~33~Madrid~~~comillas-pontifical-university
+=643~University of Hawaiʻi at Mānoa~0~Honolulu~~~university-hawaii-manoa
+=646~American University~0~Washington D.C~701-800~801-900~american-university
+=646~Institut National Polytechnique de Toulouse~9~Toulouse~~~institut-national-polytechnique-de-toulouse
+=646~Otto-von-Guericke-Universität Magdeburg~7~Magdeburg~651-700~~otto-von-guericke-universitat-magdeburg
+=649~Asia University Taiwan~13~Taichung City~551-600~~asia-university-taiwan
+=649~Beijing University of Chemical Technology~5~Beijing~551-600~201-300~beijing-university-chemical-technology
+=649~University of Crete~54~Heraklion~701-800~901-1000~university-crete
+=652~The Catholic University of Korea (CUK)~10~Gyeonggi~501-550~801-900~catholic-university-korea-cuk
+=652~Universidad de la República (Udelar)~62~Montevideo~~~universidad-de-la-republica-udelar
+=652~University of Chemistry and Technology, Prague~43~Prague~1401-1600~~university-chemistry-technology-prague
+=655~Applied Science University - Bahrain~68~Al-Ekir~~~applied-science-university-bahrain
+=655~Symbiosis International (Deemed University)~25~Pune~~~symbiosis-international-deemed-university
+=655~Universidad Adolfo Ibáñez~26~Santiago~1401-1600~~universidad-adolfo-ibanez
+=655~Université de Tunis El Manar~76~Tunis~801-1000~~universite-de-tunis-el-manar
+=659~China University of Mining and Technology~5~Xuzhou~~401-500~china-university-mining-technology
+=659~Florida International University (FIU)~0~Miami~501-550~701-800~florida-international-university-fiu
+=659~National Central University~13~Taoyuan~801-1000~~national-central-university
+=662~Chang Gung University~13~Taoyuan City~801-1000~~chang-gung-university
+=662~Comenius University Bratislava~70~Bratislava~1201-1400~~comenius-university-bratislava
+=662~Diponegoro University~36~Semarang~1401-1600~~diponegoro-university
+=662~Universidad de Concepción~26~Concepcion~1401-1600~~universidad-de-concepcion
+=662~Universita' Politecnica delle Marche~21~Ancona~~~universita-politecnica-delle-marche
+=662~University of Portsmouth~1~Portsmouth~401-450~901-1000~university-portsmouth
+668~École Centrale de Lyon~9~Lyon~801-1000~~ecole-centrale-de-lyon
+669~Toronto Metropolitan University (formerly Ryerson University)~8~Toronto~701-800~801-900~toronto-metropolitan-university-formerly-ryerson-university
+=670~Abo Akademi University~27~Turku~~~abo-akademi-university
+=670~Beirut Arab University~39~Beirut~801-1000~~beirut-arab-university
+=670~East China University of Science and Technology~5~Shanghai~551-600~201-300~east-china-university-science-technology
+=670~Lehigh University~0~Bethlehem~601-650~901-1000~lehigh-university
+=670~University of Fribourg~2~Fribourg~401-450~901-1000~university-fribourg
+=675~Nanjing University of Science and Technology~5~Nanjing~551-600~201-300~nanjing-university-science-technology
+=675~Stevens Institute of Technology~0~Hoboken~501-550~~stevens-institute-technology
+=677~China University of Geosciences~5~Wuhan~~201-300~china-university-geosciences
+=677~City University of New York~0~New York City~~~city-university-new-york
+=677~Jeonbuk National University~10~Jeonju~651-700~701-800~jeonbuk-national-university
+=677~Prince Sattam Bin Abdulaziz University~16~Al-Kharj~401-450~701-800~prince-sattam-bin-abdulaziz-university
+=677~University of New Brunswick~8~Fredericton~701-800~901-1000~university-new-brunswick
+=677~University of the Basque Country~33~Leioa~801-1000~301-400~university-basque-country
+=683~Konkuk University~10~Seoul~601-650~801-900~konkuk-university
+=683~Ritsumeikan University~11~Kyoto~1601-1800~~ritsumeikan-university
+=683~University of Klagenfurt~30~Klagenfurt~551-600~~university-klagenfurt
+=686~Jamia Millia Islamia~25~New Delhi~501-550~~jamia-millia-islamia
+=686~Kingston University, London~1~Kingston upon Thames~~~kingston-university-london
+=686~Université de Lille~9~Lille~651-700~401-500~universite-de-lille
+=686~University of Tabriz~52~Tabriz~701-800~~university-tabriz
+=686~University of Texas at Dallas~0~Richardson~451-500~301-400~university-texas-dallas
+=691~Eastern Mediterranean University~64~Famagusta~701-800~~eastern-mediterranean-university
+=691~Government College University, Faisalabad~55~Faisalabad~801-1000~~government-college-university-faisalabad
+=691~International Islamic University Malaysia (IIUM)~14~Kuala Lumpur~1201-1400~~international-islamic-university-malaysia-iium
+=691~TU Dortmund University~7~Dortmund~451-500~~tu-dortmund-university
+=691~University of Plymouth~1~Plymouth~551-600~601-700~university-plymouth
+=696~Karl-Franzens-Universität Graz~30~Graz~~~karl-franzens-universitat-graz
+=696~Kaunas University of Technology~59~Kaunas~1001-1200~~kaunas-university-technology
+=696~Universität Regensburg~7~Regensburg~451-500~401-500~universitat-regensburg
+=696~University of Malta~79~Msida~801-1000~~university-malta
+=696~Victoria University~6~Footscray~551-600~~victoria-university
+701-710~Cyprus University of Technology~64~Limassol~501-550~~cyprus-university-technology
+701-710~Goldsmiths, University of London~1~London~551-600~~goldsmiths-university-london
+701-710~Indian Institute of Technology (Indian School of Mines) Dhanbad (IIT ISM)~25~Dhanbad~~~indian-institute-technology-indian-school-mines-dhanbad-iit-ism
+701-710~Jiangsu University~5~Zhenjiang~501-550~201-300~jiangsu-university
+701-710~Lincoln University College~14~Petaling Jaya~1601-1800~~lincoln-university-college
+701-710~SEGi University~14~Kuala Lumpur~~~segi-university
+701-710~Thapar Institute of Engineering & Technology~25~Patiala~701-800~~thapar-institute-engineering-technology
+701-710~The University of Tennessee, Knoxville~0~Knoxville~501-550~301-400~university-tennessee-knoxville
+701-710~Universidad de Zaragoza~33~Zaragoza~1001-1200~401-500~universidad-de-zaragoza
+701-710~Universiti Malaysia Terengganu (UMT)~14~Kuala Terengganu~801-1000~~universiti-malaysia-terengganu-umt
+711-720~Ahlia University~68~Manama~=299~~ahlia-university
+711-720~Azerbaijan State Oil and Industry University~87~Baku~1801-2000~~azerbaijan-state-oil-industry-university
+711-720~Bangladesh University of Engineering and Technology~67~Dhaka~1001-1200~~bangladesh-university-engineering-technology
+711-720~Bar-Ilan University~37~Ramat Gan~651-700~501-600~bar-ilan-university
+711-720~Bharathiar University~25~Coimbatore~801-1000~~bharathiar-university
+711-720~Oregon State University~0~Corvallis~~201-300~oregon-state-university
+711-720~Palacký University Olomouc~43~Olomouc~1001-1200~801-900~palacky-university-olomouc
+711-720~Soochow University~5~Suzhou~~101-150~soochow-university
+711-720~Universidad Panamericana (UP)~31~Mexico City~2001+~~universidad-panamericana
+711-720~Université Côte d'Azur~9~Nice~701-800~501-600~universite-cote-dazur
+711-720~University of Nicosia~64~Nicosia~501-550~~university-nicosia
+711-720~University of Oregon~0~Eugene~376-400~501-600~university-oregon
+711-720~University of South Carolina~0~Columbia~451-500~401-500~university-south-carolina
+721-730~Jadavpur University~25~Kolkata~1201-1400~~jadavpur-university
+721-730~Kasetsart University~38~Bangkok~1601-1800~~kasetsart-university
+721-730~Lanzhou University~5~Lanzhou~~201-300~lanzhou-university
+721-730~Maynooth University~19~Maynooth~501-550~801-900~maynooth-university
+721-730~Memorial University of Newfoundland~8~St. John's~551-600~701-800~memorial-university-newfoundland
+721-730~Nanjing University of Aeronautics and Astronautics~5~Nanjing~651-700~201-300~nanjing-university-aeronautics-astronautics
+721-730~National Institute of Technology, Tiruchirappalli~25~Tiruchirappalli~~~national-institute-technology-tiruchirappalli
+721-730~Plekhanov Russian University of Economics~24~Moscow~1801-2000~~plekhanov-russian-university-economics
+721-730~TUHH Hamburg University of Technology~7~Hamburg~551-600~~tuhh-hamburg-university-technology
+721-730~University of Missouri, Columbia~0~Columbia~~201-300~university-missouri-columbia
+721-730~University of Zagreb~85~Zagreb~1201-1400~601-700~university-zagreb
+731-740~Adam Mickiewicz University, Poznań~45~Poznań~1001-1200~901-1000~adam-mickiewicz-university-poznan
+731-740~Ankara Üniversitesi~44~Ankara~~~ankara-universitesi
+731-740~Beijing Forestry University~5~Beijing~~601-700~beijing-forestry-university
+731-740~Beijing University of Technology~5~Beijing~~201-300~beijing-university-technology
+731-740~Czech University of Life Sciences in Prague~43~Prague~801-1000~901-1000~czech-university-life-sciences-prague
+731-740~Northwest Agriculture and Forestry University~5~Yangling~~~northwest-agriculture-forestry-university
+731-740~Syracuse University~0~Syracuse~451-500~801-900~syracuse-university
+731-740~Universidad de Alcalá (Madrid)~33~Madrid~801-1000~801-900~universidad-de-alcala-madrid
+731-740~Université de Rennes~9~Rennes~~401-500~universite-de-rennes
+731-740~University of Central Florida~0~Orlando~551-600~501-600~university-central-florida
+741-750~Far Eastern Federal University~24~Vladivostok~1801-2000~~far-eastern-federal-university
+741-750~National Research Tomsk Polytechnic University~24~Tomsk~~~national-research-tomsk-polytechnic-university
+741-750~New Jersey Institute of Technology (NJIT)~0~Newark~601-650~801-900~new-jersey-institute-technology-njit
+741-750~Umm Al-Qura University~16~Makkah~451-500~901-1000~umm-al-qura-university
+741-750~Universidade Federal do Rio Grande Do Sul~29~Porto Alegre~701-800~501-600~universidade-federal-do-rio-grande-do-sul
+741-750~University of Bari~21~Bari~~401-500~university-bari
+741-750~University of Cincinnati~0~Cincinnati~~301-400~university-cincinnati
+751-760~Brandeis University~0~Waltham~501-550~401-500~brandeis-university
+751-760~Budapest University of Technology and Economics~60~Budapest~1401-1600~901-1000~budapest-university-technology-economics
+751-760~De La Salle University~56~Manila~1801-2000~~de-la-salle-university
+751-760~Instituto Tecnológico Autónomo de México (ITAM)~31~Mexico City~~~instituto-tecnologico-autonomo-de-mexico-itam
+751-760~Missouri University of Science and Technology~0~Rolla~601-650~~missouri-university-science-technology
+751-760~O.P. Jindal Global University (JGU)~25~Sonepat~801-1000~~op-jindal-global-university-jgu
+751-760~Riga Technical University~72~Riga~801-1000~~riga-technical-university
+751-760~Sofia University "St. Kliment Ohridski"~86~Sofia~~901-1000~sofia-university-st-kliment-ohridski
+751-760~Temple University~0~Philadelphia~401-450~401-500~temple-university
+751-760~Vietnam National University, Hanoi~61~Hanoi~1201-1400~~vietnam-national-university-hanoi
+751-760~Vytautas Magnus University~59~Kaunas~1401-1600~~vytautas-magnus-university
+761-770~AGH University of Krakow~45~Krakow~1001-1200~701-800~agh-university-krakow
+761-770~Applied Science Private University - Jordan~47~Amman~401-450~~applied-science-private-university-jordan
+761-770~Holy Spirit University of Kaslik~39~Jounieh~801-1000~~holy-spirit-university-kaslik
+761-770~Norwegian University of Life Sciences~28~Ås~801-1000~~norwegian-university-life-sciences
+761-770~Texas Tech University~0~Lubbock~701-800~501-600~texas-tech-university
+761-770~University of Messina (UniME)~21~Messina~551-600~801-900~university-messina-unime
+761-770~University of South Florida~0~Tampa~401-450~401-500~university-south-florida
+761-770~University of Trieste~21~Trieste~551-600~601-700~university-trieste
+761-770~UWE Bristol (University of the West of England)~1~Bristol~651-700~~uwe-bristol-university-west-england
+771-780~Beijing Jiaotong University~5~Beijing~~401-500~beijing-jiaotong-university
+771-780~Drexel University~0~Philadelphia~376-400~401-500~drexel-university
+771-780~Jiangnan University~5~Wuxi~601-650~301-400~jiangnan-university
+771-780~Multimedia University (MMU)~14~Cyberjaya~801-1000~~multimedia-university-mmu
+771-780~Universidad San Francisco de Quito USFQ~66~Quito~1201-1400~~universidad-san-francisco-de-quito-usfq
+771-780~University of Hohenheim~7~Stuttgart~376-400~701-800~university-hohenheim
+771-780~University of New Mexico~0~Albuquerque~~501-600~university-new-mexico
+771-780~University of Oklahoma~0~Norman~~~university-oklahoma
+771-780~University of Patras~54~Patras~801-1000~~university-patras
+781-790~Auezov South Kazakhstan University (SKU)~34~Shymkent~~~auezov-south-kazakhstan-university-sku
+781-790~Chonnam National University~10~Gwangju~601-650~601-700~chonnam-national-university
+781-790~German Jordanian University~47~Amman~~~german-jordanian-university
+781-790~Hong Kong Metropolitan University~4~Hong Kong~~~hong-kong-metropolitan-university
+781-790~Kazakh National Agrarian Research University (KazNARU)~34~Almaty~2001+~~kazakh-national-agrarian-research-university-kaznaru
+781-790~Qassim University~16~Buraydah~801-1000~701-800~qassim-university
+781-790~Shahid Beheshti University (SBU)~52~Tehran~801-1000~~shahid-beheshti-university-sbu
+781-790~Technische Universität Braunschweig~7~Braunschweig~~701-800~technische-universitat-braunschweig
+781-790~Universidad de Palermo (UP)~20~Buenos Aires~~~universidad-de-palermo
+781-790~University of Dubai~32~Dubai~~~university-dubai
+781-790~University of Latvia~72~Riga~1001-1200~~university-latvia
+781-790~Verona University~21~Verona~451-500~601-700~verona-university
+791-800~Imam Mohammad Ibn Saud Islamic University – IMSIU~16~Riyadh~601-650~601-700~imam-mohammad-ibn-saud-islamic-university-imsiu
+791-800~Lovely Professional University (LPU)~25~Chaheru~501-550~~lovely-professional-university-lpu
+791-800~Near East University~64~Lefkosa~501-550~~near-east-university
+791-800~Savitribai Phule Pune University~25~Pune~1001-1200~~savitribai-phule-pune-university
+791-800~Shiraz University~52~Shiraz~801-1000~~shiraz-university
+791-800~Taras Shevchenko National University of Kyiv~63~Kyiv~1801-2000~~taras-shevchenko-national-university-kyiv
+791-800~Technological University Dublin~19~Dublin~1001-1200~~technological-university-dublin
+791-800~Universidade Católica Portuguesa~41~Lisbon~~~universidade-catolica-portuguesa
+791-800~University of Engineering & Technology (UET) Lahore~55~Lahore~1201-1400~~university-engineering-technology-uet-lahore
+791-800~University of Greenwich~1~Greenwich~601-650~701-800~university-greenwich
+791-800~University of Pecs~60~Pécs~1001-1200~~university-pecs
+791-800~VILNIUS TECH (Vilnius Gediminas Technical University)~59~Vilnius~1401-1600~~vilnius-tech-vilnius-gediminas-technical-university
+791-800~Yeungnam University~10~Gyeongsan~601-650~501-600~yeungnam-university
+801-850~Aberystwyth University~1~Aberystwyth~701-800~~aberystwyth-university
+801-850~Alexandria University~50~Alexandria~801-1000~601-700~alexandria-university
+801-850~Alfaisal University~16~Riyadh~501-550~~alfaisal-university
+801-850~American University of Central Asia~73~Bishkek~~~american-university-central-asia
+801-850~Azerbaijan Technical University~87~Baku~2001+~~azerbaijan-technical-university
+801-850~Bournemouth University~1~Poole~501-550~~bournemouth-university
+801-850~Carleton University~8~Ottawa~551-600~501-600~carleton-university
+801-850~Chungnam National University~10~Daejeon~1001-1200~701-800~chungnam-national-university
+801-850~Edinburgh Napier University~1~Edinburgh~601-650~~edinburgh-napier-university
+801-850~Egypt Japan University of Science & Technology~50~New Borg El Arab~801-1000~~egypt-japan-university-science-technology
+801-850~El Colegio de México, A.C.~31~Mexico City~~~el-colegio-de-mexico-ac
+801-850~Gdańsk University of Technology~45~Gdańsk~1001-1200~~gdansk-university-technology
+801-850~Georgia State University~0~Atlanta~601-650~601-700~georgia-state-university
+801-850~ITMO University~24~St. Petersburg~1001-1200~~itmo-university
+801-850~Keele University~1~Keele~601-650~801-900~keele-university
+801-850~Khazar University~87~Baku~~~khazar-university
+801-850~Martin-Luther-Universität Halle-Wittenberg~7~Halle~~~martin-luther-universitat-halle-wittenberg
+801-850~National University of Uzbekistan named after Mirzo Ulugbek~57~Tashkent~1201-1400~~national-university-uzbekistan-named-after-mirzo-ulugbek
+801-850~Ocean University of China~5~Qingdao~601-650~201-300~ocean-university-china
+801-850~Princess Nourah bint Abdulrahman University~16~Riyadh~451-500~301-400~princess-nourah-bint-abdulrahman-university
+801-850~Rutgers University–Newark~0~Newark~~~rutgers-university-newark
+801-850~Saveetha Institute of Medical And Technical Sciences (SIMATS)~25~Tiruvallur~~~saveetha-institute-medical-technical-sciences-simats-tamil-naduindia
+801-850~The National University of Science and Technology MISIS~24~Moscow~1001-1200~~national-university-science-technology-misis
+801-850~Ton Duc Thang University~61~Ho Chi Minh City~1001-1200~~ton-duc-thang-university
+801-850~Universidad Católica del Uruguay (UCU)~62~Montevideo~~~universidad-catolica-del-uruguay-ucu
+801-850~Universidad Central de Venezuela~75~Caracas~~~universidad-central-de-venezuela
+801-850~Universidad Nacional de Córdoba - UNC~20~Córdoba~~~universidad-nacional-de-cordoba-unc
+801-850~Universidade de Vigo~33~Vigo~801-1000~901-1000~universidade-de-vigo
+801-850~Universidade Federal de São Paulo~29~São Paulo~801-1000~701-800~universidade-federal-de-sao-paulo
+801-850~Universität Duisburg-Essen~7~Duisburg~=292~301-400~universitat-duisburg-essen
+801-850~Université de Lorraine~9~Nancy~~301-400~universite-de-lorraine
+801-850~Universiti Tunku Abdul Rahman (UTAR)~14~Kampar~801-1000~~universiti-tunku-abdul-rahman-utar
+801-850~University of Baghdad~80~Baghdad~1601-1800~~university-baghdad
+801-850~University of Belgrade~77~Belgrade~~501-600~university-belgrade
+801-850~University of Bucharest~71~Bucharest~801-1000~~university-bucharest
+801-850~University of Haifa~37~Haifa~701-800~601-700~university-haifa
+801-850~University of Maryland, Baltimore~0~Baltimore~~501-600~university-maryland-baltimore
+801-850~University of Maryland, Baltimore County~0~Baltimore~701-800~601-700~university-maryland-baltimore-county
+801-850~University of Modena and Reggio Emilia~21~Modena~551-600~701-800~university-modena-reggio-emilia
+801-850~University of Mons~15~Mons~701-800~~university-mons
+801-850~University of Namur~15~Namur~801-1000~~university-namur
+801-850~University of Nebraska - Lincoln~0~Lincoln~601-650~301-400~university-nebraska-lincoln
+801-850~University of Palermo~21~Palermo~551-600~501-600~university-palermo
+801-850~Viet Nam National University Ho Chi Minh City (VNU-HCM)~61~Ho Chi Minh City~~~viet-nam-national-university-ho-chi-minh-city-vnu-hcm
+801-850~Wake Forest University~0~Winston-Salem~451-500~501-600~wake-forest-university
+801-850~Wayne State University~0~Detroit~601-650~701-800~wayne-state-university
+851-900~Auburn University~0~Auburn~601-650~401-500~auburn-university
+851-900~Australian Catholic University~6~Melbourne~401-450~501-600~australian-catholic-university
+851-900~Babes-Bolyai University~71~Cluj-Napoca~1201-1400~~babes-bolyai-university
+851-900~Baku Engineering University~87~Khirdalan~~~baku-engineering-university
+851-900~Catania University~21~Catania~551-600~401-500~catania-university
+851-900~Chiba University~11~Chiba~1001-1200~601-700~chiba-university
+851-900~De Montfort University~1~Leicester~701-800~~de-montfort-university
+851-900~Donghua University~5~Shanghai~451-500~401-500~donghua-university
+851-900~Gebze Technical University (GTU)~44~Gebze~1001-1200~~gebze-technical-university-gtu
+851-900~Gulf University for Science and Technology~65~Kuwait City~451-500~~gulf-university-science-technology
+851-900~Indian Institute of Technology Gandhinagar (IITGN)~25~Gandhinagar~801-1000~~indian-institute-technology-gandhinagar-iitgn
+851-900~Iscte - University Institute of Lisbon~41~Lisbon~651-700~~iscte-university-institute-lisbon
+851-900~Khoja Akhmet Yassawi International Kazakh-Turkish University~34~Turkestan~~~khoja-akhmet-yassawi-international-kazakh-turkish-university
+851-900~Kuwait University~65~Kuwait City~1401-1600~~kuwait-university
+851-900~Liverpool John Moores University~1~Liverpool~551-600~501-600~liverpool-john-moores-university
+851-900~Manipal Academy of Higher Education~25~Manipal~~~manipal-academy-higher-education-manipal-karnataka-india
+851-900~Montanuniversität Leoben~30~Leoben~801-1000~~montanuniversitat-leoben
+851-900~Igor Sikorsky Kyiv Polytechnic Institute~63~Kyiv~2001+~~national-technical-university-ukraine-igor-sikorsky-kyiv-polytechnic-institute
+851-900~Pontificia Universidad Católica de Valparaíso~26~Valparaíso~~~pontificia-universidad-catolica-de-valparaiso
+851-900~Prince of Songkla University~38~Hat Yai~1201-1400~~prince-songkla-university
+851-900~Sechenov University~24~Moscow~1201-1400~~sechenov-university
+851-900~Southwest Jiaotong University~5~Chengdu~701-800~301-400~southwest-jiaotong-university
+851-900~Taif University~16~Ta'if~701-800~401-500~taif-university
+851-900~The New School~0~New York~~~new-school-new-york-city-paris
+851-900~Tokyo University of Science~11~Tokyo~1401-1600~601-700~tokyo-university-science
+851-900~Universidad de Antioquia~40~Medellin~1401-1600~801-900~universidad-de-antioquia
+851-900~Universidad de La Habana~84~Havana~~~universidad-de-la-habana
+851-900~Universidad de Montevideo (UM)~62~Montevideo~~~universidad-de-montevideo-um
+851-900~Universidad Iberoamericana Ciudad de México - IBERO~31~Mexico City~~~universidad-iberoamericana-ciudad-de-mexico-ibero
+851-900~Universidade de Brasília~29~Brasília~1401-1600~801-900~universidade-de-brasilia
+851-900~University of Tuscia~21~Viterbo~701-800~~universita-degli-studi-della-tuscia-university-tuscia
+851-900~Università degli studi Roma Tre~21~Rome~~~universita-degli-studi-roma-tre
+851-900~Universitas Hasanuddin~36~Makassar~1801-2000~~universitas-hasanuddin
+851-900~Universitat Rovira i Virgili~33~Tarragona~701-800~801-900~universitat-rovira-i-virgili
+851-900~Universiti Pendidikan Sultan Idris (UPSI)~14~Tanjong Malim~601-650~~universiti-pendidikan-sultan-idris-upsi
+851-900~University of Alicante~33~Alicante~1001-1200~901-1000~university-alicante
+851-900~University of Calabria~21~Rende~651-700~701-800~university-calabria
+851-900~University of Colorado Denver~0~Denver~376-400~~university-colorado-denver-anschutz-medical-campus
+851-900~University of Ghana~82~Legon~801-1000~~university-ghana
+851-900~University of Hertfordshire~1~Hatfield~701-800~~university-hertfordshire
+851-900~University of Hyderabad~25~Hyderabad~801-1000~~university-hyderabad
+851-900~University of Lincoln~1~Lincoln~701-800~~university-lincoln
+851-900~University of Salerno~21~Fisciano~651-700~801-900~university-salerno
+851-900~University of Seoul~10~Seoul~1201-1400~~university-seoul
+851-900~University of Stavanger~28~Stavanger~~~university-stavanger
+851-900~University of the Arts London~1~London~1401-1600~~university-arts-london
+851-900~University of the Sunshine Coast~6~Sippy Downs~551-600~701-800~university-sunshine-coast
+851-900~University of Ulsan~10~Ulsan~501-550~701-800~university-ulsan
+851-900~University of Westminster~1~London~801-1000~~university-westminster
+851-900~University of Wroclaw~45~Wroclaw~~~university-wroclaw
+851-900~V. N. Karazin Kharkiv National University~63~Kharkiv~1801-2000~~v-n-karazin-kharkiv-national-university
+851-900~Williams College~0~Williamstown~~~williams-college
+851-900~Xidian University~5~Xi'an~601-650~301-400~xidian-university
+851-900~Zurich University of Applied Sciences (ZHAW)~2~Winterthur~801-1000~~zurich-university-applied-sciences-zhaw
+901-950~Al-Quds University~78~East Jerusalem~~~al-quds-university
+901-950~Altai State University~24~Barnaul~1801-2000~~altai-state-university
+901-950~Amity University~25~Noida~~~amity-university
+901-950~Belarusian National Technical University (BNTU)~74~Minsk~~~belarusian-national-technical-university-bntu
+901-950~Bina Nusantara University (BINUS)~36~Jakarta~~~bina-nusantara-university-binus
+901-950~CY Cergy Paris University~9~Paris~1201-1400~~cy-cergy-paris-university
+901-950~Dhofar University~46~Salalah~601-650~~dhofar-university
+901-950~Effat University~16~Jeddah~601-650~~effat-university
+901-950~Escuela Superior Politécnica del Litoral (ESPOL)~66~Guayaquil~1401-1600~~escuela-superior-politecnica-del-litoral-espol
+901-950~European University of Lefke~64~Lefke~601-650~~european-university-lefke
+901-950~Gachon University~10~Seongnam~451-500~701-800~gachon-university
+901-950~Instituto Politécnico Nacional (IPN)~31~Mexico City~2001+~~instituto-politecnico-nacional-ipn
+901-950~Kaohsiung Medical University~13~Kaohsiung~801-1000~~kaohsiung-medical-university
+901-950~Khon Kaen University~38~Khon Kaen~1201-1400~~khon-kaen-university
+901-950~Kyrgyz Russian Slavic University~73~Bishkek~~~kyrgyz-russian-slavic-university
+901-950~London South Bank University~1~London~701-800~~london-south-bank-university
+901-950~Louisiana State University~0~Baton Rouge~701-800~~louisiana-state-university
+901-950~Middlesex University~1~London~601-650~~middlesex-university
+901-950~Nanjing Agricultural University~5~Nanjing~~201-300~nanjing-agricultural-university
+901-950~Nanjing Normal University~5~Nanjing~801-1000~301-400~nanjing-normal-university
+901-950~Nantes Université~9~Nantes~701-800~601-700~nantes-universite
+901-950~North South University~67~Dhaka~801-1000~~north-south-university
+901-950~Oklahoma State University~0~Stillwater~651-700~701-800~oklahoma-state-university
+901-950~Osaka Metropolitan University~11~Osaka~1401-1600~501-600~osaka-metropolitan-university
+901-950~Rhodes University~35~Makhanda~~~rhodes-university
+901-950~Tallinn University~51~Tallinn~1001-1200~~tallinn-university
+901-950~Universidad de los Andes - Chile~26~Santiago~1601-1800~~universidad-de-los-andes-chile
+901-950~Universidad de Oviedo~33~Oviedo~1001-1200~801-900~universidad-de-oviedo
+901-950~Universidad del Rosario~40~Bogotá~1601-1800~~universidad-del-rosario
+901-950~Universidad Espíritu Santo (UEES)~66~Samborondón~~~universidad-espiritu-santo-uees-ecuador
+901-950~Universidad Europea~33~Madrid~801-1000~~universidad-europea
+901-950~Universidade Federal de Santa Catarina~29~Florianópolis~801-1000~701-800~universidade-federal-de-santa-catarina
+901-950~University of Ferrara~21~Ferrara~651-700~601-700~universita-degli-studi-di-ferrara
+901-950~Universitat Internacional de Catalunya~33~Barcelona~801-1000~~universitat-internacional-de-catalunya
+901-950~Universität Rostock~7~Rostock~~501-600~universitat-rostock
+901-950~Université Paris-Est Créteil Val de Marne~9~Créteil~~~universite-paris-est-creteil-val-de-marne
+901-950~Université Sorbonne Paris Nord~9~Villetaneuse~~~universite-sorbonne-paris-nord
+901-950~University of Beira Interior~41~Covilhã~701-800~~university-beira-interior
+901-950~University of Brighton~1~Brighton~701-800~~university-brighton
+901-950~University of Calcutta~25~Kolkata~~~university-calcutta
+901-950~University of Gdańsk~45~Gdańsk~1401-1600~~university-gdansk
+901-950~University of Kentucky~0~Lexington~451-500~301-400~university-kentucky
+901-950~University of Maribor~69~Maribor~1201-1400~~university-maribor
+901-950~University of Mumbai~25~Mumbai~~~university-mumbai
+901-950~University of Nizwa~46~Nizwa~651-700~~university-nizwa
+901-950~UPES~25~Dehradun~601-650~~upes
+901-950~Worcester Polytechnic Institute~0~Worcester~701-800~901-1000~worcester-polytechnic-institute
+901-950~Wroclaw University of Science and Technology (Wrocław Tech)~45~Wrocław~1401-1600~901-1000~wroclaw-university-science-technology-wroclaw-tech
+901-950~Yarmouk University~47~Irbid~601-650~~yarmouk-university
+901-950~Yeshiva University~0~New York City~~~yeshiva-university
+951-1000~Addis Ababa University~83~Addis Ababa~~701-800~addis-ababa-university
+951-1000~Aga Khan University~55~Karachi~~~aga-khan-university
+951-1000~Azerbaijan University of Architecture and Construction (AzUAC)~87~Baku~~~azerbaijan-university-architecture-construction-azuac
+951-1000~Banaras Hindu University~25~Varanasi~551-600~901-1000~banaras-hindu-university
+951-1000~Charles Sturt University~6~Bathurst~651-700~~charles-sturt-university
+951-1000~Chungbuk National University~10~Cheongju~801-1000~601-700~chungbuk-national-university
+951-1000~Clark University~0~Worcester~1001-1200~~clark-university
+951-1000~Clemson University~0~Clemson~701-800~501-600~clemson-university
+951-1000~Future University in Egypt~50~New Cairo~801-1000~~future-university-egypt
+951-1000~IMU University~14~Kuala Lumpur~~~imu-university
+951-1000~Jouf University~16~Sakaka~651-700~~jouf-university
+951-1000~Kanazawa University~11~Kanazawa~1001-1200~901-1000~kanazawa-university
+951-1000~Macao Polytechnic University~42~Macau~~~macao-polytechnic-university
+951-1000~Mendel University in Brno~43~Brno~1201-1400~~mendel-university-brno
+951-1000~Nagasaki University~11~Nagasaki~1201-1400~801-900~nagasaki-university
+951-1000~Buketov Karaganda National Research University~34~Karaganda~~~nlc-buketov-karaganda-national-research-university
+951-1000~Philipps-Universität Marburg~7~Marburg~~~philipps-universitat-marburg
+951-1000~Politecnico di Bari~21~Bari~~~politecnico-di-bari
+951-1000~Princess Sumaya University for Technology~47~Amman~~~princess-sumaya-university-technology
+951-1000~Rochester Institute of Technology (RIT)~0~Rochester~701-800~~rochester-institute-technology-rit
+951-1000~Slovak University of Technology in Bratislava~70~Bratislava~1401-1600~~slovak-university-technology-bratislava
+951-1000~Sohar University~46~Sohar~801-1000~~sohar-university
+951-1000~Sophia University~11~Tokyo~2001+~~sophia-university
+951-1000~South Ural State University~24~Chelyabinsk~~~south-ural-state-university-national-research-university
+951-1000~Southwest University~5~Chongqing~~301-400~southwest-university
+951-1000~Tokyo University of Agriculture and Technology~11~Tokyo~1001-1200~~tokyo-university-agriculture-technology
+951-1000~The University of Lahore~55~Lahore~701-800~~university-lahore
+951-1000~Universidad Anáhuac México~31~Huixquilucan~~~universidad-anahuac-mexico
+951-1000~Universidad de Córdoba~33~Córdoba~1001-1200~~universidad-de-cordoba
+951-1000~Universidad de Valladolid~33~Valladolid~1201-1400~901-1000~universidad-de-valladolid
+951-1000~Universidad Nacional Mayor de San Marcos~49~Lima~2001+~~universidad-nacional-mayor-de-san-marcos
+951-1000~Università degli Studi della Campania Luigi Vanvitelli~21~Caserta~~~universit-degli-studi-della-campania-luigi-vanvitelli
+951-1000~Universitas Sebelas Maret (UNS)~36~Surakarta~1001-1200~~universitas-sebelas-maret-uns
+951-1000~Université de Franche-Comté~9~Besançon~~~universite-de-franche-comte
+951-1000~Université de Sherbrooke~8~Sherbrooke~~601-700~universite-de-sherbrooke
+951-1000~Université du Québec~8~Québec~501-550~~universite-du-quebec
+951-1000~University at Albany - State University of New York~0~Albany~~~university-albany-state-university-new-york
+951-1000~University Duesseldorf~7~Düsseldorf~~~university-duesseldorf
+951-1000~University of Alabama at Birmingham~0~Birmingham~~401-500~university-alabama-birmingham
+951-1000~University of Alaska Fairbanks~0~Fairbanks~701-800~801-900~university-alaska-fairbanks
+951-1000~University of Bahrain~68~Zallaq~801-1000~~university-bahrain
+951-1000~University of Cyberjaya~14~Cyberjaya~~~university-cyberjaya
+951-1000~University of Peshawar~55~Peshawar~1001-1200~~university-peshawar
+951-1000~University of Santo Tomas~56~Manila~1601-1800~~university-santo-tomas
+951-1000~University of South Africa~35~Pretoria~1201-1400~801-900~university-south-africa
