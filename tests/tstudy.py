@@ -1,3 +1,4 @@
+import os
 import asyncio
 from playwright.async_api import async_playwright
 U="file://"+__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__file__),"..","index.html"))+""
@@ -15,7 +16,7 @@ async def run():
       await pg.click("#gAll");n_all=await pg.locator("#gList .gc").count()
       print(cty,'|',gc,'\n   ',names,'all=',n_all)
       if cty=="7": 
-        await pg.click("#gAll");await pg.screenshot(path="/home/claude/s_gstudy.png")
+        await pg.click("#gAll");await pg.screenshot(path=f"/tmp/s_gstudy.png")
       await pg.close()
     print("ERR",errs);await b.close()
 asyncio.run(run())

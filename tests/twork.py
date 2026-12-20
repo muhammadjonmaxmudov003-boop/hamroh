@@ -1,3 +1,4 @@
+import os
 import asyncio,sys
 from playwright.async_api import async_playwright
 U="file://"+__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__file__),"..","index.html"))+""
@@ -14,14 +15,14 @@ async def run():
       await pg.click("#workCard [data-work]");await pg.wait_for_timeout(200)
       if LANG!="uz":
         for x in await pg.evaluate(JS): out.add(x)
-      if cc=="10" and LANG=="uz": await pg.screenshot(path="/home/claude/s_work.png")
+      if cc=="10" and LANG=="uz": await pg.screenshot(path=f"/tmp/s_work.png")
       await pg.click("[data-ix=close]");await pg.wait_for_timeout(200)
       vis=await pg.is_hidden("#infoSheet")
       if not vis: errs.append("sheet not closed "+cc)
       if cc=="21":
         await pg.click("#meBtn");await pg.wait_for_timeout(200)
         await pg.click("[data-pv=vis]");await pg.click("input[data-pv=nm][value=anon]");await pg.click("input[data-pv=dm][value=none]")
-        if LANG=="uz": await pg.screenshot(path="/home/claude/s_priv.png",full_page=True)
+        if LANG=="uz": await pg.screenshot(path=f"/tmp/s_priv.png",full_page=True)
         if LANG!="uz":
           for x in await pg.evaluate(JS): out.add(x)
         pv=await pg.evaluate("JSON.parse(localStorage.getItem('hamroh.v2')).priv");print('priv',pv)

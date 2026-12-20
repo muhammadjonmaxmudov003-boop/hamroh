@@ -1,3 +1,4 @@
+import os
 import asyncio
 from playwright.async_api import async_playwright
 URL=""+__import__("pathlib").Path(__file__).resolve().parent.parent.joinpath("index.html").as_uri()+""

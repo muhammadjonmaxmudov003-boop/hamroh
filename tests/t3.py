@@ -1,6 +1,7 @@
 import asyncio, datetime
 from playwright.async_api import async_playwright
-URL=""+__import__("pathlib").Path(__file__).resolve().parent.parent.joinpath("index.html").as_uri()+""
+import os
+URL="file://"+os.path.abspath(os.path.join(os.path.dirname(__file__),"..","index.html"))
 async def run():
   async with async_playwright() as p:
     b=await p.chromium.launch(); errs=[]
@@ -18,14 +19,14 @@ async def run():
       vis=lambda: pg.evaluate("document.querySelector('.view.on').id")
       ov=lambda: pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1")
       await pg.goto(URL)
-      if name in("android_small","iphone_15","laptop","android_dark"): await pg.screenshot(path=f"screenshots/s_{name}_welcome.png")
+      if name in("android_small","iphone_15","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_welcome.png")
       # partner from welcome (no login)
       await tap("[data-ob=partner]"); assert await vis()=="v-partner"
       await tap("#pForm button[type=submit]"); e1=await pg.inner_text("#pErr")
       await pg.fill("#pName","Test markaz"); await tap("[data-pt='1']"); await pg.fill("#pMsg","IELTS kurslari"); await tap("#pForm button[type=submit]")
       toast=await pg.inner_text("#pToast"); tg=await pg.get_attribute("#pToast a","href")
       tel=await pg.get_attribute("a[href^='tel:']","href")
-      if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"screenshots/s_{name}_partner.png",full_page=True)
+      if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_partner.png",full_page=True)
       o_partner=await ov()
       await tap("#partBack"); assert await vis()=="v-onb"
       # flow
@@ -36,30 +37,30 @@ async def run():
       for s in ["[data-k=edu] [data-val=ba]","[data-k=field] [data-val='0']","[data-k=lang] [data-val=i6]"]: await tap(s)
       n=await pg.locator("[data-add]").count()
       for i in range(n): await pg.locator("[data-add]").nth(i).click()
-      if name in("android_small","iphone_15"): await pg.screenshot(path=f"screenshots/s_{name}_match.png",full_page=True)
+      if name in("android_small","iphone_15"): await pg.screenshot(path=f"/tmp/s_{name}_match.png",full_page=True)
       o_match=await ov()
       await tap("#matchDone"); apps=await pg.locator(".app-c").count()
       await pg.fill("[data-dl='0']",dl); await pg.dispatch_event("[data-dl='0']","change")
       await tap("[data-mail='0']"); await tap("[data-sample]"); await tap("[data-an='0']"); an=(await pg.inner_text(".res"))[:60]
       await tap("[data-set='0']"); await pg.select_option("[data-st='1']","5")
       await tap("[data-choose='1']"); await tap("[data-ok='1']")
-      if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"screenshots/s_{name}_apps.png",full_page=True)
+      if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_apps.png",full_page=True)
       o_apps=await ov()
       await tap(".tabs [data-v=home]")
       dlv=await pg.is_visible("#dlCard")
       await tap("#nextCard [data-go]"); await pg.check("[data-step='0-0']"); await tap("[data-na='0-1']")
       await tap("details.gl summary >> nth=0")
       nxt=(await pg.inner_text("#nextCard")).replace("\n"," | ")
-      if name in("android_small","iphone_15","laptop","android_dark"): await pg.screenshot(path=f"screenshots/s_{name}_home.png",full_page=True)
+      if name in("android_small","iphone_15","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_home.png",full_page=True)
       o_home=await ov()
-      await tap(".tabs [data-v=ai]"); await tap("#aiQs button >> nth=0"); await pg.fill("#aiForm input","ob-havo?"); await tap("#aiForm button")
+      await tap(".tabs [data-v=home]"); await tap("#aiCard [data-go=ai]"); await tap("#aiQs button >> nth=0"); await pg.fill("#aiForm input","ob-havo?"); await tap("#aiForm button")
       await tap(".tabs [data-v=docs]")
       async with pg.expect_file_chooser() as fc: await tap("[data-up=Pasport]")
       f=await fc.value; await f.set_files({"name":"IMG_2026.HEIC","mimeType":"image/heic","buffer":b"x"}); fn=await pg.inner_text("#docList .fn")
       await tap(".tabs [data-v=comm]"); await pg.fill("#c-grp input","Salom"); await tap("#c-grp button[type=submit]")
       await tap("[data-seg=ppl]"); await tap("[data-dm] >> nth=0"); who=await pg.inner_text("#dmName"); await tap("#dmReport")
       blocked=who not in await pg.inner_text("#pplWrap")
-      if name=="android_small": await pg.screenshot(path=f"screenshots/s_{name}_comm.png",full_page=True)
+      if name=="android_small": await pg.screenshot(path=f"/tmp/s_{name}_comm.png",full_page=True)
       o_comm=await ov()
       await tap("#meBtn"); await tap("#toPartner"); pv=await vis(); await tap("#partBack"); pv2=await vis()
       # tab bar not covering last content
