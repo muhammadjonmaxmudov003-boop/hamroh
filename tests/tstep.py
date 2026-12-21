@@ -11,7 +11,7 @@ async def run():
       await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
       await pg.fill("#oName","Ali");await tap("[data-ob=name]");await tap("[data-mode=plan]")
       if cty=="9": await tap("[data-ob=allc]")
-      await tap(f"[data-cty='{cty}']");await tap("[data-ob=no]")
+      await tap(f"[data-cty='{cty}']");await tap("[data-ob=cnext]");await tap("[data-ob=no]")
       await pg.evaluate("location.hash='#home'");await pg.wait_for_timeout(200)
       # open last stage (arrival)
       n=await pg.locator("[data-stg]").count();await pg.locator("[data-stg]").nth(n-1).click();await pg.wait_for_timeout(150)

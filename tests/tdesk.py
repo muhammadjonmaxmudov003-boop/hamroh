@@ -12,7 +12,7 @@ async def run():
       if w==1440 and lang=="uz": await pg.screenshot(path=f"/tmp/d_onb.png")
       await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
       if w==390: await pg.screenshot(path=f"/tmp/m_cty.png")
-      await pg.click(f"[data-cty='{cty}']");await pg.click("[data-ob=no]")
+      await pg.click(f"[data-cty='{cty}']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]")
       await pg.evaluate("location.hash='#home'");await pg.wait_for_timeout(300)
       sub=await pg.inner_text("#helloSub");print(w,lang,'sub:',sub)
       await pg.screenshot(path=f"/tmp/d_home_{w}_{lang}.png",full_page=(w<800))
