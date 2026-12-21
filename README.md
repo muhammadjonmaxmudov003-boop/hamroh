@@ -1,13 +1,16 @@
 # Hamroh — chet elda o‘qish uchun yo‘ldosh ilova (sinov versiyasi)
 
+> **In English.** Hamroh ("companion") is a web app that helps young people from Uzbekistan study abroad: a full step-by-step guide for Italy and short ones for 13 more countries, 21 grants, university search, deadlines, and help with understanding emails from universities. It works in Uzbek, Russian and English, installs on a phone and opens offline. Test version, built with AI coding tools by Muhammadjon Makhmudov.
+> [Open the app](https://muhammadjonmaxmudov003-boop.github.io/hamroh/)
+
 Hamroh — O‘zbekiston yoshlariga chet elda o‘qishga topshirish, viza, hujjatlar, grantlar va kelgandan keyingi hayotda yordam beradigan ilova.
 
 ## Imkoniyatlar
 - **3 til** — oʻzbek, rus va ingliz tillari (birinchi ekranda va Profilda almashtiriladi).
-- **Yo‘lim** — bosqichma-bosqich yo‘riqnoma (Italiya uchun to‘liq, 12 davlat uchun qisqa).
+- **Yo‘lim** — bosqichma-bosqich yo‘riqnoma (Italiya uchun to‘liq, yana 13 davlat uchun qisqa).
 - **Arizalar** — bir nechta universitetga ariza, holatlarni kuzatish, muddatlar, universitet xatini tahlil qilish.
 - **Universitetlar** — QS TOP 1000 (QS 2027), THE 2027 va ARWU 2026 reytinglari bilan.
-- **Grantlar** — 17 ta dastur: El-yurt umidi, GKS, KOICA, DAAD, FLEX, Fulbright, Chevening, Erasmus Mundus, Stipendium Hungaricum, Türkiye Bursları, CSC, MEXT, MAECI, Invest Your Talent, DSU, Eiffel, Rossiya kvotasi.
+- **Grantlar** — 21 ta dastur: El-yurt umidi, GKS, KOICA, DAAD, FLEX, Fulbright, Chevening, Erasmus Mundus, Stipendium Hungaricum, Türkiye Bursları, CSC, MEXT, MAECI, Invest Your Talent, DSU, Eiffel, Rossiya kvotasi; o‘qiyotganlar uchun Deutschlandstipendium, GKS (o‘z hisobidan o‘qiyotganlarga), JASSO va Erasmus+ almashinuvi.
 - **Yordamchi, Hujjatlar, Hamjamiyat, Hamkorlik** bo‘limlari.
 
 ## Ilovani ochish va o‘rnatish
