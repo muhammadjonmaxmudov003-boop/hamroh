@@ -24,7 +24,7 @@ async def run():
       await tap("[data-ob=partner]"); assert await vis()=="v-partner"
       await tap("#pForm button[type=submit]"); e1=await pg.inner_text("#pErr")
       await pg.fill("#pName","Test markaz"); await tap("[data-pt='1']"); await pg.fill("#pMsg","IELTS kurslari"); await tap("#pForm button[type=submit]")
-      toast=await pg.inner_text("#pToast"); tg=await pg.get_attribute("#pToast a","href")
+      await pg.wait_for_timeout(1000); toast=await pg.inner_text("#pToast"); tg=await pg.get_attribute("#pToast a","href")
       tel=await pg.get_attribute("a[href^='tel:']","href")
       if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_partner.png",full_page=True)
       o_partner=await ov()
@@ -41,8 +41,8 @@ async def run():
       o_match=await ov()
       await tap("#matchDone"); apps=await pg.locator(".ac").count()
       await tap("[data-aopen='0']"); await pg.fill("[data-dl='0']",dl); await pg.dispatch_event("[data-dl='0']","change")
-      await tap("[data-mail='0']"); await tap("[data-sample]"); await tap("[data-an='0']"); an=(await pg.inner_text(".res"))[:60]
-      await tap("[data-set='0']"); await tap("[data-aopen='1']"); await pg.select_option("[data-st='1']","5")
+      await tap("[data-mail='0']"); await tap("#mSample"); an=(await pg.inner_text("#mOut h3"))[:60]
+      await tap("[data-mst=ask]"); await tap("[data-mst='1']"); await tap("#mailBack"); await tap("[data-aopen='1']"); await pg.select_option("[data-st='1']","5")
       await tap("[data-choose='1']"); await tap("[data-ok='1']")
       if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_apps.png",full_page=True)
       o_apps=await ov()
