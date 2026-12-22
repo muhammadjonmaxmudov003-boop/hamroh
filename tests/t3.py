@@ -34,7 +34,8 @@ async def run():
       await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]")  # surname optional
       await tap("[data-mode=plan]"); await tap("[data-ob=allc]"); w=str(await pg.locator("[data-cty]").count())
       await tap("[data-cty='21']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]")
-      for s in ["[data-k=edu] [data-val=ba]","[data-k=field] [data-val='0']","[data-k=lang] [data-val=i6]"]: await tap(s)
+      await tap("#matchForm [data-k=edu] [data-val=ba]"); await pg.fill("#mfGv","4.5"); await tap("#matchForm [data-k=et] [data-val=ielts]"); await pg.fill("#mfEs","6"); await pg.wait_for_timeout(300)
+      await pg.evaluate("document.getElementById('matchIt').open=true"); await tap("#matchIt [data-k=field] [data-val='0']")
       n=await pg.locator("[data-add]").count()
       for i in range(n): await pg.locator("[data-add]").nth(i).click()
       if name in("android_small","iphone_15"): await pg.screenshot(path=f"/tmp/s_{name}_match.png",full_page=True)
@@ -48,7 +49,7 @@ async def run():
       o_apps=await ov()
       await tap(".tabs [data-v=home]")
       dlv=await pg.is_visible("#dlCard")
-      await tap("#nextCard [data-go]"); await pg.check("[data-step='0-0']"); await tap("[data-na='0-1']")
+      await tap("#nextCard [data-go]"); await pg.check("[data-step='0-1']")
       await tap("details.gl summary >> nth=0")
       nxt=(await pg.inner_text("#nextCard")).replace("\n"," | ")
       if name in("android_small","iphone_15","laptop","android_dark"): await pg.screenshot(path=f"/tmp/s_{name}_home.png",full_page=True)

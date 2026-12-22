@@ -20,7 +20,7 @@ async def run():
       await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]"); await tap("[data-mode=plan]")
       if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"/tmp/u_{name}_country.png",full_page=True)
       res['ov_country']=await ov()
-      await tap("[data-cty='7']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]"); res['v1']=await vis()
+      await tap("[data-cty='7']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]"); await pg.evaluate("location.replace('#home')"); await pg.wait_for_timeout(150); await pg.evaluate("location.replace('#unis')"); await pg.wait_for_timeout(150); res['v1']=await vis()
       res['count_de']=await pg.inner_text("#uCount")
       await pg.select_option("#uBandSel","2"); res['band']=await pg.inner_text("#uCount")
       await tap("#uSort [data-s=t]"); first=await pg.inner_text("#uList .uc h3 >> nth=0"); res['sortT_first']=first

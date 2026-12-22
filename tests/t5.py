@@ -18,7 +18,7 @@ async def run():
       await pg.goto(URL)
       await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]"); await tap("[data-mode=plan]")
       await tap("[data-cty='10']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]")
-      await tap("#unisBack"); res['home']=await vis()
+      await pg.evaluate("location.replace('#home')"); await pg.wait_for_timeout(150); res['home']=await vis()
       res['homeGrants']=(await pg.inner_text("#grantCard")).replace("\n"," | ")[:160]
       if name in("android_small","laptop"): await pg.screenshot(path=f"screenshots/g_{name}_home.png",full_page=True)
       # tab overflow check

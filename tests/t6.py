@@ -9,7 +9,7 @@ async def run():
       await pg.goto(""+__import__("pathlib").Path(__file__).resolve().parent.parent.joinpath("index.html").as_uri()+"")
       await pg.fill("#oName","A"); await pg.click("[data-ob=name]"); await pg.click("[data-mode=plan]")
       if w==360: await pg.screenshot(path="screenshots/c360.png",full_page=True)
-      await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]"); await pg.click("[data-ob=no]")
+      await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]"); await pg.click("[data-ob=no]"); await pg.evaluate("location.replace('#unis')"); await pg.wait_for_timeout(150)
       r={}
       r['de']=await pg.inner_text("#uCount")
       await pg.select_option("#uCtySel","-1"); r['all']=await pg.inner_text("#uCount")
