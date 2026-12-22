@@ -32,7 +32,7 @@ async def run():
       # flow
       await tap("[data-ob=name]"); e2=await pg.inner_text("#oErr")
       await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]")  # surname optional
-      await tap("[data-mode=plan]"); await tap("[data-ob=allc]"); w=str(await pg.locator("[data-cty]").count())
+      await tap("[data-mode=plan]");await tap("[data-lv=s11]"); await tap("[data-ob=allc]"); w=str(await pg.locator("[data-cty]").count())
       await tap("[data-cty='21']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]")
       await tap("#matchForm [data-k=edu] [data-val=ba]"); await pg.fill("#mfGv","4.5"); await tap("#matchForm [data-k=et] [data-val=ielts]"); await pg.fill("#mfEs","6"); await pg.wait_for_timeout(300)
       await pg.evaluate("document.getElementById('matchIt').open=true"); await tap("#matchIt [data-k=field] [data-val='0']")

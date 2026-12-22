@@ -10,7 +10,7 @@ async def run():
         pg=await b.new_page(viewport={"width":w,"height":h},is_mobile=w<800,has_touch=w<800); pg.on("pageerror",lambda e:errs.append(str(e)))
         await pg.goto(U); await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{L}')"); await pg.goto(U)
         if w==360: await pg.screenshot(path=f"screenshots/L_{L}_onb.png")
-        await pg.fill("#oName","Ali"); await pg.click("[data-ob=name]"); await pg.click("[data-mode=plan]"); await pg.click("[data-cty='21']");await pg.click("[data-ob=cnext]"); await pg.click("[data-ob=no]")
+        await pg.fill("#oName","Ali"); await pg.click("[data-ob=name]"); await pg.click("[data-mode=plan]");await pg.click("[data-lv=s11]"); await pg.click("[data-cty='21']");await pg.click("[data-ob=cnext]"); await pg.click("[data-ob=no]")
         await pg.evaluate("location.hash='#home'"); await pg.wait_for_timeout(150)
         fit=await pg.evaluate("[...document.querySelectorAll('.tabs button')].filter(b=>!b.hidden).map(b=>b.innerText.trim()+':'+(b.scrollWidth<=b.clientWidth+1))")
         ov=[]

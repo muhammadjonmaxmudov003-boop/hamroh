@@ -17,7 +17,7 @@ async def run():
       res={}
       await pg.goto(URL)
       # Germany planner, undecided -> explorer
-      await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]"); await tap("[data-mode=plan]")
+      await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]"); await tap("[data-mode=plan]");await tap("[data-lv=s11]")
       if name in("android_small","laptop","android_dark"): await pg.screenshot(path=f"/tmp/u_{name}_country.png",full_page=True)
       res['ov_country']=await ov()
       await tap("[data-cty='7']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]"); await pg.evaluate("location.replace('#home')"); await pg.wait_for_timeout(150); await pg.evaluate("location.replace('#unis')"); await pg.wait_for_timeout(150); res['v1']=await vis()
@@ -53,7 +53,7 @@ async def run():
       res['got_next']=(await pg.inner_text("#nextCard")).replace("\n"," | ")[:70]; res['got_unis']=n
       # reset -> Italy plan yes pick
       await tap("#meBtn"); await tap("#resetBtn"); await tap("#resetYes")
-      await pg.fill("#oName","Ali"); await tap("[data-ob=name]"); await tap("[data-mode=plan]"); await tap("[data-cty='21']");await tap("[data-ob=cnext]"); await tap("[data-ob=yes]")
+      await pg.fill("#oName","Ali"); await tap("[data-ob=name]"); await tap("[data-mode=plan]");await tap("[data-lv=s11]"); await tap("[data-cty='21']");await tap("[data-ob=cnext]"); await tap("[data-ob=yes]")
       await pg.check("#v-onb input >> nth=0"); await pg.check("#v-onb input >> nth=1"); await tap("[data-ob=pick]")
       res['it_pick']=(await pg.inner_text("#helloSub"))
       await tap(".tabs [data-v=apps]"); await tap("#toUnis"); res['it_tip']=await pg.is_visible("#toMatch")

@@ -17,7 +17,7 @@ async def run():
       mob=w<800
       pg=await b.new_page(viewport={"width":w,"height":860},is_mobile=mob,has_touch=mob);pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{lang}')");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=s11]")
       for c in ("21","7"): await pg.click(f"[data-cty='{c}']")
       await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
       cards=pg.locator("#v-onb .card")

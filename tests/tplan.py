@@ -4,7 +4,7 @@ here=os.path.dirname(os.path.abspath(__file__))
 U="file://"+(os.path.join(here,"hamroh","index.html") if os.path.exists(os.path.join(here,"hamroh","index.html")) else os.path.abspath(os.path.join(here,"..","index.html")))
 async def onb(pg,ccs,pick=2):
   await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
+  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=s11]")
   for c in ccs: await pg.click(f"[data-cty='{c}']")
   await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
   cards=pg.locator("#v-onb .card")

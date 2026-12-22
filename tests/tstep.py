@@ -9,7 +9,7 @@ async def run():
       pg=await b.new_page(viewport={"width":w,"height":800},has_touch=w<800,is_mobile=w<800);pg.on("pageerror",lambda e:errs.append(str(e)))
       tap=(lambda s: pg.tap(s)) if w<800 else (lambda s: pg.click(s))
       await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-      await pg.fill("#oName","Ali");await tap("[data-ob=name]");await tap("[data-mode=plan]")
+      await pg.fill("#oName","Ali");await tap("[data-ob=name]");await tap("[data-mode=plan]");await tap("[data-lv=s11]")
       if cty=="9": await tap("[data-ob=allc]")
       await tap(f"[data-cty='{cty}']");await tap("[data-ob=cnext]");await tap("[data-ob=no]")
       await pg.evaluate("location.hash='#home'");await pg.wait_for_timeout(200)
