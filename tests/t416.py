@@ -7,7 +7,8 @@ KEYJ="'hamroh.v2'"
 async def onb(pg,lv,ccs=("7",),gr=None,know=None):
   await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
   await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
-  await pg.click(f"[data-lv={lv}]")
+  LX={"s11":("sch","[data-gr='11']"),"ma":("ma","[data-gl=next]"),"ex":("ba","[data-gl=ex]")}.get(lv,(lv,None));await pg.click(f"[data-lv={LX[0]}]")
+  if LX[1]: await pg.click(LX[1])
   if gr: await pg.click(f"[data-gr='{gr}']")
   for c in ccs: await pg.click(f"[data-cty='{c}']")
   await pg.click("[data-ob=cnext]")
@@ -54,7 +55,6 @@ async def run():
     R["ex_grants"]=await pg.evaluate("[...document.querySelectorAll('#grantCard b')].map(x=>x.textContent)")
     await pg.evaluate("show('ex')");await pg.wait_for_timeout(100)
     R["ex_list"]=await pg.evaluate("[...document.querySelectorAll('#exList h3')].map(x=>x.textContent)")
-    await pg.click("#exTop [data-xk=l] [data-xv=D]")
     R["ex_listD"]=await pg.evaluate("[...document.querySelectorAll('#exList h3')].map(x=>x.textContent)")
     if SHOT: await pg.screenshot(path="/tmp/s/p_ex.png",full_page=True)
     await pg.click("#exList .xc");await pg.wait_for_timeout(100)

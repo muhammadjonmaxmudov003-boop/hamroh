@@ -7,7 +7,7 @@ async def run():
     for cc,qs in (("9",["VLS-TS qanday tasdiqlanadi?","ishlasam boʻladimi?","Eiffel granti","sugʻurta kerakmi","tibbiy sugurta","sugurta","ob-havo qanday"]),("7",["Sperrkonto nima","Anmeldung qachon","haftasiga necha soat ishlash mumkin"]),("21",["codice fiscale","DSU granti","permesso"])):
       pg=await b.new_page(viewport={"width":390,"height":844});pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty",cc);await pg.click("[data-ob=study]")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty",cc);await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
       await pg.evaluate("location.hash='#ai'");await pg.wait_for_timeout(200)
       for q in qs:
         await pg.fill("#aiForm input",q);await pg.click("#aiForm button");await pg.wait_for_timeout(100)

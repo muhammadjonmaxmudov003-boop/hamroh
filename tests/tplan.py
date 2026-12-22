@@ -4,7 +4,7 @@ here=os.path.dirname(os.path.abspath(__file__))
 U="file://"+(os.path.join(here,"hamroh","index.html") if os.path.exists(os.path.join(here,"hamroh","index.html")) else os.path.abspath(os.path.join(here,"..","index.html")))
 async def onb(pg,ccs,pick=2):
   await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=s11]")
+  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
   for c in ccs: await pg.click(f"[data-cty='{c}']")
   await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
   cards=pg.locator("#v-onb .card")
@@ -24,7 +24,7 @@ async def run():
     R["sat_step_visible_bachelor_unknown"]="SAT" in txt
     # set master level via match form
     await pg.evaluate("location.hash='#match'");await pg.wait_for_timeout(150)
-    await pg.click("#matchForm [data-k=edu] [data-val=ba]");await pg.fill("#mfGv","4.2");await pg.click("#matchForm [data-k=et] [data-val=toefl]");await pg.fill("#mfEs","95");await pg.wait_for_timeout(400)
+    await pg.click("#matchForm [data-lve='1']");await pg.click("#matchForm [data-lv=ba]");await pg.click("#matchForm [data-gl=next]");await pg.fill("#mfGv","4.2");await pg.click("#matchForm [data-k=et] [data-val=toefl]");await pg.fill("#mfEs","95");await pg.wait_for_timeout(400)
     R["toefl_hint"]=await pg.inner_text("#mfEh")
     R["groups"]=await pg.evaluate("[...document.querySelectorAll('#matchList .mgrp>h3')].map(e=>e.textContent)")
     R["chip_sample"]=await pg.evaluate("[...document.querySelectorAll('#matchList .mreq')].slice(0,2).map(e=>e.innerText.replace(/\\n/g,' | '))")
@@ -71,12 +71,12 @@ async def run():
     # got-mode docs
     pg2=await b.new_page(viewport={"width":390,"height":844});pg2.on("pageerror",lambda e:errs.append(str(e)))
     await pg2.goto(U);await pg2.evaluate("localStorage.clear()");await pg2.goto(U)
-    await pg2.fill("#oName","Ali");await pg2.click("[data-ob=name]");await pg2.click("[data-mode=got]");await pg2.select_option("#oCty","7");await pg2.click("[data-ob=got]");await pg2.wait_for_timeout(150)
+    await pg2.fill("#oName","Ali");await pg2.click("[data-ob=name]");await pg2.click("[data-mode=got]");await pg2.select_option("#oCty","7");await pg2.click("[data-sl=ba]");await pg2.click("[data-ob=got]");await pg2.wait_for_timeout(150)
     await pg2.evaluate("location.hash='#docs'");await pg2.wait_for_timeout(150)
     dt=await pg2.inner_text("#docList");R["got_docs"]=[("Viza uchun" in dt),("Sperrkonto" in dt),("Germaniya vizasi" in dt)]
     # study-mode docs
     await pg2.evaluate("localStorage.clear()");await pg2.goto(U)
-    await pg2.fill("#oName","Ali");await pg2.click("[data-ob=name]");await pg2.click("[data-mode=study]");await pg2.select_option("#oCty","21");await pg2.click("[data-ob=study]");await pg2.wait_for_timeout(150)
+    await pg2.fill("#oName","Ali");await pg2.click("[data-ob=name]");await pg2.click("[data-mode=study]");await pg2.select_option("#oCty","21");await pg2.click("[data-sl=ba]");await pg2.click("[data-ob=study]");await pg2.wait_for_timeout(150)
     await pg2.evaluate("location.hash='#docs'");await pg2.wait_for_timeout(150)
     dt=await pg2.inner_text("#docList");R["study_docs"]=[("Kelgandan keyin" in dt),("Yashash ruxsatnomasi" in dt),("Soliq raqami" in dt),("Ariza uchun" in dt)]
     await b.close();print(json.dumps(R,ensure_ascii=False,indent=0));print("ERR",errs)

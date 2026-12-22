@@ -8,7 +8,7 @@ async def run():
       mob=w<800
       pg=await b.new_page(viewport={"width":w,"height":860},is_mobile=mob,has_touch=mob);pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{lang}')");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=s11]")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
       r={'btn_disabled':await pg.is_disabled("[data-ob=cnext]")}
       for c in ("21","7","10"): await pg.click(f"[data-cty='{c}']")
       await pg.click("[data-ob=allc]");await pg.click("[data-cty='6']");await pg.fill("#oCq","Ispan");await pg.wait_for_timeout(100)

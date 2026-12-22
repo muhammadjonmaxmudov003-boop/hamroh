@@ -8,7 +8,7 @@ async def run():
     for cty in ("7","21","10","9","0"):
       pg=await b.new_page(viewport={"width":390,"height":844});pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty",cty);await pg.click("[data-ob=study]")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty",cty);await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
       await pg.wait_for_timeout(200)
       gc=(await pg.inner_text("#grantCard")).replace("\n"," | ")[:160] if await pg.is_visible("#grantCard") else "HIDDEN"
       await pg.evaluate("location.hash='#grants'");await pg.wait_for_timeout(200)
