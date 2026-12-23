@@ -25,7 +25,7 @@ async def run():
     R["phd_view"]=await pg.evaluate("document.querySelector('.view.on').id")
     R["phd_lvl"]=await pg.evaluate("JSON.parse(localStorage.getItem(KEYN)).prof.edu".replace("KEYN",KEYJ))
     await pg.evaluate("location.hash='#home'");await pg.wait_for_timeout(150)
-    R["phd_steps"]=await pg.evaluate("[...document.querySelectorAll('.stg.open .st span')].map(s=>s.childNodes[0].textContent).slice(0,7)")
+    R["phd_steps"]=await pg.evaluate("[...document.querySelectorAll('.stg.open .st label>span:not(.dot2)')].map(s=>s.childNodes[0].textContent).slice(0,7)")
     await pg.click(".tabs [data-v=docs]");await pg.wait_for_timeout(100)
     R["phd_docs"]=await pg.evaluate("[...document.querySelectorAll('#docList .nm')].map(x=>x.textContent)")
     if SHOT: await pg.screenshot(path="/tmp/s/p_phd_docs.png",full_page=True)

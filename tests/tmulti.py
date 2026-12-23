@@ -35,7 +35,7 @@ async def run():
       await pg.locator("#appList .ach").nth(3).click();await pg.wait_for_timeout(100)
       await pg.locator("#appList input[type=date]").first.fill("2027-01-05");await pg.wait_for_timeout(100)
       r['first_after_sort']=await pg.locator("#appList .ach b").first.inner_text()
-      await pg.locator("#appList [data-ck$='|portal']").check();await pg.locator("#appList [data-ck$='|sent']").check();await pg.wait_for_timeout(100)
+      await pg.click("#appList [data-ckb$='|portal']");await pg.click("#appList [data-ckb$='|sent']");await pg.wait_for_timeout(100)
       r['prog']=await pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('hamroh.v2'));return s.apps.filter(a=>a.ck&&a.ck.portal).map(a=>a.uni+':'+a.st)})()")
       await pg.locator("#appList [data-fee]").fill("30");await pg.locator("#appList [data-fee]").dispatch_event("change");await pg.wait_for_timeout(100)
       r['meta2']=await pg.inner_text("#appMeta")

@@ -1,6 +1,6 @@
 import asyncio,sys,os
 from playwright.async_api import async_playwright
-U="file://"+__import__("os").path.abspath(__import__("os").path.join(__import__("os").path.dirname(__file__),"..","index.html"))+""
+U="file:///home/claude/hamroh/index.html"
 CASES={
 "cond_it":"Dear applicant, We are pleased to inform you that you have been admitted with conditional acceptance to the programme at Politecnico di Milano. Your admission is subject to submitting your IELTS certificate by 15 March 2027.",
 "rej":"Dear Ali, Thank you for your application to the Technical University of Munich. Unfortunately, we regret to inform you that you have not been admitted. Kind regards",
@@ -24,7 +24,7 @@ async def run():
       for k in range(await cards.count()):
         for j in range(3): await cards.nth(k).locator("input").nth(j).check()
       await pg.click("[data-ob=pick]");await pg.wait_for_timeout(150)
-      await pg.click("[data-mailgo=home]");await pg.wait_for_timeout(150)
+      await pg.evaluate("show('ai')");await pg.click("[data-mailgo=ai]");await pg.wait_for_timeout(150)
       v=await pg.evaluate("document.querySelector('.view.on').id")
       if w==390 and lang=="uz": await pg.screenshot(path="/tmp/mail_empty.png",full_page=True)
       out={}

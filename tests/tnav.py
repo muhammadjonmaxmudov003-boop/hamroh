@@ -23,7 +23,7 @@ async def run():
     R["after_onb"]=await view()
     await pg.click(".tabs [data-v=grants]");await pg.click(".tabs [data-v=docs]")
     await back();R["tab_to_home"]=await view()
-    await pg.click(".tabs [data-v=apps]");await pg.click("#toUnis");await pg.wait_for_timeout(150);R["unis"]=await view()
+    await pg.click(".tabs [data-v=apps]");await pg.click("#addUni");await pg.wait_for_timeout(150);R["unis"]=await view()
     await pg.evaluate("document.querySelector('#uList .uc').click()");await pg.wait_for_timeout(150);R["sheet_open"]=await pg.evaluate("!document.getElementById('uSheet').hidden")
     await pg.evaluate("document.querySelector('#usBody [data-gid]')&&document.querySelector('#usBody [data-gid]').click()");await pg.wait_for_timeout(150)
     R["grant_over_uni"]=await pg.evaluate("[!document.getElementById('gSheet').hidden,!document.getElementById('uSheet').hidden]")

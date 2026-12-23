@@ -44,7 +44,7 @@ async def run():
     n=pg.locator("[data-stg='0']");
     t0=await pg.evaluate("[...document.querySelectorAll('.stg.open .st')].map(x=>x.innerText.split('\\n')[0])")
     await pg.evaluate("(()=>{const l=[...document.querySelectorAll('.stg.open .st')].find(x=>/12 yillik/.test(x.innerText));l.querySelector('input').click()})()")
-    await pg.evaluate("(()=>{const l=[...document.querySelectorAll('.stg.open .st')].find(x=>/apostil/.test(x.innerText));l.querySelector('input').click()})()")
+    await pg.evaluate("(()=>{const l=[...document.querySelectorAll('.stg.open .st')].find(x=>/apostil/.test(x.innerText));l.querySelector('[data-sinfo]').click()})()");await pg.click("#stSheet [data-st=done]")
     chk=lambda: pg.evaluate("[...document.querySelectorAll('.stg .st input:checked')].map(x=>x.closest('.st').innerText.split('\\n')[0])")
     ck("2 ta belgi",len(await chk())==2,await chk())
     await go("match");await lvl("ma","[data-gl=next]");await go("home")
