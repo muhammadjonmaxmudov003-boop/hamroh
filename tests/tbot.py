@@ -12,7 +12,7 @@ CASES=[("salom","Vaalaykum"),("Assalomu alaykum","Vaalaykum"),("rahmat","Arzimay
 ("motivatsion xat qanday yoziladi","1 sahifadan"),("tavsiyanoma kimdan olinadi","2 ta"),("yotoqxona topsa boladimi","yotoqxona"),
 ("qayerdan boshlayman","Yoʻlim"),("internetsiz ishlaydimi","internetsiz"),("phd ga qanday kiraman","PhD"),("ielts kerakmi","IELTS"),("apostil qayerda qoyiladi","postil"),
 ("bugun ob havo qanday","taxmin"),("palov retsepti","taxmin"),("satr nima","taxmin"),("kontrakt qancha","Aniqroq"),
-("Padova universiteti","Padova"),("Milan politexnika","Politecnico di Milano"),("garvard","Harvard"),("Korea University reytingi","Korea University"),("korea visa","Koreya"),("Sperrkonto nima","bank"),("Anmeldung qachon","manzil"),("VLS-TS nima","VLS-TS"),("ob-havo qanday","taxmin"),("tibbiy sugurta","majburiy"),("ariza qanday topshiriladi","Universit"),("chet elga ketmoqchiman","Aniqroq"),("futbol yangiliklari","taxmin"),("menga mashina kerak","taxmin")]
+("Padova universiteti","Padova"),("Milan politexnika","Politecnico di Milano"),("garvard","Harvard"),("Korea University reytingi","Korea University"),("korea visa","Koreya"),("Sperrkonto nima","bank"),("Anmeldung qachon","manzil"),("VLS-TS qanday tasdiqlanadi?","validation"),("ob-havo qanday","taxmin"),("tibbiy sugurta","majburiy"),("ariza qanday topshiriladi","Universit"),("chet elga ketmoqchiman","Aniqroq"),("futbol yangiliklari","taxmin"),("menga mashina kerak","taxmin")]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();errs=[];bad=[]

@@ -2711,7 +2711,7 @@ function answer(q){const cs=concepts(q),c2=qCC(q),cc=c2!==null?c2:aiCC(),B=windo
   if(has("narx","muddat","hujjat","apostil","tarjima","universitet","reyting","maktab","chet")){
     const M={uz:"Aniqroq yozing: qaysi universitet, grant yoki davlat? Yoki quyidagilardan birini tanlang.",ru:"Уточните: какой университет, грант или страна? Или выберите ниже.",en:"Please be specific: which university, grant or country? Or pick one below."};
     return {t:M[BL()],s:"",u:"",c:sugg(cs,cc)}}
-  const f=searchKB(q,cc),qw=bn(q).split(" ").filter(w=>w.length>=3&&!STOP.has(w)&&!["bor","bir","yoq","men","meni"].includes(w));if(f&&f.sc>=1&&qw.some(w=>bn(f.h+" "+f[0]).split(" ").some(x=>x.length>=3&&wordIs(w,x))))return {t:f[0],s:f[1],u:f[2]};
+  const f=searchKB(q,cc),qw=bn(q).split(" ").filter(w=>w.length>=3&&!STOP.has(w)&&!["bor","bir","yoq","men","meni"].includes(w));if(f&&f.sc>=1&&qw.some(w=>bn(f.h+" "+f[0]).split(" ").some(x=>x.length>=3&&x.startsWith(w.slice(0,Math.max(4,w.length-3))))))return {t:f[0],s:f[1],u:f[2]};
   const N={uz:"Bu savolga tekshirilgan javobim yoʻq, shuning uchun taxmin qilmayman. Savolni yuborsangiz, bazaga javob qoʻshamiz.",ru:"Проверенного ответа у меня нет, поэтому гадать не буду. Отправьте вопрос — мы добавим ответ в базу.",en:"I don’t have a checked answer, so I won’t guess. Send us the question and we’ll add it."};
   return {t:N[BL()],s:"",u:"",c:sugg(cs,cc),send:1}}
 function rAi(){
