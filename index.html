@@ -2661,6 +2661,21 @@ const cyr=w=>w.replace(/[а-яёўқғҳ]/g,c=>CYR[c]??c);
 const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))};
 const SUF=/^(ni|ning|ga|ka|qa|da|dan|lar|larni|larga|lari|larim|i|si|im|ing|imiz|ingiz|mi|chi|u|yu|ku|dagi|dek|lik|siz)*$/;
 function wordIs(w,k){if(w===k)return true;if(k.length<=3)return w.startsWith(k)&&SUF.test(w.slice(k.length));return w.startsWith(k)&&w.length-k.length<=7}
+/* imlo xatolari: x/h, q/k, qoʻsh harf va 1–2 ta harf xatosi; faqat bot biladigan soʻzlarga toʻgʻrilanadi */
+const ph=w=>w.replace(/x/g,"h").replace(/q/g,"k").replace(/(.)\1+/g,"$1");
+const dam=(a,b)=>{const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]};
+const PLAIN=new Set("qanday qancha qachon qayer qayerda qayerga qaysi nima nimalar kerak uchun bilan haqida mumkin boladi boladimi olaman olsam beradi qilish qilaman bugun ertaga kecha keyin oldin menga mening sizga sizning bizga bizning emas bormi yoqmi talab talaba davlat shahar narsa yaxshi haqiqiy yangi kuni yili oyda turli boshqa ayting bering kerakmi togri notogri retsept palov mashina futbol havo".split(" "));
+let VOC=null,UVOC=null;
+const vocab=()=>VOC||(VOC=[...new Set([].concat(...Object.values(BOTDB.sozlar),Object.values(GAL).flat(),"italiya germaniya koreya britaniya turkiya yaponiya fransiya avstraliya kanada rossiya qozogiston malayziya amerika xitoy sperrkonto anmeldung tolc".split(" ")).filter(k=>k.length>=4&&!k.includes(" ")))]);
+const uvocab=()=>UVOC||(UVOC=[...new Set(uix().flatMap(x=>x.t).concat(Object.keys(UAL)).filter(k=>k.length>=5))]);
+function nearest(w,list){let best=null,bd=9,bl=0;const pw=ph(w);for(const k of list){const pk=ph(k),max=pk.length>=8?2:1;if(pk[0]!==pw[0]&&!(pk[0]===pw[1]&&pk[1]===pw[0]))continue;
+    for(let n=Math.max(3,pk.length-max);n<=Math.min(pw.length,pk.length+max);n++){const rest=pw.slice(n);if(rest&&!SUF.test(rest))continue;const d=dam(pw.slice(0,n),pk)+(rest?0.1:0);if(d<=max+0.1&&(d<bd||(d===bd&&k.length>bl))){bd=d;bl=k.length;best=k+rest}}}
+  return best}
+function fixQ(q){const ws=bn(q).split(" ").filter(Boolean),V=vocab();
+  const known=(w,l)=>l.some(k=>wordIs(w,k));
+  let out=ws.map(w=>{const c=cyr(w);if(c.length<4||PLAIN.has(c)||known(w,V)||known(c,V)||uvocab().includes(c)||c==="korea")return w;return nearest(c,V)||w});
+  if(out.some(w=>/^(universit|университ|reyting|qs$)/.test(w)))out=out.map(w=>{const c=cyr(w);return c.length<5||PLAIN.has(c)||known(c,V)||known(c,uvocab())?w:nearest(c,uvocab())||w});
+  return out.join(" ")}
 function concepts(q){const out=new Set(),ws=bn(q).split(" ").filter(Boolean),all=ws.concat(ws.map(cyr));
   const D=window.BOTDB?BOTDB.sozlar:{};
   for(const w of all){let hit=false;for(const c in D)if(D[c].some(k=>wordIs(w,k))){out.add(c);hit=true}
@@ -2687,8 +2702,11 @@ const ITQ={universitaly:"Universitaly nima?",cimea:"CIMEA yoki DOV?",permesso:"P
 const chk=()=>({uz:"Tekshirilgan: 2026-yil dekabr",ru:"Проверено: декабрь 2026",en:"Checked: December 2026"})[BL()];
 const fromKB=(k,cc)=>({t:(cc!==21?cName(cc)+" uchun maʼlumot: ":"")+k.a,s:"Rasmiy manba: "+k.s+" · Tekshirilgan: 2026-yil dekabr",u:k.u||(/^[a-z0-9.-]+\.[a-z]{2,}/.test(k.s)?"https://"+k.s.split(" ")[0]:"")});
 const baza=j=>({t:BT(j.a),s:j.s?(j.s==="Hamroh maslahati"?j.s:j.s+" · "+chk()):"",u:j.u||""});
+/* bazada yoʻq savol: faqat rasmiy saytlar ichidan qidiruv (uzun raqamlar yuborilmaydi) */
+const OFFI={0:["studyinthestates.dhs.gov","travel.state.gov","educationusa.state.gov"],1:["gov.uk","ukcisa.org.uk","britishcouncil.org"],5:["campuschina.org"],6:["immi.homeaffairs.gov.au","studyaustralia.gov.au"],7:["daad.de","make-it-in-germany.com","auswaertiges-amt.de"],8:["canada.ca","educanada.ca"],9:["campusfrance.org","france-visas.gouv.fr"],10:["studyinkorea.go.kr","visa.go.kr"],11:["studyinjapan.go.jp","mofa.go.jp"],14:["educationmalaysia.gov.my"],21:["universitaly.it","studyinitaly.esteri.it","vistoperitalia.esteri.it"],24:["studyinrussia.ru"],34:["gov.kz"],44:["studyinturkiye.gov.tr","turkiyeburslari.gov.tr"]};
+function webQ(q,cc){const d=OFFI[cc];if(!d)return "";return "https://www.google.com/search?q="+encodeURIComponent(q.replace(/[A-Za-z]{0,2}\d{6,}/g,"").slice(0,200)+" ("+d.map(x=>"site:"+x).join(" OR ")+")")}
 function sugg(cs,cc){const J=BOTDB.javoblar.filter(j=>j.q&&j.c.some(c=>cs.has(c))).map(j=>BT(j.q));const K=kbFor(cc).map(k=>k.q);return [...new Set(J.concat(K))].slice(0,3)}
-function answer(q){const cs=concepts(q),c2=qCC(q),cc=c2!==null?c2:aiCC(),B=window.BOTDB?BOTDB.javoblar:[];
+function answer(raw){const q=window.BOTDB?fixQ(raw):raw,cs=concepts(q),c2=qCC(q),cc=c2!==null?c2:aiCC(),B=window.BOTDB?BOTDB.javoblar:[];
   const has=(...a)=>a.some(c=>cs.has(c)),pick=c=>B.find(j=>j.c[0]===c);
   for(const t in GLOSS)if(!ITQ[bn(t)]&&bn(q).split(" ").some(w=>wordIs(w,bn(t))&&bn(t).length>=3)&&!["viza","apostil"].includes(bn(t)))return {t:t+" — "+GLOSS[t],s:"Hamroh lugʻati",u:""};
   for(const c in ITQ)if(cs.has(c))return fromKB(KB.find(k=>k.q===ITQ[c]),21);
@@ -2713,14 +2731,14 @@ function answer(q){const cs=concepts(q),c2=qCC(q),cc=c2!==null?c2:aiCC(),B=windo
     return {t:M[BL()],s:"",u:"",c:sugg(cs,cc)}}
   const f=searchKB(q,cc),qw=bn(q).split(" ").filter(w=>w.length>=3&&!STOP.has(w)&&!["bor","bir","yoq","men","meni"].includes(w));if(f&&f.sc>=1&&qw.some(w=>bn(f.h+" "+f[0]).split(" ").some(x=>x.length>=3&&(w.length>=7?x.startsWith(w.slice(0,w.length-3)):wordIs(w,x)))))return {t:f[0],s:f[1],u:f[2]};
   const N={uz:"Bu savolga tekshirilgan javobim yoʻq, shuning uchun taxmin qilmayman. Savolni yuborsangiz, bazaga javob qoʻshamiz.",ru:"Проверенного ответа у меня нет, поэтому гадать не буду. Отправьте вопрос — мы добавим ответ в базу.",en:"I don’t have a checked answer, so I won’t guess. Send us the question and we’ll add it."};
-  return {t:N[BL()],s:"",u:"",c:sugg(cs,cc),send:1}}
+  return {t:N[BL()],s:"",u:"",c:sugg(cs,cc),send:1,find:webQ(raw,cc)}}
 function rAi(){
   const cs=myCCs(),ac=aiCC();$("aiCcs").innerHTML=cs.length>1?`<p class="mut sm" style="margin:0 0 6px">Qaysi davlat haqida?</p><div class="ccsw" role="group">${cs.map(c=>`<button data-aicc="${c}" class="${c===ac?"on":""}" aria-pressed="${c===ac}">${esc(cName(c))}</button>`).join("")}</div>`:"";
   $("aiQs").innerHTML=kbFor(ac).map(k=>`<button data-q="${esc(k.q)}">${esc(k.q)}</button>`).join("");
   const l=[["Hamroh","Assalomu alaykum, "+S.user.name+"! Topshirish, viza yoki "+cName(ac)+"dagi hayot haqida soʻrang.",""]].concat(S.chat);
-  const el=$("aiMsgs");el.innerHTML=l.map(m=>`<div class="m${m[3]?" mine":""}"><b>${esc(m[0])}</b>${esc(m[1])}${m[2]?`<span class="s">${esc(m[2])}</span>`:""}${m[4]?`<a class="srcl" href="${esc(m[4])}" target="_blank" rel="noopener">${/t\.me/.test(m[4])?"Telegram ↗":"Rasmiy manbani ochish ↗"}</a>`:""}${m[5]?`<div class="qs bq">${m[5].map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`:""}${m[6]?`<a class="srcl" href="https://t.me/robotic_s?text=${encodeURIComponent("Hamroh savol: "+m[6])}" target="_blank" rel="noopener">${({uz:"Savolni yuborish",ru:"Отправить вопрос",en:"Send the question"})[BL()]} ↗</a>`:""}</div>`).join("");el.scrollTop=el.scrollHeight;
+  const el=$("aiMsgs");el.innerHTML=l.map(m=>`<div class="m${m[3]?" mine":""}"><b>${esc(m[0])}</b>${esc(m[1])}${m[2]?`<span class="s">${esc(m[2])}</span>`:""}${m[4]?`<a class="srcl" href="${esc(m[4])}" target="_blank" rel="noopener">${/t\.me/.test(m[4])?"Telegram ↗":"Rasmiy manbani ochish ↗"}</a>`:""}${m[5]?`<div class="qs bq">${m[5].map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`:""}${m[7]?`<a class="srcl" style="display:block" href="${esc(m[7])}" target="_blank" rel="noopener">${({uz:"Rasmiy saytlardan qidirish",ru:"Искать на официальных сайтах",en:"Search official sites"})[BL()]} ↗</a>`:""}${m[6]?`<a class="srcl" href="https://t.me/robotic_s?text=${encodeURIComponent("Hamroh savol: "+m[6])}" target="_blank" rel="noopener">${({uz:"Savolni yuborish",ru:"Отправить вопрос",en:"Send the question"})[BL()]} ↗</a>`:""}</div>`).join("");el.scrollTop=el.scrollHeight;
 }
-const ask=q=>{S.chat.push([S.user.name,q,"",1]);const a=answer(q);S.chat.push(["Hamroh",a.t,a.s,0,a.u,a.c&&a.c.length?a.c:0,a.send?q.slice(0,300):0]);if(S.chat.length>60)S.chat.splice(0,S.chat.length-60);save();rAi()};
+const ask=q=>{S.chat.push([S.user.name,q,"",1]);const a=answer(q);S.chat.push(["Hamroh",a.t,a.s,0,a.u,a.c&&a.c.length?a.c:0,a.send?q.slice(0,300):0,a.find||0]);if(S.chat.length>60)S.chat.splice(0,S.chat.length-60);save();rAi()};
 $("aiQs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)ask(b.dataset.q)});
 $("aiMsgs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)ask(b.dataset.q)});
 $("aiCcs").addEventListener("click",e=>{const b=e.target.closest("[data-aicc]");if(b){aiC=+b.dataset.aicc;rAi()}});
