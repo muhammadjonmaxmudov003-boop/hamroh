@@ -42,6 +42,15 @@ with sync_playwright() as p:
     # oʻqish yoʻli bor foydalanuvchi: bosh sahifadagi tugma
     pg.click("#tripStudy");pg.click("[data-mode=study]");pg.select_option("#oCty","7");pg.click("[data-sl=ba]");pg.click("[data-ob=study]")
     pg.click("#tripBtn [data-tt=conf]");assert pg.locator("#v-trip.on .cfc").count()==10 and len(conf())==1
+    # bosh sahifa: faqat yoʻliga qoʻshgani koʻrinadi, bosilsa shu konferensiya ochiladi
+    pg.click("[data-go2=back] >> visible=true");assert pg.locator("#v-home.on").count()==1
+    assert pg.locator("#confCard .cfh").count()==1 and "Forum 2" in pg.inner_text("#confCard") and "ESCAS" not in pg.inner_text("#v-home")
+    assert not pg.evaluate("document.documentElement.scrollWidth>innerWidth+1")
+    if OUT: pg.locator("#confCard").scroll_into_view_if_needed();pg.screenshot(path=f"{OUT}/home_{lang}.png")
+    pg.click("#confCard .cfh");assert pg.locator("#v-trip.on [data-cf=open][aria-expanded=true]").count()==1
+    # yoʻlidan olib tashlansa — bosh sahifadan ham yoʻqoladi
+    pg.click("[data-cf=del]");pg.click("[data-cf=delyes]");pg.evaluate("location.hash='#home'");pg.wait_for_selector("#v-home.on");assert pg.locator("#confCard").is_hidden()
+    pg.click("#tripBtn [data-tt=conf]")
     # muddat oʻtgach
     pg.clock.set_fixed_time("2027-05-01T12:00:00");pg.reload();pg.evaluate("location.hash='#trip'");pg.click("[data-ttab=conf]");assert pg.locator(".cfc").count()==4
     assert not errs,errs;c.close();print(lang,"OK")
