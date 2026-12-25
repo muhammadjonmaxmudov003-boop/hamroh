@@ -35,7 +35,7 @@ async def run():
       if await pg.locator("[data-ob=no]").count(): await pg.click("[data-ob=no]")
       s=await st();ck(f"{lv} {sub}",s["prof"]["edu"]==edu and (s["user"].get("goal")=="ex")==bool(ex),s["prof"])
       await go("match");f=await tx("#matchForm");ck("  daraja qayta soʻralmaydi","Hozir qayerda" not in f and await pg.locator("#matchForm [data-lv]").count()==0,f)
-      await go("major");f=await tx("#mjForm");ck("  major: kimsiz yoʻq","Siz kimsiz" not in f and ("Qaysi fanlarni" in f)==(lv=="sch"),f[:100])
+      await go("major");await pg.click("#mjForm [data-mk=know] [data-mv=n]");f=await tx("#mjForm");ck("  major: kimsiz yoʻq","Siz kimsiz" not in f and ("Qaysi fanlarni" in f)==(lv=="sch"),f[:100])
       if lv!="sch":
         await go("ex");ck("  ex: filtr yoʻq",await pg.locator("#exTop [data-xv]").count()==0)
       await go("grants");l=await pg.evaluate("document.querySelector('#gLv').value");ck("  grant=me",l=="me",l)
@@ -52,7 +52,7 @@ async def run():
     await go("match");await lvl("ma","[data-gl=ex]");await go("home");ck("almashinuv: toza",len(await chk())==0,await chk())
     await go("match");await lvl("ma","[data-gl=next]");await go("home");c=await chk();ck("qaytganda saqlangan",len(c)==1,c)
     # 3 9-sinf: 8-sinf bosqichi yoʻq, yoʻnalish qadami bor
-    await onb("sch","[data-gr='9']",("7",));await pg.locator("[data-stg]",has_text="9-sinf").first.click();h=await tx("#stages");ck("9-sinf","8-sinf" not in h and "9-sinf" in h and "Yoʻnalish tanlash" in h,h[:200])
+    await onb("sch","[data-gr='9']",("7",));await pg.locator("[data-stg]",has_text="9-sinf").first.click();h=await tx("#stages");ck("9-sinf","8-sinf" not in h and "9-sinf" in h and "Yoʻnalishingizni tanlang" in h,h[:200])
     # 4 ballar
     await onb("sch","[data-gr='11']",("0",),"no")
     for et,v,exp in (("ielts","75","oraligʻida"),("ielts","7",""),("toefl","5","≈ IELTS 7.0"),("toefl","100","≈ IELTS 7.0"),("toefl","130","0–120"),("det","300","oraligʻida")):
@@ -68,7 +68,7 @@ async def run():
     await go("apps");await pg.click("[data-choose]");await pg.click("[data-ok='1']");ck("chosen",(await st())["chosen"]==0)
     await pg.select_option("#appList select[data-st]","2");ck("chosen bekor",(await st())["chosen"] is None)
     # 7 yoʻnalish -> soha
-    await go("major");await pg.select_option("#mjPrev","cs");await pg.click("[data-mjpick=cs]");await go("match")
+    await go("major");await pg.click("#mjForm [data-mk=know] [data-mv=n]");await pg.select_option("#mjPrev","cs");await pg.click("[data-mjpick=cs]");await go("match")
     ck("soha soʻralmaydi","Qaysi soha" not in await tx("#matchItBody") and await pg.locator("#matchIt").is_visible())
     await pg.evaluate("document.querySelector('#matchIt').open=true");t=await tx("#matchItBody");ck("faqat magistratura","bakalavr ·" not in t,t[:200])
     n0=len((await st())["apps"]);
@@ -97,7 +97,7 @@ async def run():
     await go("comm");await pg.click("[data-seg=ppl]");t=await tx("#v-comm");ck("namuna mentor","★" not in t,t[:200])
     await go("home");i=await pg.evaluate("[...document.querySelectorAll('.stg.lock button[data-stg]')].map(x=>x.dataset.stg)[0]");await pg.click(f"[data-stg='{i}']")
     ck("viza oldindan koʻrinadi",await pg.locator(".stg.lock.open .st").count()>0 and await pg.locator(".stg.lock.open .st input:not([disabled])").count()==0)
-    await onb("sch","[data-gr='9']",("7",));await go("major")
+    await onb("sch","[data-gr='9']",("7",));await go("major");await pg.click("[data-mk=know] [data-mv=n]")
     for x in ("math","phys","inf","bio"): await pg.click(f"[data-mk=subj] [data-mv={x}]")
     ck("3 tagacha",len((await st())["mjf"]["subj"])==3)
     print("BAD",bad);print("ERR",errs);await b.close()
