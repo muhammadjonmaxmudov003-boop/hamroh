@@ -13,15 +13,22 @@ with sync_playwright() as p:
     pg.goto(U);pg.evaluate("l=>localStorage.setItem('hamroh.lang',l)",lang);pg.reload()
     conf=lambda:json.loads(pg.evaluate("localStorage.getItem('hamroh.v2')")).get("conf",[])
     pg.fill("#oName","Ali");pg.click("[data-ob=name]");pg.click("[data-purp=conf]")
-    assert pg.locator(".cfc").count()==10
-    pg.click("[data-cf=flt][data-id=sci]");assert pg.locator(".cfc").count()==3
-    assert pg.locator("[data-fund=full] .cfc").count()==0 and pg.locator("[data-fund=full]").count()==1   # boʻsh boʻlim ham koʻrinadi
-    pg.click("[data-cf=flt][data-id=all]")
-    # boʻlimlar: ichida eng yaqin muddat birinchi; yordamga ariza yopilganlar — Self-funded
-    assert pg.eval_on_selector_all("[data-fund]","e=>e.map(s=>[s.dataset.fund,[...s.querySelectorAll('[data-cf=add]')].map(b=>b.dataset.id)])")==[["full",["stgallen27","oyw27"]],["part",["escas27","worldmun27"]],["self",["egu27","hnmun27","hpair27","liysf27"]],["unk",["acl27","ecosoc27"]]]
+    # kirishda aynan uchta boʻlim, roʻyxat esa boʻlim ichida
+    assert pg.eval_on_selector_all("#v-trip .choice","e=>e.map(x=>x.dataset.id)")==["full","part","self"] and pg.locator(".cfc").count()==0
+    ids=lambda:pg.eval_on_selector_all(".cfc [data-cf=add]","e=>e.map(b=>b.dataset.id)")
+    seen=[]
+    for k,want in (("full",["stgallen27","oyw27"]),("part",["escas27","worldmun27"]),("self",["acl27","egu27","hnmun27","hpair27","ecosoc27","liysf27"])):
+      pg.click(f".choice[data-id={k}]");assert ids()==want,ids()
+      assert pg.locator("#tripBody .mctl").count()==0                  # filtr yoʻq, faqat boʻlimlar
+      if lang!="uz": assert not pg.evaluate(MISS),pg.evaluate(MISS)
+      assert not pg.evaluate("document.documentElement.scrollWidth>innerWidth+1")
+      if OUT and k=="full": pg.screenshot(path=f"{OUT}/sec_{lang}.png")
+      if k=="part": pg.go_back()                                      # telefonning «orqaga» tugmasi ham uch boʻlimga qaytaradi
+      else: pg.click("[data-go2=back] >> visible=true")
+      pg.wait_for_selector("#v-trip.on .choice")
     pg.check("[data-trip=cf0]")                                       # umumiy belgi birinchi konferensiyaga oʻtadi
-    pg.click("[data-cf=add][data-id=escas27]");assert conf()[0]["ck"]=={"0":1}
-    assert pg.locator("[data-cf=add][data-id=escas27]").is_disabled()
+    pg.click(".choice[data-id=part]");pg.click("[data-cf=add][data-id=escas27]");assert conf()[0]["ck"]=={"0":1}
+    assert pg.locator("[data-cf=add][data-id=escas27]").is_disabled();pg.click("[data-go2=back] >> visible=true")
     pg.check("[data-cfck='1']");assert conf()[0]["ck"]=={"0":1,"1":1}
     with pg.expect_download() as d: pg.click("[data-cf=ics]")
     assert "20261230" in open(d.value.path()).read()
@@ -33,7 +40,7 @@ with sync_playwright() as p:
     pg.fill("[name=e]","2027-05-12");pg.fill("[name=dl]","2027-06-01");pg.click(sub);assert pg.inner_text("#cfErr")
     pg.fill("[name=dl]","2027-01-20");pg.fill("[name=u]","example.org");pg.click(sub)
     assert len(conf())==2 and conf()[1]["u"]=="https://example.org" and pg.locator("#v-trip img").count()==0
-    pg.click("[data-cf=edit]");pg.fill("[name=n]","Forum 2");pg.click(sub);assert conf()[1]["n"]=="Forum 2" and conf()[1]["fk"]=="full" and len(conf())==2 and "Fully funded" in pg.locator("#v-trip .ac").first.inner_text() and "Partly funded" in pg.locator("#v-trip .ac").last.inner_text()
+    pg.click("[data-cf=edit]");pg.fill("[name=n]","Forum 2");pg.click(sub);assert conf()[1]["n"]=="Forum 2" and conf()[1]["fk"]=="full" and len(conf())==2 and "Fully funded" in pg.locator("#v-trip .ac").first.inner_text() and "Partially funded" in pg.locator("#v-trip .ac").last.inner_text()
     if lang!="uz": assert not pg.evaluate(MISS),pg.evaluate(MISS)
     assert not pg.evaluate("document.documentElement.scrollWidth>innerWidth+1"),"gorizontal surilish "+lang
     if OUT: pg.screenshot(path=f"{OUT}/konf_{lang}.png",full_page=True)
@@ -43,7 +50,7 @@ with sync_playwright() as p:
     pg.click("[data-ttab=wt]");assert pg.locator(".cfc").count()==0 and pg.locator("[data-trip=wt0]").count()==1
     # oʻqish yoʻli bor foydalanuvchi: bosh sahifadagi tugma
     pg.click("#tripStudy");pg.click("[data-mode=study]");pg.select_option("#oCty","7");pg.click("[data-sl=ba]");pg.click("[data-ob=study]")
-    pg.click("#tripBtn [data-tt=conf]");assert pg.locator("#v-trip.on .cfc").count()==10 and len(conf())==1
+    pg.click("#tripBtn [data-tt=conf]");assert pg.locator("#v-trip.on .choice").count()==3 and len(conf())==1
     # bosh sahifa: faqat yoʻliga qoʻshgani koʻrinadi, bosilsa shu konferensiya ochiladi
     pg.click("[data-go2=back] >> visible=true");assert pg.locator("#v-home.on").count()==1
     assert pg.locator("#confCard .cfh").count()==1 and "Forum 2" in pg.inner_text("#confCard") and "ESCAS" not in pg.inner_text("#v-home")
@@ -54,6 +61,6 @@ with sync_playwright() as p:
     pg.click("[data-cf=del]");pg.click("[data-cf=delyes]");pg.evaluate("location.hash='#home'");pg.wait_for_selector("#v-home.on");assert pg.locator("#confCard").is_hidden()
     pg.click("#tripBtn [data-tt=conf]")
     # muddat oʻtgach
-    pg.clock.set_fixed_time("2027-05-01T12:00:00");pg.reload();pg.evaluate("location.hash='#trip'");pg.click("[data-ttab=conf]");assert pg.locator(".cfc").count()==4
+    pg.clock.set_fixed_time("2027-05-01T12:00:00");pg.reload();pg.evaluate("location.hash='#trip'");pg.click("[data-ttab=conf]");assert pg.locator(".choice .pill").all_inner_texts()==["1","0","3"]   # ESCAS yordami muddati oʻtgan — Self-funded
     assert not errs,errs;c.close();print(lang,"OK")
   b.close()
