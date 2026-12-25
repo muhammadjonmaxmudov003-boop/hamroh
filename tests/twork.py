@@ -21,7 +21,7 @@ async def run():
       if not vis: errs.append("sheet not closed "+cc)
       if cc=="21":
         await pg.click("#meBtn");await pg.wait_for_timeout(200)
-        await pg.click("[data-pv=vis]");await pg.click("input[data-pv=nm][value=anon]");await pg.click("input[data-pv=dm][value=none]")
+        await pg.click("#privMore summary");await pg.click("[data-pv=vis]");await pg.click("input[data-pv=nm][value=anon]");await pg.click("input[data-pv=dm][value=none]")
         if LANG=="uz": await pg.screenshot(path=f"/tmp/s_priv.png",full_page=True)
         if LANG!="uz":
           for x in await pg.evaluate(JS): out.add(x)
