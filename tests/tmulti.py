@@ -22,6 +22,7 @@ async def run():
       # pick 2 from each group (first two of each card)
       cards=pg.locator("#v-onb .card")
       for k in range(await cards.count()):
+        if await pg.locator("#v-onb [data-pk]").count(): await pg.locator("#v-onb [data-pk]").nth(k).click()
         for j in range(2): await cards.nth(k).locator("input").nth(j).check()
       await pg.click("[data-ob=pick]");await pg.wait_for_timeout(200)
       r['hello']=await pg.inner_text("#helloSub");r['sw']=await pg.locator("[data-ccsw]").count()

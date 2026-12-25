@@ -41,7 +41,7 @@ async def run():
       await go("grants");l=await pg.evaluate("document.querySelector('#gLv').value");ck("  grant=me",l=="me",l)
     # 2 belgilar koʻchmaydi
     await onb("sch","[data-gr='11']",("7",),"no");await go("home")
-    n=pg.locator("[data-stg='0']");
+    n=pg.locator("[data-stg='0']");await n.first.click()  # bosqichlar endi yopiq turadi
     t0=await pg.evaluate("[...document.querySelectorAll('.stg.open .st')].map(x=>x.innerText.split('\\n')[0])")
     await pg.evaluate("(()=>{const l=[...document.querySelectorAll('.stg.open .st')].find(x=>/12 yillik/.test(x.innerText));l.querySelector('input').click()})()")
     await pg.evaluate("(()=>{const l=[...document.querySelectorAll('.stg.open .st')].find(x=>/apostil/.test(x.innerText));l.querySelector('[data-sinfo]').click()})()");await pg.click("#stSheet [data-st=done]")
@@ -52,7 +52,7 @@ async def run():
     await go("match");await lvl("ma","[data-gl=ex]");await go("home");ck("almashinuv: toza",len(await chk())==0,await chk())
     await go("match");await lvl("ma","[data-gl=next]");await go("home");c=await chk();ck("qaytganda saqlangan",len(c)==1,c)
     # 3 9-sinf: 8-sinf bosqichi yoʻq, yoʻnalish qadami bor
-    await onb("sch","[data-gr='9']",("7",));h=await tx("#stages");ck("9-sinf","8-sinf" not in h and "9-sinf" in h and "Yoʻnalish tanlash" in h,h[:200])
+    await onb("sch","[data-gr='9']",("7",));await pg.locator("[data-stg]",has_text="9-sinf").first.click();h=await tx("#stages");ck("9-sinf","8-sinf" not in h and "9-sinf" in h and "Yoʻnalish tanlash" in h,h[:200])
     # 4 ballar
     await onb("sch","[data-gr='11']",("0",),"no")
     for et,v,exp in (("ielts","75","oraligʻida"),("ielts","7",""),("toefl","5","≈ IELTS 7.0"),("toefl","100","≈ IELTS 7.0"),("toefl","130","0–120"),("det","300","oraligʻida")):
@@ -93,7 +93,7 @@ async def run():
     await pg.click("#nextCard [data-go]");await pg.fill("#appList [data-prog]","AI, MSc");await pg.dispatch_event("#appList [data-prog]","change")
     await go("home");t=await tx("#nextCard");ck("muddat","muddatini kiriting" in t,t)
     await pg.click("#nextCard [data-go]");await pg.fill("#appList input[type=date]","2027-03-01");await go("home");t=await tx("#nextCard");ck("topshirish","Arizalaringizni topshiring" in t,t)
-    await pg.evaluate("document.querySelector('[data-ccsw=\\'7\\']')&&document.querySelector('[data-ccsw=\\'7\\']').click()");t=await tx("#stages");ck("Studienkolleg yoʻq","Studienkolleg" not in t and "baholanishini" in t,t[:200])
+    await pg.evaluate("document.querySelector('[data-ccsw=\\'7\\']')&&document.querySelector('[data-ccsw=\\'7\\']').click()");await pg.locator("[data-stg]").first.click();t=await tx("#stages");ck("Studienkolleg yoʻq","Studienkolleg" not in t and "baholanishini" in t,t[:200])
     await go("comm");await pg.click("[data-seg=ppl]");t=await tx("#v-comm");ck("namuna mentor","★" not in t,t[:200])
     await go("home");i=await pg.evaluate("[...document.querySelectorAll('.stg.lock button[data-stg]')].map(x=>x.dataset.stg)[0]");await pg.click(f"[data-stg='{i}']")
     ck("viza oldindan koʻrinadi",await pg.locator(".stg.lock.open .st").count()>0 and await pg.locator(".stg.lock.open .st input:not([disabled])").count()==0)
