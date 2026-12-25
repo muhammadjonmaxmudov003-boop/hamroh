@@ -236,7 +236,7 @@ details.gl dl{margin:4px 0 0}details.gl dt{font-weight:600}details.gl dd{margin:
   <div class="card" id="dlCard" hidden><h2>Yaqin muddatlar</h2><div id="dlList"></div></div>
   <div class="card" id="mentorCard" hidden><h2>Mentor boʻling</h2><p class="mut" style="margin:0 0 12px">Oʻzbekistondan kelayotgan talabalarga yordam bering. Roʻyxatga chiqishdan oldin talabalik holatingiz tasdiqlanadi (universitet emaili yoki talaba kartasi).</p><button class="btn ghost" id="mentorBtn">Tasdiqlashni boshlash</button></div>
   <div class="card" id="grantCard" hidden></div>
-  <div style="padding:0 16px 8px"><button type="button" class="btn line" data-go2="trip" style="width:100%">Work and Travel yoki Konferensiya</button></div>
+  <div id="tripBtn" style="padding:0 16px 8px"><button type="button" class="btn line" data-go2="trip" style="width:100%">Work and Travel yoki Konferensiya</button></div>
   </div>
   <p class="note">Bu ilova rasmiy maslahat emas. Har bir qadam tagida rasmiy manba va tekshirilgan sana koʻrsatiladi. Qadamlar darajangiz, universitetlaringiz va natijalaringizga qarab oʻzi moslashadi.</p>
 </section>
@@ -490,7 +490,8 @@ a.menu{color:inherit;text-decoration:none}#v-legal a{color:var(--link)}.choice.c
 nav.tabs .dsk{display:none}
 @media(max-width:420px){nav.tabs button{font-size:11.5px;letter-spacing:0}}@media(max-width:340px){nav.tabs button{font-size:10.5px}}
 #v-home.on{display:flex;flex-direction:column}.hcol{display:contents}
-#v-home>.hd{order:0}#instTip{order:1}#nextCard{order:2}#aiCard{order:3}#workSlot{order:3}#dlCard{order:4}#mentorCard{order:5}#pathCard{order:6}#grantCard{order:7}#v-home>.note{order:8}
+#v-home>.hd{order:0}#instTip{order:1}#nextCard{order:2}#aiCard{order:3}#workSlot{order:3}#dlCard{order:4}#mentorCard{order:5}#pathCard{order:6}#grantCard{order:7}#tripBtn{order:7}
+#v-home>.note{order:8}
 /* Kompyuter: chap menyu, ikki ustun */
 @media(min-width:1024px){
  body{padding:0}h1{font-size:32px}
