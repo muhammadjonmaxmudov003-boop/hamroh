@@ -3222,11 +3222,13 @@ const PH_NO=/logo|seal|coat|arms|\bmap\b|chart|portrait|diagram|signature|flag|m
 const phFit=p=>{const i=p.imageinfo&&p.imageinfo[0];if(!i||i.mime!=="image/jpeg")return false;const k=i.width/i.height;return i.width>=1000&&k>=1.15&&k<=2.4&&!PH_NO.test(p.title)},
   phObj=p=>{const i=p.imageinfo[0],m=i.extmetadata||{};return {src:i.thumburl||i.url,page:i.descriptionurl,by:phClean(m.Artist&&m.Artist.value),lic:phClean(m.LicenseShortName&&m.LicenseShortName.value)}};
 const PHQ="&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=Artist%7CLicenseShortName";
+/* nomida universitet soʻzi bor surat oldinda turadi (yonidagi boshqa binolar bosh suratga chiqmasin) */
+const phOwn=(n,p)=>{const t=p.title.toLowerCase(),w=n.toLowerCase().split(/[\s,-]+/).filter(x=>x.length>3&&!/^(university|universit\S*|college|institute|school|national|technology|science|london)$/.test(x));return (w.some(x=>t.includes(x))?2:0)+(PH_YES.test(p.title)?1:0)};
 async function phLoad(name){const n=name.replace(/\s*\([^)]*\)/g,"").replace(/^Alma Mater Studiorum - /,"");
   const s=await wpj("list=search&srlimit=1&srsearch="+encodeURIComponent(n)),title=s.query&&s.query.search&&s.query.search[0]&&s.query.search[0].title;
   let out=[];
   if(title){const d=await wpj("generator=images&gimlimit=50&titles="+encodeURIComponent(title)+PHQ);
-    out=((d.query&&d.query.pages)||[]).filter(p=>p.imagerepository==="shared"&&phFit(p)).sort((a,b)=>b.imageinfo[0].width-a.imageinfo[0].width).map(phObj)}
+    out=((d.query&&d.query.pages)||[]).filter(p=>p.imagerepository==="shared"&&phFit(p)).sort((a,b)=>phOwn(n,b)-phOwn(n,a)||b.imageinfo[0].width-a.imageinfo[0].width).map(phObj)}
   /* maqolada surat kam bo'lsa — Commons qidiruvidan bino va kampus suratlari */
   if(out.length<6){try{const c=await wpj("generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch="+encodeURIComponent(n+" filetype:bitmap")+PHQ,"commons.wikimedia.org");
     for(const p of ((c.query&&c.query.pages)||[]).filter(p=>phFit(p)&&PH_YES.test(p.title)).sort((a,b)=>a.index-b.index)){const o=phObj(p);if(!out.some(x=>x.page===o.page))out.push(o)}}catch(e){}}
@@ -3278,7 +3280,7 @@ async function alLoad(name){const n=name.replace(/\s*\([^)]*\)/g,"").replace(/^A
   const d=await wpj("prop=pageprops&ppprop=wikibase_item&titles="+encodeURIComponent(title)),pg=d.query&&d.query.pages&&d.query.pages[0],id=pg&&pg.pageprops&&pg.pageprops.wikibase_item;if(!/^Q\d+$/.test(id||""))return null;
   const w=`?p wdt:P69 wd:${id}; wikibase:sitelinks ?k.`;
   const [cnt,top]=await Promise.all([sparql(`SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ${w} FILTER(?k>0) }`),
-    sparql(`SELECT ?p ?pLabel ?pDescription ?k WHERE { ${w} FILTER(?k>=20) SERVICE wikibase:label { bd:serviceParam wikibase:language "${UL},en". } } ORDER BY DESC(?k) LIMIT 8`)]);
+    sparql(`SELECT ?p ?pLabel ?pDescription ?k WHERE { ${w} FILTER(?k>=20) SERVICE wikibase:label { bd:serviceParam wikibase:language "${UL==="ru"?"ru,en":"en"},mul". } } ORDER BY DESC(?k) LIMIT 8`)]);
   return {n:+((cnt[0]&&cnt[0].n&&cnt[0].n.value)||0),top:top.filter(x=>x.pLabel&&!/^Q\d+$/.test(x.pLabel.value)).map(x=>({name:x.pLabel.value,d:x.pDescription&&x.pDescription["xml:lang"]===UL?x.pDescription.value:""}))}}
 async function uAlumni(i){const u=UNI[i],box=$("uAl");if(!box||!window.fetch||navigator.onLine===false)return;
   let a;try{a=await(ALC[u.n]||(ALC[u.n]=alLoad(u.n)))}catch(e){delete ALC[u.n];return}
