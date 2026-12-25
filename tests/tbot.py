@@ -11,10 +11,10 @@ CASES=[("salom","Vaalaykum"),("Assalomu alaykum","Vaalaykum"),("rahmat","Arzimay
 ("permesso qachon olinadi","8 ish kuni"),("codice fiscale nima","soliq"),("CIMEA nima","diplom"),("universitaly","Universitaly"),
 ("motivatsion xat qanday yoziladi","1 sahifadan"),("tavsiyanoma kimdan olinadi","2 ta"),("yotoqxona topsa boladimi","yotoqxona"),
 ("qayerdan boshlayman","Yoʻlim"),("internetsiz ishlaydimi","internetsiz"),("phd ga qanday kiraman","PhD"),("ielts kerakmi","IELTS"),("apostil qayerda qoyiladi","postil"),
-("bugun ob havo qanday","taxmin"),("palov retsepti","taxmin"),("satr nima","taxmin"),("kontrakt qancha","Aniqroq"),
-("Padova universiteti","Padova"),("Milan politexnika","Politecnico di Milano"),("garvard","Harvard"),("Korea University reytingi","Korea University"),("korea visa","Koreya"),("Sperrkonto nima","bank"),("Anmeldung qachon","manzil"),("VLS-TS qanday tasdiqlanadi?","validation"),("ob-havo qanday","taxmin"),("tibbiy sugurta","majburiy"),
+("bugun ob havo qanday","Derazadan"),("palov retsepti","Oshpaz"),("dollar kursi qancha","grant kursini"),("iphone narxi qancha","iPhone"),("namoz vaqti qachon","masjid"),("futbol stipendiyasi bormi","DSU"),("satr nima","taxmin"),("kontrakt qancha","Aniqroq"),
+("Padova universiteti","Padova"),("Milan politexnika","Politecnico di Milano"),("garvard","Harvard"),("Korea University reytingi","Korea University"),("korea visa","Koreya"),("Sperrkonto nima","bank"),("Anmeldung qachon","manzil"),("VLS-TS qanday tasdiqlanadi?","validation"),("ob-havo qanday","Derazadan"),("tibbiy sugurta","majburiy"),
 ("vzia nma kerak","pasport"),("vizzaga nma kerak","pasport"),("visaga nima kerek","pasport"),("stipendya bormi","DSU"),("grnt olsam boladimi","DSU"),("motivatson hat","1 sahifadan"),("tavsianoma kimdan","2 ta"),("yotokhona","yotoqxona"),("apastil qayerda","postil"),("tarjma qanday","arjima"),("germaniada ishlash","140"),("koreya vizsi","Koreya"),("univarsitet bolonya","Bologna"),("oxfrd universiteti","Oxford"),("sperkonto nima","bank"),("permeso qachon","8 ish kuni"),("ielst kerakmi","IELTS"),("fulbrait granti","Fulbright"),
-("bizga osh pishirib ber","taxmin"),("satr nima","taxmin"),("telefonim buzildi","taxmin"),("kayfiyatim yoq","taxmin"),("ariza qanday topshiriladi","Universit"),("chet elga ketmoqchiman","Aniqroq"),("futbol yangiliklari","taxmin"),("menga mashina kerak","taxmin")]
+("bizga osh pishirib ber","Oshpaz"),("satr nima","taxmin"),("telefonim buzildi","taxmin"),("kayfiyatim yoq","taxmin"),("ariza qanday topshiriladi","Universit"),("chet elga ketmoqchiman","Aniqroq"),("futbol yangiliklari","offside" if False else "oʻyindan tashqarida"),("menga mashina kerak","taxmin")]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();errs=[];bad=[]
