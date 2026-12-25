@@ -1868,7 +1868,7 @@ function onb(){
    <label class="f"><span>Familiyangiz <i>(ixtiyoriy — hujjatlarni nomlash uchun)</i></span><input id="oSur" autocomplete="family-name" placeholder="Masalan: Maxmudov" value="${esc(O.sur)}" enterkeyhint="done"></label>
    <label class="f"><span>Qaysi davlatdansiz?</span><select id="oFrom">${ART.map(c=>`<option value="${c}"${c===O.from?" selected":""}>${esc(CTRY[c][0])}</option>`).join("")}</select></label>
    <p class="mut sm" id="fromNote"${O.from===57?" hidden":""} style="margin:-4px 0 12px">Viza va hujjat qoidalari hozircha Oʻzbekiston fuqarolari uchun yozilgan.</p>
-   <div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="name">Boshlash</button>
+   <div class="stick"><div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="name">Boshlash</button></div>
    <div class="trust"><span class="pill p-gold">Rasmiy manbalar asosida</span><span class="pill p-pri">Bepul</span><span class="pill p-pri">Agentliksiz</span></div>
    <button class="plink" data-ob="partner">Hamkorlik uchun →</button><p class="mut sm" style="text-align:center;margin:4px 0 0">«Boshlash»ni bosib, <button class="linkb" data-go2="legal">maxfiylik siyosati va shartlar</button>ga rozilik bildirasiz.</p></div>`;
   else{
@@ -1899,7 +1899,7 @@ function onb(){
    <label class="f"><span>Universitet</span><select id="oUni">${opts(uniOf(O.cc).map(u=>u.n).concat(["Boshqa universitet"]),O.uni)}</select></label>
    <label class="f"><span>Fakultet / yoʻnalish <i>(ixtiyoriy)</i></span><input id="oFac" placeholder="Masalan: Iqtisodiyot" value="${esc(O.fac)}"></label>
    <div class="lbl">${O.step==="got"?"Qaysi darajaga?":"Qaysi darajada?"}</div><div class="chips" role="group">${["ba","ma","phd"].map(v=>`<button type="button" data-sl="${v}" class="${O.sl===v?"on":""}" aria-pressed="${O.sl===v}">${CURN[v]}</button>`).join("")}</div>
-   <div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="${O.step}">Davom etish</button>`;
+   <div class="stick"><div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="${O.step}">Davom etish</button></div>`;
   h=`<div class="top">${LOGO}<span class="pill p-pri">sinov</span></div><div class="inner" style="padding-top:6px">${h}</div>`;}
   w.innerHTML=h;
 }

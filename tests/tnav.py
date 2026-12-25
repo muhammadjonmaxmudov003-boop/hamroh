@@ -19,6 +19,7 @@ async def run():
     await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']");await pg.click("[data-cty='21']");await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
     cards=pg.locator("#v-onb .card")
     for k in range(await cards.count()):
+      if await pg.locator("#v-onb [data-pk]").count(): await pg.locator("#v-onb [data-pk]").nth(k).click()
       for j in range(2): await cards.nth(k).locator("input").nth(j).check()
     await pg.click("[data-ob=pick]");await pg.wait_for_timeout(200)
     R["after_onb"]=await view()

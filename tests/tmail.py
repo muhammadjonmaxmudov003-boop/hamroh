@@ -23,6 +23,7 @@ async def run():
       await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
       cards=pg.locator("#v-onb .card")
       for k in range(await cards.count()):
+        if await pg.locator("#v-onb [data-pk]").count(): await pg.locator("#v-onb [data-pk]").nth(k).click()
         for j in range(3): await cards.nth(k).locator("input").nth(j).check()
       await pg.click("[data-ob=pick]");await pg.wait_for_timeout(150)
       await pg.evaluate("show('ai')");await pg.click("[data-mailgo=ai]");await pg.wait_for_timeout(150)

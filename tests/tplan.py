@@ -9,6 +9,7 @@ async def onb(pg,ccs,pick=2):
   await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
   cards=pg.locator("#v-onb .card")
   for k in range(await cards.count()):
+    if await pg.locator("#v-onb [data-pk]").count(): await pg.locator("#v-onb [data-pk]").nth(k).click()
     for j in range(pick): await cards.nth(k).locator("input").nth(j).check()
   await pg.click("[data-ob=pick]");await pg.wait_for_timeout(150)
 async def run():
