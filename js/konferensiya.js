@@ -1,6 +1,7 @@
 /* KONFERENSIYALAR: «Mening konferensiyalarim» va katalog.
    Matnlar shu faylda uch tilda: T(oʻzbekcha, ruscha, inglizcha). Tadbirlar — data/konferensiya.js.
-   index.html shunday chaqiradi: HKONF.init(api) bir marta, soʻng HKONF.html() sahifa chizilganda. */
+   index.html shunday chaqiradi: HKONF.init(api) bir marta, HKONF.html() — boʻlim sahifasi,
+   HKONF.home() — bosh sahifa: faqat foydalanuvchi yoʻliga qoʻshgan konferensiyalar, katalog u yerda chiqmaydi. */
 window.HKONF=(()=>{
 const LX={uz:0,ru:1,en:2}[window.HLANG]||0,T=(...a)=>a[LX],DB=window.KONFDB||[];
 const MON=[["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
@@ -65,10 +66,18 @@ function catCard(x){
   <p class="sm" style="margin:0 0 6px"><b>${T("Xarajat","Расходы","Cost")}:</b> <span>${T(...x.pay)}</span></p>
   <p class="sm" style="margin:0 0 6px"><b>${T("Muhim","Важно","Important")}:</b> <span>${T(...x.note)}</span></p>
   ${link(x.u)}<p class="mut sm" style="margin:6px 0 10px">${T("Tekshirilgan","Проверено","Checked")}: ${dates(x.chk)}</p>
-  <button type="button" class="btn sm ${has?"ghost":""}" data-cf="add" data-id="${x.id}"${has?" disabled":""}>${has?"✓ "+T("Qoʻshilgan","Добавлено","Added"):T("Rejamga qoʻshish","Добавить в мой план","Add to my plan")}</button></div>`}
+  <button type="button" class="btn sm ${has?"ghost":""}" data-cf="add" data-id="${x.id}"${has?" disabled":""}>${has?"✓ "+T("Qoʻshilgan","Добавлено","Added"):T("Yoʻlimga qoʻshish","Добавить в мой путь","Add to my path")}</button></div>`}
+
+const key=x=>over(x)?"9":!(x.ck||{})[1]&&x.dl&&A.days(x.dl)>=0?"0"+x.dl:x.s?"1"+x.s:"2";
+/* Tugagan yoki topshirilmay muddati oʻtganlari bosh sahifada koʻrsatilmaydi */
+function home(){
+  const L=list().filter(x=>!over(x)&&!(x.dl&&!(x.ck||{})[1]&&A.days(x.dl)<0)).sort((a,b)=>key(a).localeCompare(key(b)));
+  if(!L.length)return "";
+  return `<div class="row"><h2 style="margin:0">${T("Mening konferensiyalarim","Мои конференции","My conferences")}</h2><button type="button" class="btn sm line" style="white-space:nowrap;flex:none;width:auto" data-go2="trip" data-tt="conf">${T("Hammasi","Все","All")} →</button></div>`+L.slice(0,3).map(x=>{const st=steps(x),nx=st.findIndex((_,i)=>!(x.ck||{})[i]);
+    return `<button type="button" class="cfh" data-go2="trip" data-tt="conf" data-cfgo="${A.esc(x.id)}"><b>${A.esc(x.n)}</b><span>${when(x)}</span>${nx>=0?`<span class="mut sm">${st[nx]}</span>`:""}</button>`}).join("")}
 
 function html(){
-  const L=list(),key=x=>over(x)?"9":!(x.ck||{})[1]&&x.dl&&A.days(x.dl)>=0?"0"+x.dl:x.s?"1"+x.s:"2";
+  const L=list();
   const mine=L.slice().sort((a,b)=>key(a).localeCompare(key(b)));
   const rank=x=>x.dl===null?1:A.days(x.dl)>=0?0:2;
   const cat=DB.filter(x=>!over(x)&&(flt==="all"||(flt==="open"?isOpen(x):x.t===flt))).sort((a,b)=>rank(a)-rank(b)||(a.dl||a.s).localeCompare(b.dl||b.s));
@@ -102,7 +111,7 @@ function init(api){
     else if(k==="delno"){del=null;draw()}
     else if(k==="delyes"&&x){list().splice(list().indexOf(x),1);open=del=null;A.save();draw()}
     else if(k==="ics"&&x){A.ics({rd:x.dl,uni:x.n});A.toast(T("Taqvim fayli tayyorlandi. Uni ochib, saqlang.","Файл календаря готов. Откройте и сохраните его.","Calendar file ready. Open it and save."))}
-    else if(k==="add"){const c=DB.find(q=>q.id===id);if(!c||list().some(q=>q.cid===id))return;put({cid:c.id,n:c.n,t:c.t,c:c.c,city:c.city,s:c.s,e:c.e,dl:c.dl,u:c.u});draw();A.toast(T("Rejangizga qoʻshildi","Добавлено в ваш план","Added to your plan"))}
+    else if(k==="add"){const c=DB.find(q=>q.id===id);if(!c||list().some(q=>q.cid===id))return;put({cid:c.id,n:c.n,t:c.t,c:c.c,city:c.city,s:c.s,e:c.e,dl:c.dl,u:c.u});draw();A.toast(T("Yoʻlingizga qoʻshildi","Добавлено в ваш путь","Added to your path"))}
   });
   v.addEventListener("change",e=>{const i=e.target.dataset.cfck;if(i==null)return;const id=e.target.dataset.id,x=list().find(q=>q.id===id);if(!x)return;
     x.ck=x.ck||{};if(e.target.checked)x.ck[i]=1;else delete x.ck[i];A.save();draw(`[data-cfck="${i}"][data-id="${id}"]`)});
@@ -118,5 +127,5 @@ function init(api){
     if(x){if(x.c!==d.c)delete x.city;Object.assign(x,d);A.save()}else put(d);
     form=null;top()});
 }
-return {init,html,has:()=>list().length>0,reset:()=>{form=open=del=null;flt="all"}};
+return {init,html,home,focus:id=>{open=id;form=del=null},reveal:()=>{const b=[...document.querySelectorAll("#v-trip [data-cf=open]")].find(q=>q.dataset.id===open);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}},has:()=>list().length>0,reset:()=>{form=open=del=null;flt="all"}};
 })();
