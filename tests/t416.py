@@ -40,6 +40,7 @@ async def run():
     R["pup_docs"]=await pg.evaluate("[...document.querySelectorAll('#docList h2')].map(x=>x.textContent)")
     # major chooser
     await pg.evaluate("show('major')");await pg.wait_for_timeout(100)
+    await pg.click("#mjForm [data-mk=know] [data-mv=n]")
     for s in ("math","inf"): await pg.click(f"#mjForm [data-mk=subj] [data-mv={s}]")
     await pg.click("#mjForm [data-mk=intr] [data-mv=tech]");await pg.click("#mjForm [data-mk=goals] [data-mv=pay]")
     R["mj_res"]=await pg.evaluate("[...document.querySelectorAll('#mjRes .mjc h3')].map(x=>x.textContent)")
