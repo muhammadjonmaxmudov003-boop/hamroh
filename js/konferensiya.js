@@ -8,6 +8,11 @@ const MON=[["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","senta
  ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
  ["January","February","March","April","May","June","July","August","September","October","November","December"]][LX];
 const TYPE={sci:T("Ilmiy","Научная","Academic"),youth:T("Yoshlar","Молодёжная","Youth")};
+const FUND={full:["Fully funded",T("hammasi qoplanadi","всё оплачивают","all covered"),"p-ok"],part:["Partly funded",T("bir qismi qoplanadi","оплачивают часть","part covered"),"p-gold"],self:["Self-funded",T("oʻz hisobidan","за свой счёт","you pay"),"p-mute"]};
+/* Yordamga ariza yopilgan boʻlsa, yorliq aldamasligi kerak: rangi soʻnadi va «yopilgan» deb yoziladi */
+const fOff=f=>!!(f&&(f.off||(f.dl&&A.days(f.dl)<0)));
+const fPill=(k,off)=>FUND[k]?`<span class="pill ${off?"p-mute":FUND[k][2]}" style="white-space:normal">${FUND[k][0]} · ${off?T("ariza yopilgan","приём закрыт","applications closed"):FUND[k][1]}</span>`:"";
+const fundOf=x=>{const c=x.cid&&DB.find(q=>q.id===x.cid),f=c&&c.fund;return x.fk!=null?fPill(x.fk,f&&f.k===x.fk&&fOff(f)):f?fPill(f.k,fOff(f)):""};
 let A=null,form=null,open=null,del=null,flt="all";
 
 const day=(d,m)=>LX===0?`${d}-${MON[m-1]}`:`${d} ${MON[m-1]}`;
@@ -38,6 +43,7 @@ function formHtml(){
   <label class="f"><span>${T("Nomi","Название","Name")}</span><input name="n" maxlength="150" autocomplete="off" value="${A.esc(v.n||"")}"></label>
   <label class="f"><span>${T("Turi","Тип","Type")}</span><select name="t"><option value="sci"${v.t!=="youth"?" selected":""}>${T("Ilmiy konferensiya","Научная конференция","Academic conference")}</option><option value="youth"${v.t==="youth"?" selected":""}>${T("Yoshlar tadbiri (forum, Model UN, sammit)","Молодёжное мероприятие (форум, Model UN, саммит)","Youth event (forum, Model UN, summit)")}</option></select></label>
   <label class="f"><span>${T("Davlat","Страна","Country")}</span><select name="c"><option value="">—</option>${A.cty.map(c=>`<option value="${c[1]}"${c[1]===v.c?" selected":""}>${A.esc(c[0])}</option>`).join("")}</select></label>
+  <label class="f"><span>${T("Kim toʻlaydi","Кто платит","Who pays")}</span><select name="fk"><option value="">${T("Hali bilmayman","Пока не знаю","Not sure yet")}</option>${Object.keys(FUND).map(k=>`<option value="${k}"${k===(v.fk!=null?v.fk:((DB.find(q=>q.id===v.cid)||{}).fund||{}).k)?" selected":""}>${FUND[k][0]} — ${FUND[k][1]}</option>`).join("")}</select></label>
   <label class="f"><span>${T("Ariza yoki tezis muddati","Срок подачи заявки или тезисов","Application or abstract deadline")}</span><input type="date" name="dl" value="${A.esc(v.dl||"")}"></label>
   <label class="f"><span>${T("Boshlanish sanasi","Дата начала","Start date")}</span><input type="date" name="s" value="${A.esc(v.s||"")}"></label>
   <label class="f"><span>${T("Tugash sanasi","Дата окончания","End date")}</span><input type="date" name="e" value="${A.esc(v.e||"")}"></label>
@@ -48,21 +54,28 @@ function formHtml(){
 function mineCard(x){
   const st=steps(x),ck=x.ck||{},n=st.filter((_,i)=>ck[i]).length,op=open===x.id,nx=st.findIndex((_,i)=>!ck[i]),pl=place(x.c,x.city),id=A.esc(x.id);
   return `<div class="ac"><button type="button" class="ach" data-cf="open" data-id="${id}" aria-expanded="${op}"><span class="mi"><span class="t1"><b>${A.esc(x.n)}</b></span>
-    <span class="mut" style="display:block;font-size:13px">${[pl,x.s?`<span>${dates(x.s,x.e)}</span>`:""].filter(Boolean).join(" · ")}</span>
+    <span class="mut" style="display:block;font-size:13px">${[pl,x.s?`<span>${dates(x.s,x.e)}</span>`:""].filter(Boolean).join(" · ")}</span>${fundOf(x)?`<span style="display:block;margin-top:6px">${fundOf(x)}</span>`:""}
     <span class="abar"><i style="width:${Math.round(n/st.length*100)}%"></i></span><span class="ameta"><span class="mut">${n}/${st.length}</span>${when(x)}</span></span></button>
   ${!op&&nx>=0&&!over(x)?`<p class="mut sm" style="margin:0 0 12px"><b>${T("Keyingi qadam","Следующий шаг","Next step")}:</b> <span>${st[nx]}</span></p>`:""}
   ${op?`<div class="areq">${st.map((t,i)=>`<label class="trc"><input type="checkbox" data-cfck="${i}" data-id="${id}"${ck[i]?" checked":""}><span>${t}</span></label>`).join("")}
    ${link(x.u)}<div class="acts" style="margin:12px 0">${x.dl&&A.days(x.dl)>=0?`<button type="button" class="btn sm" data-cf="ics" data-id="${id}">${T("Muddatni taqvimga qoʻshish","Добавить срок в календарь","Add deadline to calendar")}</button>`:""}<button type="button" class="btn sm line" data-cf="edit" data-id="${id}">${T("Tahrirlash","Изменить","Edit")}</button>
    ${del===x.id?`<button type="button" class="btn sm danger2" data-cf="delyes" data-id="${id}">${T("Ha, oʻchirilsin","Да, удалить","Yes, delete")}</button><button type="button" class="btn sm line" data-cf="delno">${T("Yoʻq","Нет","No")}</button>`:`<button type="button" class="btn sm line danger" data-cf="del" data-id="${id}">${T("Oʻchirish","Удалить","Delete")}</button>`}</div></div>`:""}</div>`}
 
+/* Katalog boʻlimlari. Yordamga ariza yopilgan boʻlsa, hozir oʻz hisobidan — shuning uchun oʻsha boʻlimda turadi */
+const SECT=[["full","Fully funded",T("Tanlovdan oʻtsangiz, yoʻl, turar joy va ovqat qoplanadi.","Если пройдёте отбор, оплатят дорогу, жильё и питание.","If you are selected, travel, housing and meals are covered.")],
+ ["part","Partly funded",T("Xarajatning bir qismi qoplanadi, qolgani oʻzingizdan.","Оплачивают часть расходов, остальное — за свой счёт.","Part of the cost is covered; you pay the rest.")],
+ ["self","Self-funded",T("Hozir oʻz hisobingizdan: yordam yoʻq yoki unga ariza yopilgan.","Сейчас за свой счёт: помощи нет или приём заявок на неё закрыт.","You pay for now: no aid, or aid applications have closed.")],
+ ["unk",T("Moliyalashtirish nomaʼlum","Финансирование неизвестно","Funding unknown"),T("Rasmiy saytda maʼlumot topilmadi. Tashkilotchidan soʻrang.","На официальном сайте информации не нашли. Уточните у организаторов.","Nothing found on the official site. Ask the organisers.")]];
+const sect=x=>fOff(x.fund)?"self":x.fund.k;
 const isOpen=x=>x.dl===null||A.days(x.dl)>=0;
 function catCard(x){
   const has=list().some(y=>y.cid===x.id),d=A.days(x.dl);
   const p=x.dl===null?`<span class="pill p-mute">${T("Muddatini saytdan tekshiring","Срок уточните на сайте","Check site for deadline")}</span>`:d<0?`<span class="pill p-no">${T("Qabul yopilgan","Приём закрыт","Closed")}</span>`:`<span class="pill ${d<=3?"p-no":d<=14?"p-warn":"p-ok"}">${left(d)}</span>`;
-  return `<div class="card cfc"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><span class="pill p-pri">${TYPE[x.t]}</span>${p}</div><h3 style="margin:0 0 4px;font-size:16px;line-height:1.3">${A.esc(x.n)}</h3>
+  return `<div class="card cfc"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><span class="pill p-pri">${TYPE[x.t]}</span>${fPill(x.fund.k,fOff(x.fund))}${p}</div><h3 style="margin:0 0 4px;font-size:16px;line-height:1.3">${A.esc(x.n)}</h3>
   <p class="mut" style="margin:0 0 8px">${place(x.c,x.city)} · <span>${dates(x.s,x.e)}</span></p>
   ${x.dl?`<p class="sm" style="margin:0 0 6px"><b>${T("Ariza muddati","Срок подачи","Deadline")}:</b> <span>${dates(x.dl)}</span></p>`:""}
   <p class="sm" style="margin:0 0 6px"><b>${T("Kimlar uchun","Для кого","Who it’s for")}:</b> <span>${T(...x.who)}</span></p>
+  <p class="sm" style="margin:0 0 6px"><b>${T("Moliyalashtirish","Финансирование","Funding")}:</b> <span>${T(...x.fund.x)}</span>${x.fund.dl&&!fOff(x.fund)?` <span>(${T("ariza muddati","подать до","apply by")}: ${dates(x.fund.dl)})</span>`:""}</p>
   <p class="sm" style="margin:0 0 6px"><b>${T("Xarajat","Расходы","Cost")}:</b> <span>${T(...x.pay)}</span></p>
   <p class="sm" style="margin:0 0 6px"><b>${T("Muhim","Важно","Important")}:</b> <span>${T(...x.note)}</span></p>
   ${link(x.u)}<p class="mut sm" style="margin:6px 0 10px">${T("Tekshirilgan","Проверено","Checked")}: ${dates(x.chk)}</p>
@@ -86,7 +99,8 @@ function html(){
   <button type="button" class="btn sm line" data-cf="new" style="margin-top:4px">+ ${T("Oʻzim qoʻshaman","Добавить свою","Add my own")}</button></div>`}
   <h2 style="margin:20px 16px 10px;font-size:19px">${T("Konferensiyalar katalogi","Каталог конференций","Conference catalogue")}</h2>
   <div class="mctl" style="margin:0 16px 12px">${F.map(f=>`<button type="button" class="${flt===f[0]?"on":""}" aria-pressed="${flt===f[0]}" data-cf="flt" data-id="${f[0]}">${f[1]}</button>`).join("")}</div>
-  ${cat.length?cat.map(catCard).join(""):`<p class="mut" style="margin:0 16px 14px">${T("Bu filtrda konferensiya yoʻq.","По этому фильтру конференций нет.","No conferences match this filter.")}</p>`}
+  ${SECT.map(s=>{const l=cat.filter(x=>sect(x)===s[0]);if(!l.length&&s[0]!=="full"&&s[0]!=="part")return "";
+    return `<section data-fund="${s[0]}"><h3 style="margin:22px 16px 2px;font-size:18px">${s[1]} <span class="mut">(${l.length})</span></h3><p class="mut" style="margin:0 16px 10px">${s[2]}</p>${l.length?l.map(catCard).join(""):`<p style="margin:0 16px 14px">${T("Hozircha yoʻq.","Пока нет.","None right now.")}</p>`}</section>`}).join("")}
   <p class="mut sm" style="margin:0 16px 14px">${T("Sana va shartlar oʻzgarishi mumkin. Pul toʻlashdan oldin rasmiy saytdan tekshiring.","Даты и условия могут измениться. Перед оплатой проверьте официальный сайт.","Dates and terms may change. Check the official site before paying.")}</p>`}
 
 function put(x){
@@ -116,7 +130,7 @@ function init(api){
   v.addEventListener("change",e=>{const i=e.target.dataset.cfck;if(i==null)return;const id=e.target.dataset.id,x=list().find(q=>q.id===id);if(!x)return;
     x.ck=x.ck||{};if(e.target.checked)x.ck[i]=1;else delete x.ck[i];A.save();draw(`[data-cfck="${i}"][data-id="${id}"]`)});
   v.addEventListener("submit",e=>{if(e.target.id!=="cfForm")return;e.preventDefault();
-    const q=n=>e.target.elements[n].value.trim(),d={n:q("n"),t:q("t"),c:q("c"),dl:q("dl")||null,s:q("s")||null,e:q("e")||null,u:q("u")};
+    const q=n=>e.target.elements[n].value.trim(),d={n:q("n"),t:q("t"),c:q("c"),fk:q("fk"),dl:q("dl")||null,s:q("s")||null,e:q("e")||null,u:q("u")};
     if(d.u&&!/^https?:\/\//i.test(d.u))d.u="https://"+d.u;
     const bad=(m,f)=>{document.getElementById("cfErr").textContent=m;e.target.elements[f].focus()};
     if(!d.n)return bad(T("Konferensiya nomini kiriting","Введите название конференции","Enter the conference name"),"n");

@@ -14,9 +14,11 @@ with sync_playwright() as p:
     conf=lambda:json.loads(pg.evaluate("localStorage.getItem('hamroh.v2')")).get("conf",[])
     pg.fill("#oName","Ali");pg.click("[data-ob=name]");pg.click("[data-purp=conf]")
     assert pg.locator(".cfc").count()==10
-    assert "ESCAS" in pg.locator(".cfc").first.inner_text()          # eng yaqin muddat birinchi
     pg.click("[data-cf=flt][data-id=sci]");assert pg.locator(".cfc").count()==3
+    assert pg.locator("[data-fund=full] .cfc").count()==0 and pg.locator("[data-fund=full]").count()==1   # boʻsh boʻlim ham koʻrinadi
     pg.click("[data-cf=flt][data-id=all]")
+    # boʻlimlar: ichida eng yaqin muddat birinchi; yordamga ariza yopilganlar — Self-funded
+    assert pg.eval_on_selector_all("[data-fund]","e=>e.map(s=>[s.dataset.fund,[...s.querySelectorAll('[data-cf=add]')].map(b=>b.dataset.id)])")==[["full",["stgallen27","oyw27"]],["part",["escas27","worldmun27"]],["self",["egu27","hnmun27","hpair27","liysf27"]],["unk",["acl27","ecosoc27"]]]
     pg.check("[data-trip=cf0]")                                       # umumiy belgi birinchi konferensiyaga oʻtadi
     pg.click("[data-cf=add][data-id=escas27]");assert conf()[0]["ck"]=={"0":1}
     assert pg.locator("[data-cf=add][data-id=escas27]").is_disabled()
@@ -26,12 +28,12 @@ with sync_playwright() as p:
     # oʻzi qoʻshish: tekshiruvlar va xavfsiz chiqarish
     pg.click("[data-cf=new]");sub="#cfForm [type=submit]"
     pg.click(sub);assert pg.inner_text("#cfErr")
-    pg.fill("[name=n]","<img src=x onerror=alert(1)> Forum");pg.select_option("[name=t]","youth");pg.select_option("[name=c]","DE")
+    pg.fill("[name=n]","<img src=x onerror=alert(1)> Forum");pg.select_option("[name=t]","youth");pg.select_option("[name=c]","DE");pg.select_option("[name=fk]","full")
     pg.fill("[name=s]","2027-05-10");pg.fill("[name=e]","2027-05-09");pg.click(sub);assert pg.inner_text("#cfErr")
     pg.fill("[name=e]","2027-05-12");pg.fill("[name=dl]","2027-06-01");pg.click(sub);assert pg.inner_text("#cfErr")
     pg.fill("[name=dl]","2027-01-20");pg.fill("[name=u]","example.org");pg.click(sub)
     assert len(conf())==2 and conf()[1]["u"]=="https://example.org" and pg.locator("#v-trip img").count()==0
-    pg.click("[data-cf=edit]");pg.fill("[name=n]","Forum 2");pg.click(sub);assert conf()[1]["n"]=="Forum 2" and len(conf())==2
+    pg.click("[data-cf=edit]");pg.fill("[name=n]","Forum 2");pg.click(sub);assert conf()[1]["n"]=="Forum 2" and conf()[1]["fk"]=="full" and len(conf())==2 and "Fully funded" in pg.locator("#v-trip .ac").first.inner_text() and "Partly funded" in pg.locator("#v-trip .ac").last.inner_text()
     if lang!="uz": assert not pg.evaluate(MISS),pg.evaluate(MISS)
     assert not pg.evaluate("document.documentElement.scrollWidth>innerWidth+1"),"gorizontal surilish "+lang
     if OUT: pg.screenshot(path=f"{OUT}/konf_{lang}.png",full_page=True)
