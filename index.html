@@ -2781,7 +2781,14 @@ const HZ=[
  [/ob[- ]?havo|weather|погода|об[- ]?ҳаво/i,["Derazadan qarang, u mendan aniqroq 😄 Men esa qabul mavsumi ob-havosini aytaman: dedlaynlar yaqin, hujjat yigʻing.","Выгляните в окно, оно точнее меня 😄 Зато прогноз по поступлению: ожидаются дедлайны, готовьте документы.","Look out of the window, it's more accurate than me 😄 My admissions forecast: deadlines approaching, pack your documents."]]
 ];
 function hazil(raw){const q=String(raw);if(q.length>70||HZ_STUDY.test(q))return null;const h=HZ.find(x=>x[0].test(q));return h?{t:h[1][{uz:0,ru:1,en:2}[BL()]||0],s:"",u:"",c:sugg(new Set(),aiCC())}:null}
-function answer(raw){const H=window.BOTDB&&hazil(raw);if(H)return H;const M=window.BOTDB&&!tayyor(raw)?misol(raw):null,T=window.MXT||[0.4,0.3];
+/* salomlashish va umumiy "yotoqxona bormi" — aniq tayyor javob */
+const SALOMLAR=/^\s*(qalesiz|qalaysiz|qandaysiz|yaxshimisiz|qales|как дела|how are you)\s*[?!.]*\s*$/i;
+const YOTOQ=/^\s*(u ?yerda |unda )?(yotoqxona(si)?( ham)? bor ?mi|yotoqxona beriladimi|есть ли (там )?общежитие|общежитие есть|is there (a )?(dorm|dormitory)( there)?|do they have (a )?(dorm|dormitory))\s*[?!.]*\s*$/i;
+function qisqa(raw){const i={uz:0,ru:1,en:2}[BL()]||0;
+  if(SALOMLAR.test(raw))return baza(BOTDB.javoblar.find(j=>j.c[0]==="salom"));
+  if(YOTOQ.test(raw))return {t:["Koʻp universitetlarda yotoqxona bor, lekin joylar cheklangan va kafolatlanmagan. Qaysi universitetni soʻrayapsiz? Uning saytida «accommodation» yoki «housing» boʻlimini tekshiring.","Во многих университетах есть общежитие, но мест мало и они не гарантированы. О каком университете речь? Посмотрите на его сайте раздел «accommodation» или «housing».","Many universities have dorms, but places are limited and not guaranteed. Which university do you mean? Check the “accommodation” or “housing” section of its website."][i],s:"Hamroh maslahati",u:""};
+  return null}
+function answer(raw){const K=window.BOTDB&&qisqa(raw);if(K)return K;const H=window.BOTDB&&hazil(raw);if(H)return H;const M=window.BOTDB&&!tayyor(raw)?misol(raw):null,T=window.MXT||[0.4,0.3];
   if(M){const f=window.BOTDB?fixQ(fixL(raw)):raw,cs=concepts(f),named=findGrant(f)||findUni(f,cs).length===1,ct=qCC(f);
     if(!named&&M.sc>=(ct!==null&&ct!==21?0.85:M.n<(window.MXN||3)?(window.MXS||0.7):T[0]))return baza(M.e)}
   const r=answer0(raw);if(r.send&&M&&M.sc>=T[1])return baza(M.e);return r}
