@@ -18,6 +18,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17252C;--card:#22343D;--ink:#F3F0E8;--mut:#A9B6B6;--line:#304650;--pri:#2B87A3;--pri2:#1D3A46;--tq:#55C4B1;--tq2:#1C3B37;--gold:#D6B16C;--gold2:#3A3222;--red:#E17C75;--red2:#3F2826;--warn:#E7C06A;--warn2:#3A3020;--link:#7FCDE6}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#17252C;--card:#22343D;--ink:#F3F0E8;--mut:#A9B6B6;--line:#304650;--pri:#2B87A3;--pri2:#1D3A46;--tq:#55C4B1;--tq2:#1C3B37;--gold:#D6B16C;--gold2:#3A3222;--red:#E17C75;--red2:#3F2826;--warn:#E7C06A;--warn2:#3A3020;--link:#7FCDE6}
 *{box-sizing:border-box;min-width:0}
+#bgx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#bgx i{position:absolute;inset:-24px;background-size:cover;background-position:50% 100%;opacity:0;transition:opacity 1.2s ease;transform:translate3d(calc(var(--tx,0)*-16px),calc(var(--ty,0)*-10px),0)}#bgx i.on{opacity:1}#bgx b{position:absolute;inset:0;display:none;background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 48%,color-mix(in srgb,var(--bg) 40%,transparent) 100%)}.hasbg #bgx b{display:block}@media(max-width:619px){body.hasbg .app{background:transparent}}@media(min-width:1000px){body.hasbg.in .app{background:transparent}}@media(min-width:620px){body.hasbg:not(.in) #bgx b{display:none}}@media(min-width:1000px){body.hasbg:not(.in) .app{background:transparent}body.hasbg:not(.in) #bgx b{display:block;background:linear-gradient(90deg,transparent 8%,color-mix(in srgb,var(--bg) 94%,transparent) 28%,var(--bg) 36%,var(--bg) 64%,color-mix(in srgb,var(--bg) 94%,transparent) 72%,transparent 92%)}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #bgx i{filter:brightness(.55) saturate(.8) hue-rotate(-12deg)}}:root[data-theme=dark] #bgx i{filter:brightness(.55) saturate(.8) hue-rotate(-12deg)}@media(prefers-reduced-motion:reduce){#bgx i{transform:none;transition:none}}.hasbg .view .btn.ghost,.hasbg .view .btn.line{background-color:var(--card)}@media print{#bgx{display:none}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,"Noto Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--tq);outline-offset:2px}
@@ -44,6 +45,7 @@ textarea{padding:12px 14px;min-height:120px;resize:vertical}
 </style>
 </head>
 <body>
+<div id="bgx" aria-hidden="true"><i></i><i></i><b></b></div>
 <div class="app" id="app">
 
 <style>
@@ -220,6 +222,7 @@ details.gl dl{margin:4px 0 0}details.gl dt{font-weight:600}details.gl dd{margin:
 .scn img{position:absolute;bottom:0;max-width:100%;max-height:100%;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom;transition:opacity 1.2s ease,transform 1.2s ease}
 .scn-h img{left:0;max-height:82%}.scn-w img{right:0;height:100%;object-fit:contain;object-position:right bottom}
 .scn img.on{opacity:1;transform:none}
+.scn-w.world img{max-width:none}.scn-w.world .wl0{right:52%;height:92%}.scn-w.world .wl1{right:36%;height:80%}.scn-w.world .wl2{right:14%;height:54%;z-index:1}.scn-w.world .wl3{right:1%;height:96%}.scn-w.world .wl4{right:30%;height:44%;z-index:2}
 @media(prefers-reduced-motion:reduce){.scn-h,.scn-w,.scn img{transition:none;transform:none}}
 .trc{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}.trc input{width:22px;height:22px;flex:none;margin:1px 0 0}.trc input:checked+span{color:var(--mut);text-decoration:line-through}.trt{margin:0 16px 12px}.cbox>summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}.cgr{grid-template-columns:1fr 1fr!important}.cgr input{width:100%;min-width:0}#stMent,[data-st="tom"],#aiCard{display:none!important}.dmore>summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}nav.tabs button[hidden]{display:none!important}[data-go="comm"],[data-v="comm"]{display:none!important}.p-bad{background:#B3362C;color:#fff}.fitb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fitw{flex-basis:100%;margin:0;padding-left:18px;font-size:14px}.fitw li.r{color:#C2463B}.mred>summary{cursor:pointer;font-weight:700;padding:10px 0}</style>
 <section class="view" id="v-home">
@@ -1788,13 +1791,14 @@ function daysLeft(d){if(!d)return null;const p=d.split("-").map(Number),t=new Da
 let O={step:"name",from:57,name:"",sur:"",mode:"",uni:"",fac:"",picks:[],cc:21,ccs:[],cq:"",lv:"",gr:"",goal:"",sl:""};
 const otherCC=()=>CTRY.map((c,i)=>i).filter(i=>!GUIDE_ORDER.includes(i)&&uniOf(i).length).sort((a,b)=>uniOf(b).length-uniOf(a).length);
 const ART=[57,21,9,1,7,0,10,11,5,6,8,44,14,34,24],calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function sceneKey(from,dests){const d=(dests||[]).filter(c=>c!==from&&ART.includes(c));return {from,list:d.length?d:ART.filter(c=>c!==from),world:!d.length}}
+const WORLD=[9,1,7,0,21,10];
+function sceneKey(from,dests){const d=(dests||[]).filter(c=>c!==from&&ART.includes(c));return {from,list:d.length?d:WORLD.filter(c=>c!==from),world:!d.length}}
 function scene(from,dests,cls){const k=sceneKey(from,dests),img=(c,x)=>`<img class="${x}" src="art/${c}.webp" alt="" decoding="async">`;
   return `<div class="scn ${cls||""}" aria-hidden="true" data-list="${k.list.join(",")}" data-i="0" data-t="${k.world?1:2}">
   <svg class="scn-a" viewBox="0 0 400 120" preserveAspectRatio="none"><path id="arc${cls||""}" d="M90 70 Q200 -14 300 46" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round" opacity=".55"/>${calm?"":`<path d="M9 0 1 -2.4 -2 -8 -4.4 -8 -3 -2 -7 -1.4 -9 -4 -10.6 -4 -9.6 0 -10.6 4 -9 4 -7 1.4 -3 2 -4.4 8 -2 8 1 2.4 9 0Z" fill="#fff" opacity=".9"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#arc${cls||""}"/></animateMotion></path>`}</svg>
-  <div class="scn-h">${img(from,"on")}</div><div class="scn-w">${k.list.slice(0,2).map((c,i)=>img(c,i?"":"on")).join("")}</div></div>`}
+  <div class="scn-h">${img(from,"on")}</div>${k.world?`<div class="scn-w world">${k.list.slice(0,5).map((c,i)=>img(c,"on wl"+i)).join("")}</div>`:`<div class="scn-w">${k.list.slice(0,2).map((c,i)=>img(c,i?"":"on")).join("")}</div>`}</div>`}
 let scnTick=0;
-function sceneStep(){scnTick++;document.querySelectorAll(".scn").forEach(el=>{if(!el.offsetParent)return;if(scnTick%(el.dataset.t==="1"?1:2))return;
+function sceneStep(){scnTick++;document.querySelectorAll(".scn").forEach(el=>{if(!el.offsetParent||el.querySelector(".world"))return;if(scnTick%(el.dataset.t==="1"?1:2))return;
   const L=el.dataset.list.split(",");if(L.length<2)return;const i=(+el.dataset.i+1)%L.length,w=el.querySelector(".scn-w"),n=new Image();n.alt="";n.src=`art/${L[i]}.webp`;
   n.onload=()=>{el.dataset.i=i;w.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{[...w.children].forEach(x=>x.classList.toggle("on",x===n))}));setTimeout(()=>{while(w.children.length>2)w.firstChild.remove()},1400)}})}
 if(!calm){setInterval(()=>{if(!document.hidden)sceneStep()},3600);
@@ -1802,8 +1806,29 @@ if(!calm){setInterval(()=>{if(!document.hidden)sceneStep()},3600);
   addEventListener("pointermove",e=>{if(e.pointerType==="mouse")tilt(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
   addEventListener("deviceorientation",e=>{if(e.gamma!=null)tilt(e.gamma/30,(e.beta-45)/40)},{passive:true})}
 function rScene(){const box=document.getElementById("homeScene");if(!box||!S.user)return;const from=S.from==null?57:S.from;
-  const ch=S.chosen!==null&&S.apps[S.chosen]?appCC(S.apps[S.chosen]):null,d=ch!=null?[ch]:S.user.mode==="study"?[S.user.cc]:myCCs(),key=from+"|"+d.join(",");
+  const d=studying()?[studyCC()]:[],key=from+"|"+d.join(",");
   if(box.dataset.key!==key){box.dataset.key=key;box.innerHTML=scene(from,d,"home")}}
+/* bg-start: tanlangan davlat manzarasi orqa fonda */
+const BGC={57:"uz",21:"it",10:"kr",7:"de",0:"us"},bgWide=matchMedia("(min-aspect-ratio:1/1)");
+let bgWant="",bgQ=0;
+const studyCC=()=>{const c=S.chosen!==null&&S.apps[S.chosen]?appCC(S.apps[S.chosen]):null;return c!=null?c:S.user.cc};
+/* Oʻqish boshlangan: "Chetda oʻqiyapman" yoki kelgandan keyingi qadamlardan biri belgilangan */
+const studying=()=>{if(!S.user)return false;if(S.user.mode==="study")return true;if(S.chosen===null)return false;try{const i=arrIdx();return STAGES[i].steps.some((x,j)=>stepOk(i+"-"+j))}catch(e){return false}};
+/* Safar (Work and Travel, konferensiya) sahifasida — dunyo; oʻqish boshlanguncha — oʻz davlati; keyin — oʻqiyotgan davlati */
+function bgCode(){const v=document.getElementById("v-trip");if(v&&v.classList.contains("on"))return "world";
+  if(!S.user)return BGC[O.from];return BGC[studying()?studyCC():S.from==null?57:S.from]}
+function bgSync(){const box=document.getElementById("bgx");if(!box)return;document.body.classList.toggle("in",!!S.user);
+  const code=bgCode(),want=code?"art/bg/"+code+(bgWide.matches?"-w":"")+".webp":"";if(want===bgWant)return;bgWant=want;
+  const L=box.querySelectorAll("i"),off=()=>{L.forEach(x=>x.classList.remove("on"));document.body.classList.remove("hasbg")};if(!want)return off();
+  const show=src=>{if(bgWant!==want)return;const next=L[0].classList.contains("on")?L[1]:L[0];next.style.backgroundImage=`url("${src}")`;L.forEach(x=>x.classList.toggle("on",x===next));document.body.classList.add("hasbg")};
+  const im=new Image();im.onload=()=>show(want);im.onerror=()=>{if(!bgWide.matches)return off();const alt="art/bg/"+code+".webp",b=new Image();b.onload=()=>show(alt);b.onerror=off;b.src=alt};im.src=want}
+function bgLater(){if(bgQ)return;bgQ=requestAnimationFrame(()=>{bgQ=0;try{bgSync()}catch(e){}})}
+["hashchange","popstate","click","change","load"].forEach(t=>addEventListener(t,()=>setTimeout(bgLater,60),true));
+if(bgWide.addEventListener)bgWide.addEventListener("change",bgLater);
+setTimeout(bgLater,0);
+/* iPhone: giroskop uchun ruxsat faqat "Boshlash" bosilganda bir marta so'raladi */
+if(!calm&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){const ask=e=>{if(!e.target.closest||!e.target.closest("#v-onb button:not([data-lang])"))return;document.removeEventListener("click",ask,true);DeviceOrientationEvent.requestPermission().catch(()=>{})};document.addEventListener("click",ask,true)}
+/* bg-end */
 const ROUTE=`<svg class="route" viewBox="0 0 400 150" aria-hidden="true">
  <g fill="#fff" opacity=".3"><circle cx="160" cy="26" r="1.2"/><circle cx="250" cy="14" r="1"/><circle cx="372" cy="18" r="1.1"/><circle cx="130" cy="56" r=".9"/></g>
  <path d="M300 150 C300 112 336 92 400 88 V150 Z" fill="#1C6E8F"/>
@@ -1852,7 +1877,7 @@ function onb(){
    <button class="choice" data-mode="study">${ico("study")}<span><b>Chetda oʻqiyapman</b><span class="mut">Kelgandan keyingi ishlar va mentorlik</span></span></button>`;
   if(O.step==="lvl")h=`${back}${dots}<h1>Hozir qayerda oʻqiysiz?</h1><p class="mut" style="margin:0 0 18px">Bir marta soʻraymiz — yoʻlingiz, hujjatlar va grantlar shunga qarab tuziladi.</p>${lvCards(O)}`;
   if(O.step==="country"){const sel=O.ccs,cb=ci=>`<button class="choice cg${sel.includes(ci)?" on":""}" data-cty="${ci}" aria-pressed="${sel.includes(ci)}"><span class="ic">${CTRY[ci][1]}</span><span><b>${esc(CTRY[ci][0])}</b><span class="mut">${uniOf(ci).length} universitet</span></span></button>`,oth=otherCC();
-   h=`${back}${dots}${scene(O.from,[...sel].reverse(),"step")}<h1>Qaysi davlatlarda oʻqimoqchisiz?</h1><p class="mut" style="margin:0 0 16px">Bir nechtasini tanlashingiz mumkin. Har biri uchun yoʻriqnoma va grantlar tayyor.</p>${O.lv==="sch"&&sel.some(c=>FOUND[c])?`<div class="alert" role="status" style="margin:0 0 14px"><b>${sel.filter(c=>FOUND[c]).map(c=>`<span>${esc(CTRY[c][0])}</span>`).join(", ")}</b><div>Bakalavr uchun odatda 12 yillik taʼlim kerak. 11 yildan keyin yana 1 yil (Foundation yoki universitetning 1-kursi) talab qilinadi. Yoʻl yopilmaydi.</div></div>`:""}
+   h=`${back}${dots}${scene(O.from,[],"step")}<h1>Qaysi davlatlarda oʻqimoqchisiz?</h1><p class="mut" style="margin:0 0 16px">Bir nechtasini tanlashingiz mumkin. Har biri uchun yoʻriqnoma va grantlar tayyor.</p>${O.lv==="sch"&&sel.some(c=>FOUND[c])?`<div class="alert" role="status" style="margin:0 0 14px"><b>${sel.filter(c=>FOUND[c]).map(c=>`<span>${esc(CTRY[c][0])}</span>`).join(", ")}</b><div>Bakalavr uchun odatda 12 yillik taʼlim kerak. 11 yildan keyin yana 1 yil (Foundation yoki universitetning 1-kursi) talab qilinadi. Yoʻl yopilmaydi.</div></div>`:""}
    <div class="cgrid">${GUIDE_ORDER.map(cb).join("")}</div>
    ${O.allC?`<label class="f" style="margin-top:14px"><span>Boshqa davlatlar</span><input id="oCq" placeholder="Qidirish…" value="${esc(O.cq)}" autocomplete="off"></label><div class="cgrid" id="oOther">${oth.filter(ci=>!O.cq||fold(CTRY[ci][0]).includes(fold(O.cq))).map(cb).join("")}</div>`:`<button class="btn ghost" style="margin-top:12px" data-ob="allc">Boshqa davlatlar (${oth.length}) ▾</button>`}
    <div class="stick"><button class="btn" data-ob="cnext"${sel.length?"":" disabled"}>${sel.length?"Davom etish · "+sel.length+" ta davlat":"Kamida bitta davlatni tanlang"}</button></div>`}
@@ -2378,7 +2403,7 @@ function nextAction(){
 function rHome(){rScene();
   const u=S.user;$("hello").textContent="Assalomu alaykum, "+u.name+"!";
   const ch=S.chosen!==null?S.apps[S.chosen]:null;
-  $("helloSub").textContent=u.mode==="study"?u.uni+(u.fac?" · "+u.fac:""):ch?"Tanlangan: "+ch.uni:S.apps.length?S.apps.length+" ta universitetga tayyorlanmoqdasiz":(u.ccs||[]).length>1?"Maqsad: "+u.ccs.map(cName).join(", "):"Maqsad: "+myC()+"da oʻqish";
+  $("helloSub").textContent=u.mode==="study"?[u.uni,u.fac].filter(Boolean).join(" · "):ch?"Tanlangan: "+ch.uni:S.apps.length?S.apps.length+" ta universitetga tayyorlanmoqdasiz":(u.ccs||[]).length>1?"Maqsad: "+u.ccs.map(cName).join(", "):"Maqsad: "+myC()+"da oʻqish";
   {const cs=allCC();$("ccSw").innerHTML=u.mode==="plan"&&S.chosen===null&&cs.length>1?`<p class="mut sm" style="margin:0 0 6px">Qaysi davlat yoʻlini koʻrsatay?</p><div class="ccsw" role="group">${cs.map(c=>`<button data-ccsw="${c}" class="${c===u.cc?"on":""}" aria-pressed="${c===u.cc}">${esc(cName(c))}</button>`).join("")}</div>`:""}
   const n=nextAction();$("nextCard").innerHTML=`<div class="ikat"></div><div class="in orn"><div class="k"><svg width="14" height="14" style="color:#E7C784"><use href="#star"/></svg>Keyingi qadam</div><h2 style="margin:4px 0">${esc(n[0])}</h2><div class="d">${esc(n[1])}</div><button class="btn" data-go="${n[3]}">${esc(n[2])} →</button></div>`;
   const dls=S.apps.map(a=>({a,d:daysLeft(a.dl)})).filter(x=>x.d!==null&&x.d>=0&&x.a.st<5).sort((x,y)=>x.d-y.d).slice(0,3);
@@ -3159,13 +3184,23 @@ function whyCard(u){const d=UINFO[u.n];if(!d)return "";const t=d[UL==="ru"?2:UL=
   return `<div class="card uwhy" translate="no" data-noi18n><h2>${UIT[0]}</h2><p>${esc(t[0])}</p>${al?`<h3>${UIT[1]}</h3><ul class="alum">${al}</ul>`:""}<a class="src" href="${d[0]}" target="_blank" rel="noopener">${UIT[2]}</a></div>`}
 /* suratlar: faqat Wikimedia Commons (erkin litsenziya). Internet bo'lmasa yoki bloklansa, bo'lim ko'rinmaydi. */
 const PHC={};
-async function wpj(p){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch("https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&"+p,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+async function wpj(p,host="en.wikipedia.org"){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch("https://"+host+"/w/api.php?format=json&formatversion=2&origin=*&action=query&"+p,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
 const phClean=h=>h?(new DOMParser().parseFromString(h,"text/html").body.textContent||"").replace(/\s+/g," ").trim().slice(0,60):"";
-async function phLoad(name){const n=name.replace(/\s*\([^)]*\)/g,"");
-  const s=await wpj("list=search&srlimit=1&srsearch="+encodeURIComponent(n)),title=s.query&&s.query.search&&s.query.search[0]&&s.query.search[0].title;if(!title)return [];
-  const d=await wpj("generator=images&gimlimit=50&titles="+encodeURIComponent(title)+"&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=Artist%7CLicenseShortName");
-  return ((d.query&&d.query.pages)||[]).filter(p=>{const i=p.imageinfo&&p.imageinfo[0];if(!i||p.imagerepository!=="shared"||i.mime!=="image/jpeg")return false;const k=i.width/i.height;return i.width>=1000&&k>=1.15&&k<=2.4&&!/logo|seal|coat|arms|\bmap\b|chart|portrait|diagram|signature|flag|medal|stamp|coin|banknote|ranking/i.test(p.title)})
-   .sort((a,b)=>b.imageinfo[0].width-a.imageinfo[0].width).slice(0,8).map(p=>{const i=p.imageinfo[0],m=i.extmetadata||{};return {src:i.thumburl||i.url,page:i.descriptionurl,by:phClean(m.Artist&&m.Artist.value),lic:phClean(m.LicenseShortName&&m.LicenseShortName.value)}})}
+const PH_NO=/logo|seal|coat|arms|\bmap\b|chart|portrait|diagram|signature|flag|medal|stamp|coin|banknote|ranking|museum|sillok|rally|council|protest|demonstrat|ceremony|graduat|lecture|conference|talks|remarks|release|wheelchair|bus station|PCL|выпуск|NYWTS/i,
+  PH_YES=/campus|building|hall|library|gate|tower|entrance|main|aerial|view|facult|universit|institut|geb[aä]ude|biblio|palazzo|chiostro|yard|chapel|church|корпус|здание|институт|университет/i;
+const phFit=p=>{const i=p.imageinfo&&p.imageinfo[0];if(!i||i.mime!=="image/jpeg")return false;const k=i.width/i.height;return i.width>=1000&&k>=1.15&&k<=2.4&&!PH_NO.test(p.title)},
+  phObj=p=>{const i=p.imageinfo[0],m=i.extmetadata||{};return {src:i.thumburl||i.url,page:i.descriptionurl,by:phClean(m.Artist&&m.Artist.value),lic:phClean(m.LicenseShortName&&m.LicenseShortName.value)}};
+const PHQ="&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=960&iiextmetadatafilter=Artist%7CLicenseShortName";
+async function phLoad(name){const n=name.replace(/\s*\([^)]*\)/g,"").replace(/^Alma Mater Studiorum - /,"");
+  const s=await wpj("list=search&srlimit=1&srsearch="+encodeURIComponent(n)),title=s.query&&s.query.search&&s.query.search[0]&&s.query.search[0].title;
+  let out=[];
+  if(title){const d=await wpj("generator=images&gimlimit=50&titles="+encodeURIComponent(title)+PHQ);
+    out=((d.query&&d.query.pages)||[]).filter(p=>p.imagerepository==="shared"&&phFit(p)).sort((a,b)=>b.imageinfo[0].width-a.imageinfo[0].width).map(phObj)}
+  /* maqolada surat kam bo'lsa — Commons qidiruvidan bino va kampus suratlari */
+  if(out.length<6){try{const c=await wpj("generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch="+encodeURIComponent(n+" filetype:bitmap")+PHQ,"commons.wikimedia.org");
+    for(const p of ((c.query&&c.query.pages)||[]).filter(p=>phFit(p)&&PH_YES.test(p.title)).sort((a,b)=>a.index-b.index)){const o=phObj(p);if(!out.some(x=>x.page===o.page))out.push(o)}}catch(e){}}
+  /* bir xil suratning ko'p nusxasi bo'lsa — ko'pi bilan 2 tasi */
+  const seen={};return out.filter(p=>{const k=p.page.split("File:").pop().replace(/%28|%29|[()\d]/g,"").slice(0,30);seen[k]=(seen[k]||0)+1;return seen[k]<=2}).slice(0,8)}
 async function uPhotos(i){const u=UNI[i],box=$("uPh");if(!box||!window.fetch||navigator.onLine===false)return;
   let list;try{list=await(PHC[u.n]||(PHC[u.n]=phLoad(u.n)))}catch(e){delete PHC[u.n];return}
   if(sheetUid!==i||!box.isConnected||!list.length||!box.hidden)return;
