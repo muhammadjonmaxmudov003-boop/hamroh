@@ -103,7 +103,7 @@ function html(){
 
 function put(x){
   const L=list(),S=A.S();x.id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ck={};
-  /* birinchi konferensiya: umumiy roʻyxatdagi belgilar yoʻqolmasin */
+  /* 4.32 gacha umumiy «Qadamlar» roʻyxati bor edi: oʻsha paytdagi belgilar birinchi konferensiyaga oʻtadi */
   if(!L.length&&S.trip)A.steps.forEach((_,i)=>{if(S.trip["cf"+i])x.ck[i]=1});
   L.push(x);open=x.id;A.save()}
 function draw(sel){const y=scrollY;A.draw();scrollTo(0,y);const el=sel&&document.querySelector(sel);if(el)el.focus({preventScroll:true})}
@@ -139,5 +139,5 @@ function init(api){
     if(x){if(x.c!==d.c)delete x.city;Object.assign(x,d);A.save()}else put(d);
     form=null;top()});
 }
-return {init,html,home,enter:()=>{sec=form=null},inner:()=>!!(sec||form),back:()=>{if(!sec&&!form)return false;sec=form=null;A.draw();scrollTo(0,0);return true},focus:id=>{open=id;form=del=null},reveal:()=>{const b=[...document.querySelectorAll("#v-trip [data-cf=open]")].find(q=>q.dataset.id===open);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}},has:()=>list().length>0,reset:()=>{form=open=del=sec=null}};
+return {init,html,home,enter:()=>{sec=form=null},back:()=>{if(!sec&&!form)return false;sec=form=null;A.draw();scrollTo(0,0);return true},focus:id=>{open=id;form=del=null},reveal:()=>{const b=[...document.querySelectorAll("#v-trip [data-cf=open]")].find(q=>q.dataset.id===open);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}},has:()=>list().length>0,reset:()=>{form=open=del=sec=null}};
 })();

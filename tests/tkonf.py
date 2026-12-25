@@ -26,7 +26,10 @@ with sync_playwright() as p:
       if k=="part": pg.go_back()                                      # telefonning «orqaga» tugmasi ham uch boʻlimga qaytaradi
       else: pg.click("[data-go2=back] >> visible=true")
       pg.wait_for_selector("#v-trip.on .choice")
-    pg.check("[data-trip=cf0]")                                       # umumiy belgi birinchi konferensiyaga oʻtadi
+    assert pg.locator("[data-trip^=cf]").count()==0                   # umumiy «Qadamlar» roʻyxati yoʻq
+    # eski versiyada qoʻyilgan belgi birinchi konferensiyaga oʻtadi
+    pg.evaluate("localStorage.setItem('hamroh.v2',JSON.stringify({nm:'Ali',trip:{cf0:true},conf:[]}))");pg.reload()
+    pg.click("[data-ttab=conf]")
     pg.click(".choice[data-id=part]");pg.click("[data-cf=add][data-id=escas27]");assert conf()[0]["ck"]=={"0":1}
     assert pg.locator("[data-cf=add][data-id=escas27]").is_disabled();pg.click("[data-go2=back] >> visible=true")
     pg.check("[data-cfck='1']");assert conf()[0]["ck"]=={"0":1,"1":1}
