@@ -3748,7 +3748,7 @@ $("meBtn").addEventListener("click",()=>show("prof"));$("profBack").addEventList
 $("toPartner").addEventListener("click",()=>{partFrom="prof";show("partner")});
 $("resetBtn").addEventListener("click",()=>{$("resetAsk").hidden=false;$("resetBtn").hidden=true;$("resetNo").focus()});
 $("resetNo").addEventListener("click",()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false});
-$("resetYes").addEventListener("click",()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false;S=blank();resetUI();HKONF.reset();fClear();try{localStorage.removeItem(KEY)}catch(e){}O={step:"name",name:"",sur:"",mode:"",uni:"",fac:"",picks:[],cc:21,ccs:[],cq:"",lv:"",gr:"",goal:"",sl:""};openStage=-2;try{history.replaceState(history.state,"",location.pathname)}catch(e){}NAV=[];show("onb")});
+$("resetYes").addEventListener("click",()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false;S=blank();resetUI();HKONF.reset();fClear();try{localStorage.removeItem(KEY)}catch(e){}O={step:"name",from:57,name:"",sur:"",mode:"",uni:"",fac:"",picks:[],cc:21,ccs:[],cq:"",lv:"",gr:"",goal:"",sl:""};openStage=-2;try{history.replaceState(history.state,"",location.pathname)}catch(e){}NAV=[];show("onb")});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){if(b.dataset.v==="comm")dmWho=null;show(b.dataset.v)}});
 document.addEventListener("focusin",e=>{const t=e.target;if(t.matches("input:not([type=checkbox]):not([type=file]),textarea"))setTimeout(()=>{try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},300)});
 /* ---------- ORQAGA: har bosishda 1 qadam, bosh sahifada 2 marta tez bosilsa — chiqish ---------- */
