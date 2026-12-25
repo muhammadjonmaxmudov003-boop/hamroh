@@ -21,7 +21,7 @@ async def run():
       for j in range(2): await cards.nth(k).locator("input").nth(j).check()
     await pg.click("[data-ob=pick]");await pg.wait_for_timeout(200)
     R["after_onb"]=await view()
-    await pg.click(".tabs [data-v=grants]");await pg.click(".tabs [data-v=docs]")
+    await pg.click(".tabs [data-v=apps]");await pg.click("#v-apps [data-go2=grants]");R["grants_from_apps"]=await view();await pg.click(".tabs [data-v=docs]")
     await back();R["tab_to_home"]=await view()
     await pg.click(".tabs [data-v=apps]");await pg.click("#addUni");await pg.wait_for_timeout(150);R["unis"]=await view()
     await pg.evaluate("document.querySelector('#uList .uc').click()");await pg.wait_for_timeout(150);R["sheet_open"]=await pg.evaluate("!document.getElementById('uSheet').hidden")
@@ -40,10 +40,7 @@ async def run():
     # profile from avatar, then legal
     await pg.click("#meBtn");await pg.wait_for_timeout(100);await pg.click("#v-prof [data-go2=legal]");await pg.wait_for_timeout(100)
     await back();R["legal_to_prof"]=await view();await back();R["prof_to_home"]=await view()
-    # comm DM
-    await pg.click(".tabs [data-v=comm]");await pg.click("[data-seg=ppl]");await pg.locator("[data-dm]").first.click()
-    await back();R["dm_back"]=await pg.evaluate("[document.getElementById('c-dm').hidden,document.querySelector('.view.on').id]")
-    await back();R["comm_to_home"]=await view()
+    R["tabs"]=await pg.evaluate("[...document.querySelectorAll('.tabs button')].filter(e=>e.offsetParent).map(e=>e.dataset.v)")
     # root: first back -> toast, still app
     await back(300);R["root1"]=[await view(),await pg.evaluate("!document.getElementById('gToast').hidden&&document.getElementById('gToast').textContent")]
     await pg.wait_for_timeout(2300)
