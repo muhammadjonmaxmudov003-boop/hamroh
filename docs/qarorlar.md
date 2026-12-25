@@ -11,3 +11,6 @@ Egasi tasdiqlagan qarorlar. Oʻzgartirishdan oldin egadan soʻraladi.
 | 2026-12-25 | Toʻrt boʻlim: Yoʻlim, Arizalar, Hujjatlar, Yordam. |
 | 2026-12-25 | Yoʻnalish tanlashda avval tayyor yoʻnalishi bor-yoʻqligi soʻraladi; qisqa savollar faqat bilmaganlarga. |
 | 2026-12-25 | Bir nechta davlat tanlanganda universitetlar davlat nomi boʻyicha guruhlanadi. |
+| 2026-12-25 | Tanlangan davlatlar tugmalari telefonda bir qatorda turadi va yon tomonga suriladi. |
+| 2026-12-25 | Universitet joylashuvi xaritada ochiladi; foydalanuvchi xarita ilovasini bir marta tanlaydi. |
+| 2026-12-25 | Raqobat sonlari faqat universitet yoki davlatning rasmiy hisobotidan olinadi; boʻlmasa "raqam yoʻq" deb yoziladi. |
