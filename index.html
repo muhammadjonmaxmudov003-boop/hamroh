@@ -239,7 +239,7 @@ details.gl dl{margin:4px 0 0}details.gl dt{font-weight:600}details.gl dd{margin:
   <div class="card" id="dlCard" hidden><h2>Yaqin muddatlar</h2><div id="dlList"></div></div>
   <div class="card" id="mentorCard" hidden><h2>Mentor boʻling</h2><p class="mut" style="margin:0 0 12px">Oʻzbekistondan kelayotgan talabalarga yordam bering. Roʻyxatga chiqishdan oldin talabalik holatingiz tasdiqlanadi (universitet emaili yoki talaba kartasi).</p><button class="btn ghost" id="mentorBtn">Tasdiqlashni boshlash</button></div>
   <div class="card" id="grantCard" hidden></div>
-  <div id="tripBtn" style="padding:0 16px 8px"><button type="button" class="btn line" data-go2="trip" style="width:100%">Work and Travel yoki Konferensiya</button></div>
+  <div id="tripBtn" style="padding:0 16px 8px"><div class="acts" style="flex-wrap:nowrap"><button type="button" class="btn line" data-go2="trip" data-tt="conf">Konferensiya</button><button type="button" class="btn line" data-go2="trip" data-tt="wt">Work and Travel</button></div></div>
   </div>
   <p class="note">Bu ilova rasmiy maslahat emas. Har bir qadam tagida rasmiy manba va tekshirilgan sana koʻrsatiladi. Qadamlar darajangiz, universitetlaringiz va natijalaringizga qarab oʻzi moslashadi.</p>
 </section>
@@ -573,6 +573,7 @@ nav.tabs .dsk{display:none}
 </style>
 <script src="data/bot.js"></script>
 <script src="data/misol.js"></script>
+<script src="data/konferensiya.js"></script>
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19c4-1 5-12 8-13s4 6 8 6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg>Yoʻlim</button>
   <button data-v="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c3 2 7 2 10 0v-4"/></svg>Tanlash</button>
@@ -686,6 +687,7 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
 window.HTR=s=>tr(s)??s;
 })();
 </script>
+<script src="js/konferensiya.js"></script>
 
 <script>
 {
@@ -1896,7 +1898,7 @@ function onb(){
   h=`<div class="top">${LOGO}<span class="pill p-pri">sinov</span></div><div class="inner" style="padding-top:6px">${h}</div>`;}
   w.innerHTML=h;
 }
-function fin(mode,extra){S=blank();S.user=Object.assign({name:O.name,sur:O.sur,mode,cc:O.cc,country:cName(O.cc),ccs:mode==="plan"&&O.ccs.length?O.ccs.slice():[O.cc]},extra);
+function fin(mode,extra){const keep={trip:S.trip,conf:S.conf};S=blank();if(keep.trip)S.trip=keep.trip;if(keep.conf)S.conf=keep.conf;S.user=Object.assign({name:O.name,sur:O.sur,mode,cc:O.cc,country:cName(O.cc),ccs:mode==="plan"&&O.ccs.length?O.ccs.slice():[O.cc]},extra);
   resetUI();if(mode==="plan"){S.prof.cur=O.lv;S.prof.gr=O.lv==="sch"?O.gr:"";S.prof.goal=O.goal;S.prof.edu=eduOf(O.lv,O.gr,O.goal);if(O.goal==="ex")S.user.goal="ex"}
   else{S.prof.cur=O.sl;S.prof.goal="ex";S.prof.edu=eduOf(O.sl,"","ex")}STAGES=guideStages(O.cc)}
 /* Yangi foydalanuvchi yoki yangi daraja: eski filtrlar qolib ketmasin */
@@ -3718,7 +3720,7 @@ function rPriv(){const p=priv(),o=(k,v,t)=>`<label class="chk"><input type="radi
 $("privBox").addEventListener("change",e=>{const t=e.target,k=t.dataset.pv;if(!k)return;S.priv=priv();S.priv[k]=k==="vis"?(t.checked?1:0):t.value;save();rPriv();toast("Saqlandi")});
 function myShown(){const p=priv(),u=S.user;return p.nm==="anon"?"Talaba":p.nm==="first"?u.name:fullName()}
 
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go2]");if(b){const g=b.dataset.go2;if(g==="back")goBack();else{if(g==="match")matchFrom="apps";show(g)}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go2]");if(b){const g=b.dataset.go2;if(g==="back")goBack();else{if(g==="match")matchFrom="apps";if(b.dataset.tt)tripTab=b.dataset.tt;show(g)}}});
 
 function netUp(){$("offBar").hidden=navigator.onLine!==false}window.addEventListener("online",netUp);window.addEventListener("offline",netUp);netUp();
 /* ---------- PROFIL / NAV ---------- */
@@ -3743,7 +3745,7 @@ $("meBtn").addEventListener("click",()=>show("prof"));$("profBack").addEventList
 $("toPartner").addEventListener("click",()=>{partFrom="prof";show("partner")});
 $("resetBtn").addEventListener("click",()=>{$("resetAsk").hidden=false;$("resetBtn").hidden=true;$("resetNo").focus()});
 $("resetNo").addEventListener("click",()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false});
-$("resetYes").addEventListener("click",()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false;S=blank();resetUI();fClear();try{localStorage.removeItem(KEY)}catch(e){}O={step:"name",name:"",sur:"",mode:"",uni:"",fac:"",picks:[],cc:21,ccs:[],cq:"",lv:"",gr:"",goal:"",sl:""};openStage=-2;try{history.replaceState(history.state,"",location.pathname)}catch(e){}NAV=[];show("onb")});
+$("resetYes").addEventListener("click",()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false;S=blank();resetUI();HKONF.reset();fClear();try{localStorage.removeItem(KEY)}catch(e){}O={step:"name",name:"",sur:"",mode:"",uni:"",fac:"",picks:[],cc:21,ccs:[],cq:"",lv:"",gr:"",goal:"",sl:""};openStage=-2;try{history.replaceState(history.state,"",location.pathname)}catch(e){}NAV=[];show("onb")});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){if(b.dataset.v==="comm")dmWho=null;show(b.dataset.v)}});
 document.addEventListener("focusin",e=>{const t=e.target;if(t.matches("input:not([type=checkbox]):not([type=file]),textarea"))setTimeout(()=>{try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},300)});
 /* ---------- ORQAGA: har bosishda 1 qadam, bosh sahifada 2 marta tez bosilsa — chiqish ---------- */
@@ -3783,10 +3785,11 @@ function rTrip(){S.trip=S.trip||{};const chk=(g)=>TRIP[g].map((t,i)=>`<label cla
   $("tripBody").innerHTML=tripTab==="wt"?`<div class="card"><h2>Menga mosmi?</h2><p class="mut" style="margin:0 0 6px">AQShning J-1 Summer Work Travel dasturi: taʼtilda 4 oygacha ishlash va sayohat. Muddat uzaytirilmaydi.</p>${chk("wt")}</div>
    <div class="card"><h2>Qadamlar</h2>${chk("ws")}</div>
    <div class="card"><h2>Ehtiyot boʻling</h2><ul class="why" style="margin:0"><li>DS-2019 ni faqat tasdiqlangan sponsor beradi. Vositachi agentlik boʻlsa, sponsori kimligini soʻrang va rasmiy roʻyxatdan tekshiring.</li><li>Ayrim ishlar taqiqlangan: uy xizmatkorligi, komissiyaga sotuv, ombor, qimor, asosan tungi smenadagi ishlar va boshqalar.</li><li>Muammo boʻlsa: AQSh Davlat departamenti — 1-866-283-9090, jvisas@state.gov</li></ul>${src([["https://j1visa.state.gov/programs/summer-work-travel","j1visa.state.gov"],["https://www.law.cornell.edu/cfr/text/22/62.32","22 CFR 62.32"],["https://uz.usembassy.gov/summer-work-and-travel-faqs/","uz.usembassy.gov"]])}</div>`
-  :`<div class="card"><h2>Qadamlar</h2>${chk("cf")}</div>
+  :`${HKONF.html()}${HKONF.has()?"":`<div class="card"><h2>Qadamlar</h2>${chk("cf")}</div>`}
    <div class="card"><h2>Viza haqida</h2><p style="margin:0 0 8px"><b>Shengen:</b> <span>safardan kamida 15 kun oldin, 6 oydan erta emas topshiriladi; tibbiy sugʻurta shart; kattalar uchun yigʻim 90 €; koʻrib chiqish odatda 15 kun, baʼzan 45 kungacha.</span></p><p style="margin:0"><b>AQSh:</b> <span>konferensiyaga odatda B-1 vizasi kerak; suhbat navbati uzoq boʻlishi mumkin, erta topshiring.</span></p>${src([["https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en","European Commission"],["https://travel.state.gov/content/visas/en/visit/visitor.html","travel.state.gov"]])}</div>`;
   document.querySelectorAll("[data-ttab]").forEach(b=>b.classList.toggle("on",b.dataset.ttab===tripTab));
   $("tripStudy").textContent=S.user?"Oʻqish yoʻlimga qaytish":"Oʻqish yoʻlini boshlash"}
+HKONF.init({S:()=>S,save,esc,cty:CTRY,days:daysLeft,ics:icsFile,toast,steps:TRIP.cf,draw:rTrip});
 $("v-trip").addEventListener("click",e=>{const t=e.target.closest("[data-ttab]");if(t){tripTab=t.dataset.ttab;return rTrip()}
   if(e.target.closest("#tripStudy")){if(S.user)return show("home");O.name=O.name||S.nm||"";O.step=O.name?"mode":"name";return show("onb")}});
 $("v-trip").addEventListener("change",e=>{const k=e.target.dataset.trip;if(k){S.trip=S.trip||{};S.trip[k]=e.target.checked;save()}});
@@ -3811,7 +3814,7 @@ function show(v,pop){
 }
 const SHARE=(()=>{try{const q=new URLSearchParams(location.search);const t=[q.get("st"),q.get("sx"),q.get("su")].filter(Boolean).join("\n").trim();if(t){history.replaceState(history.state,"",location.pathname+"#mail");return t}}catch(e){}return null})();
 const closeSheets=()=>{["uSheet","gSheet","stSheet","infoSheet","dSheet"].forEach(id=>{$(id).hidden=true});document.body.style.overflow=""};
-const start=()=>{const h=location.hash.slice(1);closeSheets();if(h==="mail"&&SHARE&&!$("mTx").value){M.from="home";$("mTx").value=SHARE;show("mail");if(S.user)mRun();return}if(h==="match")matchFrom=S.apps.length?"apps":"onb";if(h==="hamkorlik"&&!S.user)partFrom="onb";show(VIEWS.includes(h)?h:"home")};
+const start=()=>{const h=location.hash.slice(1);closeSheets();if(h==="mail"&&SHARE&&!$("mTx").value){M.from="home";$("mTx").value=SHARE;show("mail");if(S.user)mRun();return}if(h==="match")matchFrom=S.apps.length?"apps":"onb";if(h==="hamkorlik"&&!S.user)partFrom="onb";if(!S.user&&!VIEWS.slice(2).includes(h)&&HKONF.has()){tripTab="conf";return show("trip")}show(VIEWS.includes(h)?h:"home")};
 window.addEventListener("hashchange",()=>{if(!navPop)start()});navInit();start();
 }
 </script>
