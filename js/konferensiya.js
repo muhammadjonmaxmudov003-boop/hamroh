@@ -8,12 +8,12 @@ const MON=[["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","senta
  ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
  ["January","February","March","April","May","June","July","August","September","October","November","December"]][LX];
 const TYPE={sci:T("Ilmiy","Научная","Academic"),youth:T("Yoshlar","Молодёжная","Youth")};
-const FUND={full:["Fully funded",T("hammasi qoplanadi","всё оплачивают","all covered"),"p-ok"],part:["Partly funded",T("bir qismi qoplanadi","оплачивают часть","part covered"),"p-gold"],self:["Self-funded",T("oʻz hisobidan","за свой счёт","you pay"),"p-mute"]};
+const FUND={full:["Fully funded",T("hammasi qoplanadi","всё оплачивают","all covered"),"p-ok"],part:["Partially funded",T("bir qismi qoplanadi","оплачивают часть","part covered"),"p-gold"],self:["Self-funded",T("oʻz hisobidan","за свой счёт","you pay"),"p-mute"]};
 /* Yordamga ariza yopilgan boʻlsa, yorliq aldamasligi kerak: rangi soʻnadi va «yopilgan» deb yoziladi */
 const fOff=f=>!!(f&&(f.off||(f.dl&&A.days(f.dl)<0)));
-const fPill=(k,off)=>FUND[k]?`<span class="pill ${off?"p-mute":FUND[k][2]}" style="white-space:normal">${FUND[k][0]} · ${off?T("ariza yopilgan","приём закрыт","applications closed"):FUND[k][1]}</span>`:"";
+const fPill=(k,off)=>FUND[k]?`<span class="pill ${off?"p-mute":FUND[k][2]}" style="white-space:normal">${FUND[k][0]} · ${off?T("ariza yopilgan","приём закрыт","applications closed"):FUND[k][1]}</span>`:k==="unk"?`<span class="pill p-warn" style="white-space:normal">${T("Yordam haqida maʼlumot topilmadi","О помощи информации не нашли","No aid information found")}</span>`:"";
 const fundOf=x=>{const c=x.cid&&DB.find(q=>q.id===x.cid),f=c&&c.fund;return x.fk!=null?fPill(x.fk,f&&f.k===x.fk&&fOff(f)):f?fPill(f.k,fOff(f)):""};
-let A=null,form=null,open=null,del=null,flt="all";
+let A=null,form=null,open=null,del=null,sec=null;
 
 const day=(d,m)=>LX===0?`${d}-${MON[m-1]}`:`${d} ${MON[m-1]}`;
 function dates(s,e){
@@ -63,11 +63,9 @@ function mineCard(x){
 
 /* Katalog boʻlimlari. Yordamga ariza yopilgan boʻlsa, hozir oʻz hisobidan — shuning uchun oʻsha boʻlimda turadi */
 const SECT=[["full","Fully funded",T("Tanlovdan oʻtsangiz, yoʻl, turar joy va ovqat qoplanadi.","Если пройдёте отбор, оплатят дорогу, жильё и питание.","If you are selected, travel, housing and meals are covered.")],
- ["part","Partly funded",T("Xarajatning bir qismi qoplanadi, qolgani oʻzingizdan.","Оплачивают часть расходов, остальное — за свой счёт.","Part of the cost is covered; you pay the rest.")],
- ["self","Self-funded",T("Hozir oʻz hisobingizdan: yordam yoʻq yoki unga ariza yopilgan.","Сейчас за свой счёт: помощи нет или приём заявок на неё закрыт.","You pay for now: no aid, or aid applications have closed.")],
- ["unk",T("Moliyalashtirish nomaʼlum","Финансирование неизвестно","Funding unknown"),T("Rasmiy saytda maʼlumot topilmadi. Tashkilotchidan soʻrang.","На официальном сайте информации не нашли. Уточните у организаторов.","Nothing found on the official site. Ask the organisers.")]];
-const sect=x=>fOff(x.fund)?"self":x.fund.k;
-const isOpen=x=>x.dl===null||A.days(x.dl)>=0;
+ ["part","Partially funded",T("Xarajatning bir qismi qoplanadi, qolgani oʻzingizdan.","Оплачивают часть расходов, остальное — за свой счёт.","Part of the cost is covered; you pay the rest.")],
+ ["self","Self-funded",T("Oʻz hisobingizdan: yordam yoʻq, topilmadi yoki unga ariza yopilgan.","За свой счёт: помощи нет, её не нашли или приём заявок на неё закрыт.","You pay: no aid, none found, or aid applications have closed.")]];
+const sect=x=>fOff(x.fund)||x.fund.k==="unk"?"self":x.fund.k;
 function catCard(x){
   const has=list().some(y=>y.cid===x.id),d=A.days(x.dl);
   const p=x.dl===null?`<span class="pill p-mute">${T("Muddatini saytdan tekshiring","Срок уточните на сайте","Check site for deadline")}</span>`:d<0?`<span class="pill p-no">${T("Qabul yopilgan","Приём закрыт","Closed")}</span>`:`<span class="pill ${d<=3?"p-no":d<=14?"p-warn":"p-ok"}">${left(d)}</span>`;
@@ -89,19 +87,19 @@ function home(){
   return `<div class="row"><h2 style="margin:0">${T("Mening konferensiyalarim","Мои конференции","My conferences")}</h2><button type="button" class="btn sm line" style="white-space:nowrap;flex:none;width:auto" data-go2="trip" data-tt="conf">${T("Hammasi","Все","All")} →</button></div>`+L.slice(0,3).map(x=>{const st=steps(x),nx=st.findIndex((_,i)=>!(x.ck||{})[i]);
     return `<button type="button" class="cfh" data-go2="trip" data-tt="conf" data-cfgo="${A.esc(x.id)}"><b>${A.esc(x.n)}</b><span>${when(x)}</span>${nx>=0?`<span class="mut sm">${st[nx]}</span>`:""}</button>`}).join("")}
 
+/* Boʻlimga kirganda: uchta boʻlim, ostida «Mening konferensiyalarim». Boʻlim tanlansa — faqat oʻshaning tadbirlari */
 function html(){
-  const L=list();
-  const mine=L.slice().sort((a,b)=>key(a).localeCompare(key(b)));
+  if(form)return formHtml();
   const rank=x=>x.dl===null?1:A.days(x.dl)>=0?0:2;
-  const cat=DB.filter(x=>!over(x)&&(flt==="all"||(flt==="open"?isOpen(x):x.t===flt))).sort((a,b)=>rank(a)-rank(b)||(a.dl||a.s).localeCompare(b.dl||b.s));
-  const F=[["all",T("Hammasi","Все","All")],["sci",T("Ilmiy","Научные","Academic")],["youth",T("Yoshlar","Молодёжные","Youth")],["open",T("Qabul ochiq","Приём открыт","Still open")]];
-  return `${form?formHtml():`<div class="card"><h2>${T("Mening konferensiyalarim","Мои конференции","My conferences")}</h2>${mine.length?mine.map(mineCard).join(""):`<p class="mut" style="margin:0 0 12px">${T("Hali konferensiya yoʻq. Katalogdan tanlang yoki oʻzingiz topganini qoʻshing — muddat va qadamlar shu yerda koʻrinadi.","Пока конференций нет. Выберите из каталога или добавьте свою — здесь появятся сроки и шаги.","No conferences yet. Pick one from the catalogue or add your own — deadlines and steps will show here.")}</p>`}
+  const all=DB.filter(x=>!over(x)).sort((a,b)=>rank(a)-rank(b)||(a.dl||a.s).localeCompare(b.dl||b.s)),of=k=>all.filter(x=>sect(x)===k);
+  if(sec){const s=SECT.find(q=>q[0]===sec),l=of(sec);
+    return `<section data-fund="${sec}"><h2 style="margin:0 16px 2px;font-size:20px">${s[1]}</h2><p class="mut" style="margin:0 16px 12px">${s[2]}</p>
+    ${l.length?l.map(catCard).join(""):`<p style="margin:0 16px 14px">${T("Hozircha yoʻq.","Пока нет.","None right now.")}</p>`}</section>
+    <p class="mut sm" style="margin:0 16px 14px">${T("Sana va shartlar oʻzgarishi mumkin. Pul toʻlashdan oldin rasmiy saytdan tekshiring.","Даты и условия могут измениться. Перед оплатой проверьте официальный сайт.","Dates and terms may change. Check the official site before paying.")}</p>`}
+  const mine=list().slice().sort((a,b)=>key(a).localeCompare(key(b)));
+  return `<div style="padding:0 16px 4px">${SECT.map(s=>`<button type="button" class="choice" data-cf="sec" data-id="${s[0]}"><span style="flex:1;min-width:0"><b>${s[1]}</b><span class="mut" style="display:block">${s[2]}</span></span><span class="pill ${FUND[s[0]][2]}">${of(s[0]).length}</span><span aria-hidden="true">›</span></button>`).join("")}</div>
+  <div class="card"><h2>${T("Mening konferensiyalarim","Мои конференции","My conferences")}</h2>${mine.length?mine.map(mineCard).join(""):`<p class="mut" style="margin:0 0 12px">${T("Hali konferensiya yoʻq. Yuqoridagi boʻlimlardan tanlang yoki oʻzingiz topganini qoʻshing — muddat va qadamlar shu yerda koʻrinadi.","Пока конференций нет. Выберите в разделах выше или добавьте свою — здесь появятся сроки и шаги.","No conferences yet. Pick one from the sections above or add your own — deadlines and steps will show here.")}</p>`}
   <button type="button" class="btn sm line" data-cf="new" style="margin-top:4px">+ ${T("Oʻzim qoʻshaman","Добавить свою","Add my own")}</button></div>`}
-  <h2 style="margin:20px 16px 10px;font-size:19px">${T("Konferensiyalar katalogi","Каталог конференций","Conference catalogue")}</h2>
-  <div class="mctl" style="margin:0 16px 12px">${F.map(f=>`<button type="button" class="${flt===f[0]?"on":""}" aria-pressed="${flt===f[0]}" data-cf="flt" data-id="${f[0]}">${f[1]}</button>`).join("")}</div>
-  ${SECT.map(s=>{const l=cat.filter(x=>sect(x)===s[0]);if(!l.length&&s[0]!=="full"&&s[0]!=="part")return "";
-    return `<section data-fund="${s[0]}"><h3 style="margin:22px 16px 2px;font-size:18px">${s[1]} <span class="mut">(${l.length})</span></h3><p class="mut" style="margin:0 16px 10px">${s[2]}</p>${l.length?l.map(catCard).join(""):`<p style="margin:0 16px 14px">${T("Hozircha yoʻq.","Пока нет.","None right now.")}</p>`}</section>`}).join("")}
-  <p class="mut sm" style="margin:0 16px 14px">${T("Sana va shartlar oʻzgarishi mumkin. Pul toʻlashdan oldin rasmiy saytdan tekshiring.","Даты и условия могут измениться. Перед оплатой проверьте официальный сайт.","Dates and terms may change. Check the official site before paying.")}</p>`}
 
 function put(x){
   const L=list(),S=A.S();x.id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);x.ck={};
@@ -118,7 +116,7 @@ function init(api){
     const at=`[data-cf="${k}"][data-id="${id}"]`;
     if(k==="new"){form={};top();v.querySelector("[name=n]").focus({preventScroll:true})}
     else if(k==="cancel"){form=null;top()}
-    else if(k==="flt"){flt=id;draw(at)}
+    else if(k==="sec"){sec=id;A.draw();scrollTo(0,0);const b=v.querySelector(at);if(b)b.focus({preventScroll:true})}
     else if(k==="open"){open=open===id?null:id;del=null;draw(at)}
     else if(k==="edit"&&x){form=Object.assign({},x);top();v.querySelector("[name=n]").focus({preventScroll:true})}
     else if(k==="del"){del=id;draw(`[data-cf="delno"]`)}
@@ -141,5 +139,5 @@ function init(api){
     if(x){if(x.c!==d.c)delete x.city;Object.assign(x,d);A.save()}else put(d);
     form=null;top()});
 }
-return {init,html,home,focus:id=>{open=id;form=del=null},reveal:()=>{const b=[...document.querySelectorAll("#v-trip [data-cf=open]")].find(q=>q.dataset.id===open);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}},has:()=>list().length>0,reset:()=>{form=open=del=null;flt="all"}};
+return {init,html,home,enter:()=>{sec=form=null},inner:()=>!!(sec||form),back:()=>{if(!sec&&!form)return false;sec=form=null;A.draw();scrollTo(0,0);return true},focus:id=>{open=id;form=del=null},reveal:()=>{const b=[...document.querySelectorAll("#v-trip [data-cf=open]")].find(q=>q.dataset.id===open);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}},has:()=>list().length>0,reset:()=>{form=open=del=sec=null}};
 })();

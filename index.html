@@ -3761,7 +3761,7 @@ function navTo(v){const root=S.user?"home":"onb";
   if(TABV.includes(v)){NAV=[root,v];return}
   const k=NAV.indexOf(v);if(k>=0){NAV=NAV.slice(0,k+1);return}NAV.push(v)}
 function arm(){clearTimeout(armT);backT=0;try{if(!history.state||history.state.hg!=="a"){const cv=curView(),u=cv&&cv!=="onb"?location.pathname+location.search+"#"+(cv==="partner"?"hamkorlik":cv):location.href;history.pushState({hg:"a"},"",u)}}catch(e){}}
-function navBack(){
+function navBack(){if($("v-trip").classList.contains("on")&&tripTab==="conf"&&HKONF.back())return true;
   if(!$("dSheet").hidden){closeDoc();return true}
   if(!$("infoSheet").hidden){infoClose(true);return true}
   if(!$("gSheet").hidden){closeGrant(true);return true}
@@ -3788,7 +3788,7 @@ function rTrip(){S.trip=S.trip||{};const chk=(g)=>TRIP[g].map((t,i)=>`<label cla
   $("tripBody").innerHTML=tripTab==="wt"?`<div class="card"><h2>Menga mosmi?</h2><p class="mut" style="margin:0 0 6px">AQShning J-1 Summer Work Travel dasturi: taʼtilda 4 oygacha ishlash va sayohat. Muddat uzaytirilmaydi.</p>${chk("wt")}</div>
    <div class="card"><h2>Qadamlar</h2>${chk("ws")}</div>
    <div class="card"><h2>Ehtiyot boʻling</h2><ul class="why" style="margin:0"><li>DS-2019 ni faqat tasdiqlangan sponsor beradi. Vositachi agentlik boʻlsa, sponsori kimligini soʻrang va rasmiy roʻyxatdan tekshiring.</li><li>Ayrim ishlar taqiqlangan: uy xizmatkorligi, komissiyaga sotuv, ombor, qimor, asosan tungi smenadagi ishlar va boshqalar.</li><li>Muammo boʻlsa: AQSh Davlat departamenti — 1-866-283-9090, jvisas@state.gov</li></ul>${src([["https://j1visa.state.gov/programs/summer-work-travel","j1visa.state.gov"],["https://www.law.cornell.edu/cfr/text/22/62.32","22 CFR 62.32"],["https://uz.usembassy.gov/summer-work-and-travel-faqs/","uz.usembassy.gov"]])}</div>`
-  :`${HKONF.html()}${HKONF.has()?"":`<div class="card"><h2>Qadamlar</h2>${chk("cf")}</div>`}
+  :`${HKONF.html()}${HKONF.has()||HKONF.inner()?"":`<div class="card"><h2>Qadamlar</h2>${chk("cf")}</div>`}
    <div class="card"><h2>Viza haqida</h2><p style="margin:0 0 8px"><b>Shengen:</b> <span>safardan kamida 15 kun oldin, 6 oydan erta emas topshiriladi; tibbiy sugʻurta shart; kattalar uchun yigʻim 90 €; koʻrib chiqish odatda 15 kun, baʼzan 45 kungacha.</span></p><p style="margin:0"><b>AQSh:</b> <span>konferensiyaga odatda B-1 vizasi kerak; suhbat navbati uzoq boʻlishi mumkin, erta topshiring.</span></p>${src([["https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en","European Commission"],["https://travel.state.gov/content/visas/en/visit/visitor.html","travel.state.gov"]])}</div>`;
   document.querySelectorAll("[data-ttab]").forEach(b=>b.classList.toggle("on",b.dataset.ttab===tripTab));
   $("tripStudy").textContent=S.user?"Oʻqish yoʻlimga qaytish":"Oʻqish yoʻlini boshlash"}
@@ -3802,7 +3802,7 @@ function show(v,pop){
   if(!S.user&&v!=="partner"&&v!=="legal"&&v!=="trip")v="onb";else if(S.user&&v==="onb")v="home";
   if(v==="apps"&&S.user&&S.user.mode==="study")v="home";
   {const cur=document.querySelector(".view.on");if(v==="unis"&&cur&&cur.id!=="v-unis"&&cur.id!=="v-onb"&&cur.id!=="v-match")unisFrom=cur.id.slice(2)}
-  if(S.user)STAGES=guideStages(S.user.cc);
+  if(S.user)STAGES=guideStages(S.user.cc);if(v==="trip")HKONF.enter();
   if(v==="match"&&curView()!=="match")MF.ed=mfFull()?0:1;if(v==="ex"&&curView()!=="ex"){XR={t:"",lim:6,eu:"my",el:6}}
   const inApp=v!=="onb"&&!!S.user;$("top").hidden=!inApp;$("tabs").hidden=!inApp||(v==="match"&&matchFrom==="onb");document.body.classList.toggle("notabs",$("tabs").hidden);
   document.querySelector('.tabs [data-v="apps"]').hidden=!!(S.user&&S.user.mode==="study");
