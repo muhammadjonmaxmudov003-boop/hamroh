@@ -1,5 +1,5 @@
 /* Hamroh service worker: onlayn bo'lsa doim yangi versiya, oflayn bo'lsa saqlangani */
-const V="hamroh-v4.32.1";
+const V="hamroh-v4.32.2";
 const CORE=["./","./index.html","./data/bot.js","./data/misol.js","./data/konferensiya.js","./js/konferensiya.js","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./art/0.webp","./art/1.webp","./art/10.webp","./art/11.webp","./art/14.webp","./art/21.webp","./art/24.webp","./art/34.webp","./art/44.webp","./art/5.webp","./art/57.webp","./art/6.webp","./art/7.webp","./art/8.webp","./art/9.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
