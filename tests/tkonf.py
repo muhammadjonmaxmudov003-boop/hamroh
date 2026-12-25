@@ -17,7 +17,7 @@ with sync_playwright() as p:
     assert pg.eval_on_selector_all("#v-trip .choice","e=>e.map(x=>x.dataset.id)")==["full","part","self"] and pg.locator(".cfc").count()==0
     ids=lambda:pg.eval_on_selector_all(".cfc [data-cf=add]","e=>e.map(b=>b.dataset.id)")
     seen=[]
-    for k,want in (("full",["stgallen27","oyw27"]),("part",["escas27","worldmun27"]),("self",["acl27","egu27","hnmun27","hpair27","ecosoc27","liysf27"])):
+    for k,want in (("full",["ygs27","iafesl27","stgallen27","icann90","oyw27"]),("part",["escas27","hlf27","worldmun27","pycon27"]),("self",["acl27","egu27","hnmun27","hpair27","ecosoc27","liysf27"])):
       pg.click(f".choice[data-id={k}]");assert ids()==want,ids()
       assert pg.locator("#tripBody .mctl").count()==0                  # filtr yoʻq, faqat boʻlimlar
       if lang!="uz": assert not pg.evaluate(MISS),pg.evaluate(MISS)
@@ -64,6 +64,6 @@ with sync_playwright() as p:
     pg.click("[data-cf=del]");pg.click("[data-cf=delyes]");pg.evaluate("location.hash='#home'");pg.wait_for_selector("#v-home.on");assert pg.locator("#confCard").is_hidden()
     pg.click("#tripBtn [data-tt=conf]")
     # muddat oʻtgach
-    pg.clock.set_fixed_time("2027-05-01T12:00:00");pg.reload();pg.evaluate("location.hash='#trip'");pg.click("[data-ttab=conf]");assert pg.locator(".choice .pill").all_inner_texts()==["1","0","3"]   # ESCAS yordami muddati oʻtgan — Self-funded
+    pg.clock.set_fixed_time("2027-05-01T12:00:00");pg.reload();pg.evaluate("location.hash='#trip'");pg.click("[data-ttab=conf]");assert pg.locator(".choice .pill").all_inner_texts()==["1","0","7"]   # yordam muddati oʻtganlar — Self-funded
     assert not errs,errs;c.close();print(lang,"OK")
   b.close()
