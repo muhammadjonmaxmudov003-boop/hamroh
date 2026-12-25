@@ -6,7 +6,7 @@ SHOT=len(sys.argv)>1
 KEYJ="'hamroh.v2'"
 async def onb(pg,lv,ccs=("7",),gr=None,know=None):
   await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
+  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]")
   LX={"s11":("sch","[data-gr='11']"),"ma":("ma","[data-gl=next]"),"ex":("ba","[data-gl=ex]")}.get(lv,(lv,None));await pg.click(f"[data-lv={LX[0]}]")
   if LX[1]: await pg.click(LX[1])
   if gr: await pg.click(f"[data-gr='{gr}']")

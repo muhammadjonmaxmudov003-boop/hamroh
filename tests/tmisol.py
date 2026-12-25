@@ -23,7 +23,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();pg=await b.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty","21");await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
+    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=study]");await pg.select_option("#oCty","21");await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
     A=await pg.evaluate("K=>K.map(k=>{const y=window.BOTMISOL.yangi[k];return (y||BOTDB.aniq.find(e=>e.a.en===k).a).uz})",[k for k,_ in M['misol']])
     ID={k:a for (k,_),a in zip(M['misol'],A)}
     def key(sub):

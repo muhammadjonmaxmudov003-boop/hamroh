@@ -10,7 +10,7 @@ async def run():
     for cc in ("21","7","9","1","10","8","0","11","5","44","14","24","34"):
       pg=await b.new_page(viewport={"width":390,"height":844});pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{LANG}')");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty",cc);await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=study]");await pg.select_option("#oCty",cc);await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
       await pg.wait_for_timeout(200)
       await pg.click("#workCard [data-work]");await pg.wait_for_timeout(200)
       if LANG!="uz":

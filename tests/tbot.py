@@ -20,7 +20,7 @@ async def main():
     b=await p.chromium.launch();errs=[];bad=[]
     pg=await b.new_page(viewport={"width":390,"height":844});pg.on("pageerror",lambda e:errs.append(str(e)))
     await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=study]");await pg.select_option("#oCty","21");await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
+    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=study]");await pg.select_option("#oCty","21");await pg.click("[data-sl=ba]");await pg.click("[data-ob=study]")
     await pg.evaluate("location.hash='#ai'");await pg.wait_for_timeout(200)
     for q,exp in CASES:
       a=await pg.evaluate("q=>answer(q).t",q)

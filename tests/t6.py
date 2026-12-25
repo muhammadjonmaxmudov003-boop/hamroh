@@ -7,7 +7,7 @@ async def run():
     for w,h in ((360,740),(1366,800),(320,640)):
       pg=await b.new_page(viewport={"width":w,"height":h}); pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(""+__import__("pathlib").Path(__file__).resolve().parent.parent.joinpath("index.html").as_uri()+"")
-      await pg.fill("#oName","A"); await pg.click("[data-ob=name]"); await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
+      await pg.fill("#oName","A"); await pg.click("[data-ob=name]");await pg.click("[data-purp=study]"); await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
       if w==360: await pg.screenshot(path="screenshots/c360.png",full_page=True)
       await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]"); await pg.click("[data-ob=no]"); await pg.evaluate("location.replace('#unis')"); await pg.wait_for_timeout(150)
       r={}

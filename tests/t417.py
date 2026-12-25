@@ -16,7 +16,7 @@ async def run():
     tx=lambda s: pg.evaluate("s=>[...document.querySelectorAll(s)].map(x=>x.innerText).join(' | ')",s)
     async def begin(mode="plan"):
       await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click(f"[data-mode={mode}]")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click(f"[data-mode={mode}]")
     async def onb(lv,sub,ccs,know=None):
       await begin();await pg.click(f"[data-lv={lv}]")
       if sub: await pg.click(sub)
@@ -79,7 +79,7 @@ async def run():
     await begin("study");await pg.select_option("#oCty","21");await pg.click("[data-sl=phd]");await pg.click("[data-ob=study]");await go("ex");t=await tx("#exTop");ck("study ex","PhD" in t,t);await go("prof");ck("prof",("PhD" in await tx("#scCard")))
     # 9 reset: eski filtr qolmaydi
     await go("grants");await pg.select_option("#gLv","S");await go("prof");await pg.click("#resetBtn");await pg.click("#resetYes")
-    await pg.fill("#oName","Vali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=ba]");await pg.click("[data-gl=next]");await pg.click("[data-cty='10']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]");await go("grants")
+    await pg.fill("#oName","Vali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=ba]");await pg.click("[data-gl=next]");await pg.click("[data-cty='10']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]");await go("grants")
     ck("reset filtr",await pg.evaluate("document.querySelector('#gLv').value")=="me")
     # 10 eski maʼlumot (v4.16)
     for e,x in (({"edu":"s11"},"11-sinf"),({"edu":"ba"},"magistratura"),({"edu":"sch","gr":"9"},"9-sinf"),({"edu":""},"Hozir qayerda")):

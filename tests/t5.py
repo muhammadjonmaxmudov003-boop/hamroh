@@ -15,7 +15,7 @@ async def run():
       ov=lambda: pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1")
       res={}
       await pg.goto(URL)
-      await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]"); await tap("[data-mode=plan]");await tap("[data-lv=sch]");await tap("[data-gr=\'11\']")
+      await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]");await tap("[data-purp=study]"); await tap("[data-mode=plan]");await tap("[data-lv=sch]");await tap("[data-gr=\'11\']")
       await tap("[data-cty='10']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]")
       await pg.evaluate("location.replace('#home')"); await pg.wait_for_timeout(150); res['home']=await vis()
       res['homeGrants']=(await pg.inner_text("#grantCard")).replace("\n"," | ")[:160]

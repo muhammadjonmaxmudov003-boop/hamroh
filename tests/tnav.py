@@ -11,11 +11,12 @@ async def run():
     async def back(w=250):
       await pg.evaluate("history.back()");await pg.wait_for_timeout(w)
     await pg.goto("about:blank");await pg.goto(U);await pg.evaluate("localStorage.clear()");await pg.reload()
-    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
+    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
     await back();R["onb_lvl_back"]=await pg.evaluate("!!document.querySelector('[data-lv]')")
     await back();R["onb_mode_back"]=await pg.evaluate("!!document.querySelector('[data-mode]')")
+    await back();R["onb_purp_back"]=await pg.evaluate("!!document.querySelector('[data-purp]')")
     await back();R["onb_name_back"]=await pg.evaluate("!!document.querySelector('#oName')")
-    await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']");await pg.click("[data-cty='21']");await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
+    await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']");await pg.click("[data-cty='21']");await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
     cards=pg.locator("#v-onb .card")
     for k in range(await cards.count()):
       for j in range(2): await cards.nth(k).locator("input").nth(j).check()

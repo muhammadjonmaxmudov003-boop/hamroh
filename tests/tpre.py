@@ -9,7 +9,7 @@ async def run():
     await pg.click("[data-go2=legal]");await pg.wait_for_timeout(200);r={'legal_noUser':await pg.evaluate("document.querySelector('.view.on').id")}
     await pg.screenshot(path="/tmp/legal.png",full_page=True)
     await pg.click("#v-legal [data-go2=back]");r['back']=await pg.evaluate("document.querySelector('.view.on').id")
-    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']");await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]")
+    await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']");await pg.click("[data-cty='7']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]")
     r['after_onb']=await pg.evaluate("document.querySelector('.view.on').id")
     await pg.evaluate("location.replace('#home')");await pg.wait_for_timeout(150);r['to']=await pg.evaluate("document.querySelector('.view.on').id")
     await pg.click("#nextCard .btn");await pg.wait_for_timeout(200);r['next_to']=await pg.evaluate("document.querySelector('.view.on').id");r['lbl2']=await pg.is_visible("#matchBack")

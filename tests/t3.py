@@ -29,8 +29,8 @@ async def run():
       o_partner=await ov()
       await tap("#partBack"); assert await vis()=="v-onb"
       # flow
-      await tap("[data-ob=name]"); e2=await pg.inner_text("#oErr")
-      await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]")  # surname optional
+      await tap("[data-ob=name]");await tap("[data-purp=study]"); e2=await pg.inner_text("#oErr")
+      await pg.fill("#oName","Muhammadjon"); await tap("[data-ob=name]");await tap("[data-purp=study]")  # surname optional
       await tap("[data-mode=plan]");await tap("[data-lv=sch]");await tap("[data-gr=\'11\']"); await tap("[data-ob=allc]"); w=str(await pg.locator("[data-cty]").count())
       await tap("[data-cty='21']");await tap("[data-ob=cnext]"); await tap("[data-ob=no]")
       await tap("#matchForm [data-lve='1']");await tap("#matchForm [data-lv=ba]");await tap("#matchForm [data-gl=next]"); await pg.fill("#mfGv","4.5"); await tap("#matchForm [data-k=et] [data-val=ielts]"); await pg.fill("#mfEs","6"); await pg.wait_for_timeout(300)

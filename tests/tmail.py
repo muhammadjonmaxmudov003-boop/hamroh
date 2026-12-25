@@ -1,6 +1,7 @@
 import asyncio,sys,os
 from playwright.async_api import async_playwright
-U="file:///home/claude/hamroh/index.html"
+import os
+U="file://"+os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","index.html"))
 CASES={
 "cond_it":"Dear applicant, We are pleased to inform you that you have been admitted with conditional acceptance to the programme at Politecnico di Milano. Your admission is subject to submitting your IELTS certificate by 15 March 2027.",
 "rej":"Dear Ali, Thank you for your application to the Technical University of Munich. Unfortunately, we regret to inform you that you have not been admitted. Kind regards",
@@ -17,7 +18,7 @@ async def run():
       mob=w<800
       pg=await b.new_page(viewport={"width":w,"height":860},is_mobile=mob,has_touch=mob);pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{lang}')");await pg.goto(U)
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
+      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
       for c in ("21","7"): await pg.click(f"[data-cty='{c}']")
       await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]")
       cards=pg.locator("#v-onb .card")
