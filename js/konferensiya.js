@@ -7,7 +7,7 @@ const LX={uz:0,ru:1,en:2}[window.HLANG]||0,T=(...a)=>a[LX],DB=window.KONFDB||[];
 const MON=[["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
  ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
  ["January","February","March","April","May","June","July","August","September","October","November","December"]][LX];
-const TYPE={sci:T("Ilmiy","Научная","Academic"),youth:T("Yoshlar","Молодёжная","Youth")};
+const TYPE={sci:T("Ilmiy","Научная","Academic"),youth:T("Yoshlar","Молодёжная","Youth"),pro:T("Kasbiy","Профессиональная","Professional")};
 const FUND={full:["Fully funded",T("hammasi qoplanadi","всё оплачивают","all covered"),"p-ok"],part:["Partially funded",T("bir qismi qoplanadi","оплачивают часть","part covered"),"p-gold"],self:["Self-funded",T("oʻz hisobidan","за свой счёт","you pay"),"p-mute"]};
 /* Yordamga ariza yopilgan boʻlsa, yorliq aldamasligi kerak: rangi soʻnadi va «yopilgan» deb yoziladi */
 const fOff=f=>!!(f&&(f.off||(f.dl&&A.days(f.dl)<0)));
@@ -26,7 +26,7 @@ const left=d=>d===0?T("Bugun oxirgi kun!","Сегодня последний д�
 const list=()=>{const S=A.S();return Array.isArray(S.conf)?S.conf:(S.conf=[])};
 const place=(c,city)=>{const x=A.cty.find(q=>q[1]===c);return [x?`<span>${A.esc(x[0])}</span>`:"",city?`<span>${A.esc(city)}</span>`:""].filter(Boolean).join(" · ")};
 const over=x=>{const d=A.days(x.e||x.s);return d!==null&&d<0};
-const steps=x=>A.steps.map((t,i)=>i===1&&x.t==="youth"?T("Ariza shakli va motivatsion xatni muddatida topshiring","Подайте анкету и мотивационное письмо в срок","Submit the application form and motivation letter on time"):t);
+const steps=x=>A.steps.map((t,i)=>i===1&&x.t&&x.t!=="sci"?T("Ariza shakli va motivatsion xatni muddatida topshiring","Подайте анкету и мотивационное письмо в срок","Submit the application form and motivation letter on time"):t);
 const link=u=>/^https?:\/\//i.test(u||"")?`<a class="srcl" href="${A.esc(u)}" target="_blank" rel="noopener">${T("Rasmiy sayt","Официальный сайт","Official site")} ↗</a>`:"";
 
 function when(x){
@@ -41,7 +41,7 @@ function formHtml(){
   const v=form;
   return `<form id="cfForm" class="card" novalidate><h2>${v.id?T("Tahrirlash","Изменить","Edit"):T("Konferensiya qoʻshish","Добавить конференцию","Add a conference")}</h2>
   <label class="f"><span>${T("Nomi","Название","Name")}</span><input name="n" maxlength="150" autocomplete="off" value="${A.esc(v.n||"")}"></label>
-  <label class="f"><span>${T("Turi","Тип","Type")}</span><select name="t"><option value="sci"${v.t!=="youth"?" selected":""}>${T("Ilmiy konferensiya","Научная конференция","Academic conference")}</option><option value="youth"${v.t==="youth"?" selected":""}>${T("Yoshlar tadbiri (forum, Model UN, sammit)","Молодёжное мероприятие (форум, Model UN, саммит)","Youth event (forum, Model UN, summit)")}</option></select></label>
+  <label class="f"><span>${T("Turi","Тип","Type")}</span><select name="t"><option value="sci"${v.t!=="youth"?" selected":""}>${T("Ilmiy konferensiya","Научная конференция","Academic conference")}</option><option value="youth"${v.t==="youth"?" selected":""}>${T("Yoshlar tadbiri (forum, Model UN, sammit)","Молодёжное мероприятие (форум, Model UN, саммит)","Youth event (forum, Model UN, summit)")}</option><option value="pro"${v.t==="pro"?" selected":""}>${T("Kasbiy tadbir (IT, internet, sanoat)","Профессиональное мероприятие (IT, интернет, индустрия)","Professional event (IT, internet, industry)")}</option></select></label>
   <label class="f"><span>${T("Davlat","Страна","Country")}</span><select name="c"><option value="">—</option>${A.cty.map(c=>`<option value="${c[1]}"${c[1]===v.c?" selected":""}>${A.esc(c[0])}</option>`).join("")}</select></label>
   <label class="f"><span>${T("Kim toʻlaydi","Кто платит","Who pays")}</span><select name="fk"><option value="">${T("Hali bilmayman","Пока не знаю","Not sure yet")}</option>${Object.keys(FUND).map(k=>`<option value="${k}"${k===(v.fk!=null?v.fk:((DB.find(q=>q.id===v.cid)||{}).fund||{}).k)?" selected":""}>${FUND[k][0]} — ${FUND[k][1]}</option>`).join("")}</select></label>
   <label class="f"><span>${T("Ariza yoki tezis muddati","Срок подачи заявки или тезисов","Application or abstract deadline")}</span><input type="date" name="dl" value="${A.esc(v.dl||"")}"></label>
