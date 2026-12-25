@@ -402,6 +402,7 @@ a.menu{color:inherit;text-decoration:none}#v-legal a{color:var(--link)}.choice.c
 .asum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.asum b{font-size:18px}
 .chipbar{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}.chipbar::-webkit-scrollbar{display:none}
 .chipbar button,.chipbar select{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap}
+.chipbar.pkbar{flex-wrap:wrap;overflow:visible;padding:0 0 10px}
 .chipbar button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .ac{border-top:1px solid var(--line)}.ac:first-child{border-top:0}
 .ach{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 0;color:inherit;font:inherit;cursor:pointer;align-items:flex-start;min-height:44px}
@@ -1888,9 +1889,11 @@ function onb(){
   if(O.step==="know")h=`${back}${dots}<h1>Universitet tanlab qoʻyganmisiz?</h1><p class="mut" style="margin:0 0 18px">Bir nechta universitetga topshirish mumkin.</p>
    <button class="choice" data-ob="yes">${ico("got")}<span><b>Ha, bilaman</b><span class="mut">Roʻyxatdan belgilayman</span></span></button>
    <button class="choice" data-ob="no">${ico("plan")}<span><b>Yoʻq, yordam bering</b><span class="mut">Natijalaringizni kiriting — mos universitetlarni koʻrsatamiz</span></span></button>`;
+  const pk=O.ccs.includes(O.pk)?O.pk:O.ccs[0];
   if(O.step==="pick")h=`${back}${dots}<h1>Qaysi universitetlar?</h1><p class="mut" style="margin:0 0 14px">Tanlagan davlatlaringizdagi TOP universitetlar. Bir nechtasini belgilashingiz mumkin.</p>
-   ${O.ccs.map(cc=>`<h3 style="margin:14px 2px 6px">${esc(cName(cc))}</h3><div class="card" style="margin:0 0 6px">${uniOf(cc).slice(0,O.ccs.length>1?15:30).map(u=>`<label class="chk"><input type="checkbox" value="${u.i}"${O.picks.includes(String(u.i))?" checked":""}><span><b style="font-weight:600;color:var(--link)">#${u.q}</b> ${esc(u.n)}</span></label>`).join("")}</div>`).join("")}
-   <div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="pick">Davom etish</button>`;
+   ${O.ccs.length>1?`<div class="chipbar pkbar">${O.ccs.map(cc=>`<button type="button" data-pk="${cc}" aria-pressed="${cc===pk}"${cc===pk?' class="on"':""}><span>${esc(cName(cc))}</span><span class="pkn"></span></button>`).join("")}</div>`:""}
+   ${O.ccs.map(cc=>`<div data-pkl="${cc}"${O.ccs.length>1&&cc!==pk?" hidden":""}>${O.ccs.length>1?"":`<h3 style="margin:14px 2px 6px">${esc(cName(cc))}</h3>`}<div class="card" style="margin:0 0 6px">${uniOf(cc).slice(0,O.ccs.length>1?15:30).map(u=>`<label class="chk"><input type="checkbox" value="${u.i}"${O.picks.includes(String(u.i))?" checked":""}><span><b style="font-weight:600;color:var(--link)">#${u.q}</b> ${esc(u.n)}</span></label>`).join("")}</div></div>`).join("")}
+   <div class="stick"><div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="pick">Davom etish</button></div>`;
   if(O.step==="got"||O.step==="study")h=`${back}${dots}<h1>${O.step==="got"?"Qaysi universitet qabul qildi?":"Qayerda oʻqiyapsiz?"}</h1><p class="mut" style="margin:0 0 18px">${O.step==="got"?"Bir nechta taklif boʻlsa, keyin «Arizalar»da qoʻshasiz.":"Shunga qarab sizga kerakli ishlarni koʻrsatamiz."}</p>
    <label class="f"><span>Davlat</span><select id="oCty">${ctyOpts(O.cc)}</select></label>
    <label class="f"><span>Universitet</span><select id="oUni">${opts(uniOf(O.cc).map(u=>u.n).concat(["Boshqa universitet"]),O.uni)}</select></label>
@@ -1923,6 +1926,10 @@ function lvRow(){const P=S.prof,pl=S.user.mode==="plan";
   if(P.cur&&!LVE)return `<div class="kv lvr"><span>Daraja</span><b>${esc(lvText())}</b><button type="button" class="linkb" data-lve="1">Oʻzgartirish</button></div>`;
   const q=LVE||{lv:P.cur||"",gr:P.gr||"",goal:P.goal||""};
   return `<div class="lvp"><div class="lbl">${pl?"Hozir qayerda oʻqiysiz?":"Qaysi darajada oʻqiysiz?"}</div>${pl?lvCards(q):`<div class="chips">${["ba","ma","phd"].map(v=>`<button type="button" data-lv="${v}" class="${P.cur===v?"on":""}">${CURN[v]}</button>`).join("")}</div>`}${P.cur?`<button type="button" class="linkb" data-lve="0">Bekor qilish</button>`:""}</div>`}
+$("v-onb").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;O.pk=+b.dataset.pk;
+  $("v-onb").querySelectorAll("[data-pk]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+  $("v-onb").querySelectorAll("[data-pkl]").forEach(x=>{x.hidden=+x.dataset.pkl!==O.pk})});
+$("v-onb").addEventListener("change",e=>{const l=e.target.closest("[data-pkl]");if(!l)return;const n=l.querySelectorAll("input:checked").length,c=$("v-onb").querySelector('[data-pk="'+l.dataset.pkl+'"] .pkn');if(c)c.textContent=n?" · "+n:"";$("oErr").textContent=""});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!S.user||b.closest("#v-onb"))return;const d=b.dataset;if(d.lve==null&&!d.lv&&!d.gr&&!d.gl)return;
   const P=S.prof,re=()=>{const y=scrollY,v=curView();({match:rMatch,prof:rProf,major:rMajor,ex:rEx}[v]||(()=>{}))();scrollTo(0,y)};
   if(d.lve!=null){LVE=d.lve==="1"?{lv:P.cur,gr:P.gr,goal:P.goal}:null;return re()}
