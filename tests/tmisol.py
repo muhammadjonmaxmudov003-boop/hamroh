@@ -1,6 +1,6 @@
 import asyncio,pathlib,json,random,re,sys
 from playwright.async_api import async_playwright
-R=pathlib.Path('/home/claude/hamroh');U=(R/'index.html').as_uri()
+R=pathlib.Path(__file__).resolve().parent.parent;U=(R/'index.html').as_uri()
 def blocks(f):
     cur=None;out=[]
     for l in open(f).read().split('\n'):

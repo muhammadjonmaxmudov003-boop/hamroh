@@ -1,0 +1,13 @@
+# Qabul qilingan qarorlar
+
+Egasi tasdiqlagan qarorlar. Oʻzgartirishdan oldin egadan soʻraladi.
+
+| Sana | Qaror |
+|---|---|
+| 2026-12 | Server qurilsa, Oʻzbekiston hududida joylashadi. |
+| 2026-12 | Ilova uch tilda: oʻzbek, rus, ingliz. |
+| 2026-12-25 | Foydalanuvchilar 16 yoshdan yuqori. |
+| 2026-12-25 | Toʻgʻridan-toʻgʻri topshirib boʻlmaydigan davlat (masalan, maktab bitiruvchisiga Italiya) yashirilmaydi: kulrang koʻrsatiladi va muloyim tushuntiriladi. |
+| 2026-12-25 | Toʻrt boʻlim: Yoʻlim, Arizalar, Hujjatlar, Yordam. |
+| 2026-12-25 | Yoʻnalish tanlashda avval tayyor yoʻnalishi bor-yoʻqligi soʻraladi; qisqa savollar faqat bilmaganlarga. |
+| 2026-12-25 | Bir nechta davlat tanlanganda universitetlar davlat nomi boʻyicha guruhlanadi. |
