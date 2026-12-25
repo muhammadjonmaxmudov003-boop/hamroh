@@ -1,0 +1,50 @@
+@Cost is tuition plus living
+eng kam xarajat bilan qaysi mamlakatda oʻqiladi|где получить образование подешевле|which place is the most affordable to get a degree
+@First fix your level
+oʻzimga mos oliygohni qanday aniqlayman|как определиться с университетом|help me decide which university to choose
+@Usually: passport, school certificate
+topshirishda qanaqa qogʻozlar soʻraladi|какой пакет документов собирать|which paperwork is required
+@A notary isn’t always needed
+notariusga borishim shartmi|обязательно идти к нотариусу|must I visit a notary
+@Plan: your goal
+motivatsion xatimda nimani yozishim lozim|о чём писать в мотивационном письме|what to include in my motivational letter
+@accept you without a certificate
+sertifikatim boʻlmasa topshira olamanmi|без языкового сертификата возьмут|can I get admitted without any certificate
+@IELTS results are generally valid
+IELTS natijam necha yil yaroqli|как долго действителен результат IELTS|for how long is an IELTS score valid
+@Full grants exist
+xarajatsiz oʻqish uchun grant bormi|где взять полную стипендию|are there any full ride scholarships
+@amount depends on the country
+viza olishga bankda qancha pulim boʻlsin|сколько нужно на счету чтобы дали визу|how much savings do I need for a student visa
+@Read the refusal reason
+vizam chiqmadi qayta urinsam boʻladimi|визу отклонили что дальше|visa got refused what should I do
+@weeks to months
+vizani kutish necha hafta|как долго ждать визу|what is the visa processing time
+@Monthly costs vary
+oylik yashash puli qancha boʻladi|сколько уходит на жизнь в месяц|how much are living costs per month
+@also need the local language
+talabalarga ish topish oson emasmi|легко ли студенту устроиться на работу|is it hard for students to get hired
+@Many student visas allow
+talabaga ishlashga ruxsat beriladimi|разрешено ли студентам работать|are students allowed to work
+@Dorm places aren’t guaranteed
+hamma talabaga yotoqxona tegadimi|всем ли хватает мест в общежитии|does every student get a dorm
+@without an agent
+ijaraga uy qanday topiladi|как найти съёмную квартиру|how can I find a place to rent
+@Buy a SIM
+mahalliy raqam qayerdan olinadi|где взять местную симку|where to get a local sim
+@post-study work
+diplomdan keyin ishlashga qolsa boʻladimi|можно остаться работать после диплома|can I remain and work once I graduate
+@Check the licence
+agentlikka ishonib topshirsam boʻladimi|стоит ли доверять агентствам|are agencies trustworthy
+@Confirm it via contacts
+taklif xati soxta emasligini qanday bilaman|как проверить приглашение на подлинность|how can I verify my offer letter
+@Stop payments
+firibgarga aldanib qoldim|меня кинули мошенники на деньги|I got scammed out of money
+@parents can sponsor
+ota onam homiylik qila oladimi|родители могут оплатить как спонсоры|can my mom be my sponsor
+@deadline depends on the country
+yashash ruxsatini qachon rasmiylashtiraman|в какие сроки делать внж|when must I file for a residence permit
+@Many students feel this
+chet elda zerikib uyimni qoʻmsayapman|очень скучаю по семье за границей|I feel homesick and lonely
+@Care without insurance
+sugʻurtasiz kasal boʻlsam nima boʻladi|дорогое ли лечение для студента|how costly is medical care

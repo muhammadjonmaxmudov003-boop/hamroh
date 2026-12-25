@@ -1,0 +1,30 @@
+@Cost is tuition plus living
+qaysi yurtda oʻqish hamyonbop|в какой стране учиться выгоднее по деньгам|where is studying cheapest overall
+@Usually: passport, school
+universitetga nimalar tayyorlab qoʻyishim kerak|что нужно подготовить для поступления из бумаг|what do I need to prepare to send a university
+@IELTS results are generally valid
+IELTS sertifikatimning muddati qachon tugaydi|сертификат IELTS потом сгорает|does my IELTS result expire
+@Full grants exist
+hammasini qoplaydigan stipendiya bormi|можно ли учиться полностью бесплатно по гранту|can I study completely free with a scholarship
+@The amount depends on the country a
+viza uchun hisobimda qancha mablagʻ turishi shart|какую сумму показать в банке для визы|what bank balance is required for the visa
+@Read the refusal reason
+elchixona viza bermadi nima qilay|мне не дали визу как быть|the embassy rejected my visa
+@Monthly costs vary
+bir oyda yashashga qancha ketadi|какие расходы в месяц у студента|what are monthly expenses for a student
+@Buy a SIM
+u yerda sim kartani qanday olaman|как купить симку за границей|how to buy a sim card abroad
+@Many countries offer a post-study
+oʻqishni tugatgach oʻsha yerda ishlab qolsam boʻladimi|останусь ли я работать после выпуска|may I stay for work after graduation
+@Stop payments
+meni aldab pulimni olib ketishdi|у меня украли деньги обманом что делать|someone tricked me and took my money
+@In many countries parents
+dadam homiy boʻlsa boʻladimi|может ли отец быть спонсором|can my father sponsor me
+@Many students feel this
+uyimni juda sogʻindim yolgʻizman|мне одиноко и тоскую по дому|I am lonely and miss home
+@It’s possible but scams
+xorijda kvartirani vositachisiz topsa boʻladimi|как снять жилье без посредников|finding a flat without an agent
+@The deadline depends on the country
+borganimdan keyin vnjni necha kunda olish kerak|когда оформлять вид на жительство|how soon after arrival do I apply for the residence permit
+@Plan: your goal
+motivatsion xat qanday tuziladi|помогите составить мотивационное письмо|how to structure a motivation letter

@@ -542,6 +542,7 @@ nav.tabs .dsk{display:none}
 .tabs button.on{color:var(--link);background:var(--pri2)}.tabs svg{width:22px;height:22px}
 </style>
 <script src="data/bot.js"></script>
+<script src="data/misol.js"></script>
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19c4-1 5-12 8-13s4 6 8 6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg>Yoʻlim</button>
   <button data-v="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c3 2 7 2 10 0v-4"/></svg>Arizalar</button>
@@ -2665,7 +2666,7 @@ const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i
 const SUF=/^(ni|ning|ga|ka|qa|da|dan|lar|larni|larga|lari|larim|i|si|im|ing|imiz|ingiz|mi|chi|u|yu|ku|dagi|dek|lik|siz)*$/;
 function wordIs(w,k){if(w===k)return true;if(k.length<=3)return w.startsWith(k)&&SUF.test(w.slice(k.length));return w.startsWith(k)&&w.length-k.length<=7}
 /* imlo xatolari: x/h, q/k, qoʻsh harf va 1–2 ta harf xatosi; faqat bot biladigan soʻzlarga toʻgʻrilanadi */
-const ph=w=>w.replace(/x/g,"h").replace(/q/g,"k").replace(/(.)\1+/g,"$1");
+const ph=w=>w.replace(/x/g,"h").replace(/q/g,"k").replace(/([^aeiou0-9])\1+/g,"$1");
 const dam=(a,b)=>{const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]};
 const PLAIN=new Set("qanday qanaqa qanaka qanaqangi qancha qachon qayer qayerda qayerga qaysi nima nimalar kerak uchun bilan haqida mumkin boladi boladimi olaman olsam beradi qilish qilaman bugun ertaga kecha keyin oldin menga mening sizga sizning bizga bizning emas bormi yoqmi talab talaba davlat shahar narsa yaxshi haqiqiy yangi kuni yili oyda turli boshqa ayting bering kerakmi togri notogri retsept palov mashina futbol havo".split(" "));
 let VOC=null,UVOC=null;
@@ -2729,11 +2730,52 @@ function fixL(raw){const t=String(raw).replace(/ё/g,"е").replace(/[A-Za-zА-Я
   en=!cy&&/(^|\s)(how|what|where|when|which|who|can|could|do|does|is|are|am|should|will|my|i|the)(\s|$)/i.test(t);
   if(!cy&&!en)return raw;const V=lvoc(),U=uvocab();
   return t.replace(/[A-Za-zА-Яа-я]{4,}/g,m=>{const w=m.toLowerCase();if(V.has(w)||U.includes(w))return m;
-    const max=w.length>=8?2:1;let best=null,bs=-1e9;
+    const max=w.length>=7?2:1;let best=null,bs=-1e9;
     for(const [k,n] of V){if(k.length<3||Math.abs(k.length-w.length)>max)continue;const d=dam(w,k);if(d>max)continue;
       const s=-d*100+(k[0]===w[0]?40:0)+(k[k.length-1]===w[w.length-1]?10:0)+Math.min(n,60)/2;if(s>bs){bs=s;best=k}}
     return best||m})}
-function answer(raw){if(window.BOTDB)raw=fixL(raw);const q=window.BOTDB?fixQ(raw):raw,cs=concepts(q),c2=qCC(q),cc=c2!==null?c2:aiCC(),B=window.BOTDB?BOTDB.javoblar:[];
+/* misol savollar boʻyicha topish (data/misol.js): soʻz tartibi, imlo, yozuv (kirill/lotin) va tillar aralashuviga bogʻliq emas */
+const CY={а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"e",ж:"j",з:"z",и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"x",ц:"s",ч:"ch",ш:"sh",щ:"sh",ъ:"",ы:"i",ь:"",э:"e",ю:"yu",я:"ya",ў:"o",қ:"q",ғ:"g",ҳ:"x"};
+const sk=w=>w.toLowerCase().replace(/[ʻʼ‘’'`]/g,"").replace(/[а-яёўқғҳ]/g,c=>CY[c]??c).replace(/shch/g,"sh").replace(/kh/g,"x").replace(/zh/g,"j").replace(/ts(?=[aeiou])/g,"s").replace(/h/g,(m,i,s)=>"cs".includes(s[i-1]||"-")?"h":"x").replace(/([^aeiou0-9])\1+/g,"$1");
+/* uch tildagi bir maʼnoli oʻzaklar; "=" — faqat butun soʻz */
+const LEX=["visa viza виз","grant scholarship stipend стипенд грант","universit univer =uni =unis вуз oliygoh университет","hujjat xujjat document paperwork papers документ бумаг qogoz","=ish =ishni ishla ishda =job =jobs work работ подработ hired","uy kvartira ijara =flat apartment rent housing жиль квартир аренд снять съемн","yotoqxona dorm общежит общаг","=pul pulim pulni money деньг денег funds savings","qancha nechi =nech =necha =much =many скольк =skoka","oqish oqimoq oqiyman study studying учеб учить учит образован","=til tilni tilim language язык","imtixon exam =test экзамен","=xat xatni letter письм","tavsiya recommend reference рекоменда","motivatsion motivatsiya motivation motivational мотиваци","pasport passport паспорт","diplom diploma attestat certificate аттестат диплом","tarjima translat перевод","ariza apply applic топшир topshir подат подач подаю заявк заявлен","muddat deadline срок дедлайн","narx price cost fee tuition стоимост kontrakt контракт цена","davlat mamlakat country countries стран","shifokor doctor врач davolan treatment лечени medical","sugurta insuran страхов","bank банк","karta =card карт","konferens conferen конференц","magistr master магистр","bakalavr bachelor бакалавр","=kerak need нужн нужен надо","mumkin boladi =can можно","bepul free бесплатн","arzon cheap affordable дешев подешевл","kirish kirsa kiraman admiss admit enter поступ","qayer qayda where где куда","qachon when когда","qanday qanaqa =how =kak как","agentlik agency agencies агентств","firibgar aldan aldab scam fraud мошенник обман кинули","soxta fake genuine фальшив поддельн настоящ подлинн","yashash =living =live жить проживан yasha","oylik oyiga month месяц","ovqat food еда еду продукт питани","transport транспорт proyezd","ruxsat permit разрешен","внж vnj residence permesso вид_на_жительство","ielts айелтс аелтс иелтс","sim сим симк","номер raqam number","dost friend друз друг","oila family семь","ota ona parent mom dad родител","soliq tax налог"];
+const MSTOP=new Set("men menga mening oʻzim oʻzimga siz sizga u bu shu yerda uchun bilan va ham mi boʻladi boʻlsa boʻlsam kerak qanday qanaqa nima nimani qilaman qilsam boladimi i my me you the a an is are am do does can could should what how if to of in on for with at it be there will я мне мой ли в на что как если с для по и а же можно нужно делать это там".split(" ").map(sk));
+let MX=null;
+function mxb(){if(MX)return MX;const stems=[];LEX.forEach((g,i)=>g.split(" ").forEach(s=>{const ex=s[0]==="=";stems.push([sk(ex?s.slice(1):s.replace(/_/g," ")),"#"+i,ex])}));stems.sort((a,b)=>b[0].length-a[0].length);
+  const canon=w=>{for(const [s,id,ex] of stems)if(ex||s.length<3?w===s:w.startsWith(s))return id;return w.slice(0,5)};
+  const words=s=>String(s).split(/[^\p{L}\p{N}_ʻʼ‘’'`]+/u).map(sk).filter(w=>w.length>1||/\d/.test(w));
+  const V=new Map(),E=[],X=new Map(),ans=new Map(),sig=ws=>[...ws].sort().join(" "),M=window.BOTMISOL||{misol:[],yangi:{}};
+  const feats=ws=>{const f=new Map();for(const w of ws){const c=canon(w),k=c;f.set(k,(f.get(k)||0)+(MSTOP.has(w)?0.3:c[0]==="#"?1.6:1))}return f};
+  for(const [key,rows] of M.misol){const y=M.yangi[key],a=y?{a:y,s:"Hamroh maslahati"}:(BOTDB.aniq||[]).find(e=>e.a.en===key);if(!a)continue;ans.set(key,a);
+    for(const r of rows)for(const t of r){const w=words(t);w.forEach(x=>V.set(x,(V.get(x)||0)+1));E.push([key,feats(w)]);X.set(sig(w),key)}}
+  for(const [s] of stems)V.set(s,(V.get(s)||0)+1);
+  const df=new Map();for(const [,f] of E)for(const k of f.keys())df.set(k,(df.get(k)||0)+1);
+  const idf=k=>df.has(k)?Math.log(1+E.length/(1+df.get(k))):Math.log(1+E.length)*(window.MXU||0.8);
+  const vec=f=>{const v=new Map();let z=0;for(const [k,n] of f){const x=n*idf(k);v.set(k,x);z+=x*x}z=Math.sqrt(z)||1;for(const [k,x] of v)v.set(k,x/z);return v};
+  const post=new Map(),cen=new Map();
+  E.forEach((e,i)=>{const v=vec(e[1]);let c=cen.get(e[0]);if(!c)cen.set(e[0],c=new Map());for(const [k,x] of v){(post.get(k)||post.set(k,[]).get(k)).push([i,x]);c.set(k,(c.get(k)||0)+x)}});
+  for(const c of cen.values()){let z=0;for(const x of c.values())z+=x*x;z=Math.sqrt(z);for(const [k,x] of c)c.set(k,x/z)}
+  return MX={words,canon,feats,vec,V,E,X,sig,ans,post,cen}}
+function misol(raw){if(!window.BOTMISOL||!window.BOTDB)return null;const {words,canon,feats,vec,V,E,X,sig,ans,post,cen}=mxb();
+  const hit=X.get(sig(words(raw)));if(hit)return{e:ans.get(hit),id:hit,sc:1};
+  const ws=words(raw).map(w=>{if(V.has(w)||w.length<5||canon(w)[0]==="#")return w;
+      const max=w.length>=7?2:1;let best=null,bs=-1e9;for(const [k,n] of V){if(k.length<3||Math.abs(k.length-w.length)>max)continue;const d=dam(w,k);if(d>max)continue;
+        const s=-d*100+(k[0]===w[0]?30:0)+Math.min(n,25);if(s>bs){bs=s;best=k}}return best||w});
+  const own=ws.filter(w=>!MSTOP.has(w));if(!own.length)return null;
+  if(own.some(w=>!V.has(w)&&canon(w)[0]!=="#")&&own.filter(w=>V.has(w)||canon(w)[0]==="#").every(w=>/^(qanch|nech|skol|narx|price|cost|qachon|kogda|when|vaqt|time|much|many)/.test(w)))return null;const v=vec(feats(ws)),dot=new Map();
+  for(const [k,x] of v)for(const [i,y] of post.get(k)||[])dot.set(i,(dot.get(i)||0)+x*y);
+  const by=new Map();for(const [i,s] of dot){const id=E[i][0];(by.get(id)||by.set(id,[]).get(id)).push(s)}
+  let top=null,ts=0;for(const [id,l] of by){l.sort((a,b)=>b-a);let c=0;const cc=cen.get(id);for(const [k,x] of v)c+=x*(cc.get(k)||0);
+    const sc=0.6*(0.6*(l[0]||0)+0.25*(l[1]||0)+0.15*(l[2]||0))+0.4*c;if(sc>ts){ts=sc;top=id}}
+  return top?{e:ans.get(top),id:top,sc:ts,n:ws.filter(w=>!MSTOP.has(w)).length}:null}
+/* bu savollarga aniq tayyor javob bor — misol qidiruvi aralashmaydi */
+const ESKI=new Set(["satni qayerda topshiraman","motivatsion xat qanday yoziladi","motivatson hat","tavsiyanoma kimdan olinadi","kontrakt qancha","internetsiz ishlaydimi","vizzaga nma kerak","italiyada talaba ishlay oladimi"]);
+const tayyor=s=>ESKI.has(s.toLowerCase().replace(/[?!.]+$/,"").trim())||[...$("aiQs").querySelectorAll("[data-q]")].some(b=>b.dataset.q===s||b.textContent===s);
+function answer(raw){const M=window.BOTDB&&!tayyor(raw)?misol(raw):null,T=window.MXT||[0.4,0.3];
+  if(M){const f=window.BOTDB?fixQ(fixL(raw)):raw,cs=concepts(f),named=findGrant(f)||findUni(f,cs).length===1,ct=qCC(f);
+    if(!named&&M.sc>=(ct!==null&&ct!==21?0.85:M.n<(window.MXN||3)?(window.MXS||0.7):T[0]))return baza(M.e)}
+  const r=answer0(raw);if(r.send&&M&&M.sc>=T[1])return baza(M.e);return r}
+function answer0(raw){if(window.BOTDB)raw=fixL(raw);const q=window.BOTDB?fixQ(raw):raw,cs=concepts(q),c2=qCC(q),cc=c2!==null?c2:aiCC(),B=window.BOTDB?BOTDB.javoblar:[];
   const has=(...a)=>a.some(c=>cs.has(c)),pick=c=>B.find(j=>j.c[0]===c);
   for(const t in GLOSS)if(!ITQ[bn(t)]&&bn(q).split(" ").some(w=>wordIs(w,bn(t))&&bn(t).length>=3)&&!["viza","apostil"].includes(bn(t)))return {t:t+" — "+GLOSS[t],s:"Hamroh lugʻati",u:""};
   for(const c in ITQ)if(cs.has(c))return fromKB(KB.find(k=>k.q===ITQ[c]),21);
