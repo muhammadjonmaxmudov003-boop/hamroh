@@ -11,6 +11,7 @@ Hamroh — O‘zbekiston yoshlariga chet elda o‘qishga topshirish, viza, hujja
 - **Arizalar** — bir nechta universitetga ariza, holatlarni kuzatish, muddatlar, universitet xatini tahlil qilish.
 - **Universitetlar** — QS TOP 1000 (QS 2027), THE 2027 va ARWU 2026 reytinglari bilan.
 - **Grantlar** — 21 ta dastur: El-yurt umidi, GKS, KOICA, DAAD, FLEX, Fulbright, Chevening, Erasmus Mundus, Stipendium Hungaricum, Türkiye Bursları, CSC, MEXT, MAECI, Invest Your Talent, DSU, Eiffel, Rossiya kvotasi; o‘qiyotganlar uchun Deutschlandstipendium, GKS (o‘z hisobidan o‘qiyotganlarga), JASSO va Erasmus+ almashinuvi.
+- **Konferensiyalar** — ilmiy va yoshlar tadbirlari katalogi, oʻz konferensiyalaringiz, muddatlar va qadamlar.
 - **Yordamchi, Hujjatlar, Hamjamiyat, Hamkorlik** bo‘limlari.
 
 ## Ilovani ochish va o‘rnatish
@@ -28,6 +29,7 @@ Ilova bitta fayldan iborat: `index.html` ni brauzerda oching. Ma’lumotlar faqa
 - `index.html` — ilovaning o‘zi
 - `data/universities.txt` — `QS o‘rni~nomi~davlat indeksi~shahar~THE~ARWU~QS slug`
 - `data/countries.json` — davlatlar ro‘yxati (o‘zbekcha nom, ISO kod)
+- `data/konferensiya.js` — konferensiyalar katalogi, `js/konferensiya.js` — shu boʻlim kodi
 - `tests/` — Playwright testlari (`pip install playwright && playwright install chromium`, so‘ng `python tests/t4.py`)
 
 ## Eslatma
