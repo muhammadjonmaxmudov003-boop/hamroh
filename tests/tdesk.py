@@ -23,7 +23,7 @@ async def run():
         if w==1440 and lang=="uz": await pg.screenshot(path=f"/tmp/d_{v}.png")
       await pg.evaluate("location.hash='#ai'");await pg.wait_for_timeout(200)
       print(' ai:',(await pg.inner_text("#aiQs")).replace("\n"," | "),'||',(await pg.inner_text("#aiMsgs"))[:90].replace("\n"," "))
-      await pg.locator("#aiQs button").nth(2).click();await pg.wait_for_timeout(200)
+      await pg.click("#aiFaq>summary");await pg.locator("#aiQs button").nth(2).click();await pg.wait_for_timeout(200)
       print(' ans:',(await pg.inner_text("#aiMsgs")).split("\n")[-2][:200])
       await pg.evaluate("location.hash='#comm'");await pg.wait_for_timeout(200);print(' comm:',await pg.inner_text("#commSub"),'|',(await pg.inner_text("#grpMsgs"))[:60])
       tabs=await pg.evaluate("[...document.querySelectorAll('#tabs button')].filter(b=>b.offsetParent).map(b=>b.textContent.trim()+':'+Math.round(b.getBoundingClientRect().width)+'x'+Math.round(b.getBoundingClientRect().height))");print(' tabs',tabs)

@@ -56,7 +56,7 @@ async def run():
     # AI chips
     await pg.evaluate("location.hash='#ai'");await pg.wait_for_timeout(150)
     R["ai_chips"]=await pg.evaluate("[...document.querySelectorAll('#aiCcs button')].map(b=>b.textContent)")
-    await pg.click("#aiCcs [data-aicc='21']");await pg.wait_for_timeout(100)
+    await pg.click("#aiFaq>summary");await pg.click("#aiCcs [data-aicc='21']");await pg.wait_for_timeout(100)
     R["ai_q_it"]=await pg.evaluate("[...document.querySelectorAll('#aiQs button')].map(b=>b.textContent)[0]")
     await pg.fill("#aiForm input","Germaniya vizasi uchun nima kerak?");await pg.press("#aiForm input","Enter");await pg.wait_for_timeout(150)
     R["ai_de_answer"]=(await pg.evaluate("[...document.querySelectorAll('#aiMsgs .m')].pop().innerText"))[:140]
