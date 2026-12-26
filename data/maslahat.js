@@ -37,8 +37,8 @@ req:{t:["Talablarni oʻqib chiqing","Прочитайте требования",
  ["Universitet rasmiy sahifasida dasturingizni toping.","Найдите свою программу на официальном сайте университета.","Find your programme on the university’s official site."],
  ["Yozib oling: kerakli hujjatlar, til balli, oxirgi sana, toʻlov.","Выпишите: документы, балл по языку, срок, взнос.","Note down the documents, language score, deadline and fee."],
  ["Tushunmaganingizni qabul boʻlimiga email orqali soʻrang.","Непонятное спросите у приёмной комиссии по email.","Email the admissions office about anything unclear."]]},
-docs:{t:["Hujjatlarni yigʻing","Соберите документы","Collect your documents"],how:[
- ["Pastdagi «Hujjatlar» roʻyxatini birma-bir yuklang.","Загружайте документы из списка «Документы» ниже по одному.","Upload the items in the “Documents” list below one by one."],
+docs:{t:["Hujjatlarni tayyorlang","Подготовьте документы","Prepare your documents"],how:[
+ ["«Hujjatlar» boʻlimini oching va roʻyxatdagilarni birma-bir yuklang.","Откройте раздел «Документы» и загружайте файлы из списка по одному.","Open the Documents section and upload the listed files one by one."],
  ["Har bir hujjat yonidagi «!» nega kerakligini tushuntiradi.","Значок «!» рядом объясняет, зачем нужен документ.","The “!” next to each one explains why it is needed."],
  ["Apostil va tarjima bir necha hafta olishi mumkin — erta boshlang.","Апостиль и перевод могут занять несколько недель — начните заранее.","Apostille and translation can take weeks, so start early."]]},
 rec:{up:"Tavsiyanoma",focus:1,msg:1,t:["Tavsiya xati","Рекомендательное письмо","Recommendation letter"],how:[

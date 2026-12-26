@@ -56,15 +56,17 @@ async def run():
             # no data: says so, nothing invented
             await pg.click("[data-aopen='3']");await pg.wait_for_timeout(250)
             ck("no-data box",await pg.locator("#appList .dlb.none").count()==1 and await pg.input_value("#appList [data-dl='3']")=="")
-            # documents are inside the application, each with a reason
-            ck("docs tab hidden",not await pg.locator(".tabs [data-v=docs]").is_visible())
-            rows=pg.locator("#appList .dln:has(.dwhy)");n=await rows.count();ck(f"doc rows with ! {n}",n>=8)
-            ck("country documents",await pg.locator("#appList .dwhy[data-why=CIMEA]").count()==1 and await pg.locator("#appList .dwhy[data-why=Apostil]").count()==1)
-            ck("if-asked group folded",await pg.locator("#appList details.dopt").count()==1 and await pg.locator("#appList details.dopt[open]").count()==0)
-            await pg.click("#appList details.dopt>summary")
+            # documents live in their own section; the application only names them and links there
+            ck("docs tab visible",await pg.locator(".tabs [data-v=docs]").is_visible())
+            ck("names only in application",await pg.locator("#appList .dchips li").count()>=5 and await pg.locator("#appList .dneed [data-up]").count()==0)
+            await pg.click("#appList .dgo");await pg.wait_for_timeout(350)
+            ck("link opens documents",await pg.locator("#v-docs.on").count()==1 and await pg.locator("#docList details[data-id=u3][open]").count()==1)
+            await pg.click("#docSeg [data-dtab=gen]");await pg.wait_for_timeout(250)
+            await pg.evaluate("document.querySelectorAll('#docList details').forEach(d=>d.open=true)")
+            ck("country documents",await pg.locator("#docList .dwhy[data-why=CIMEA]").count()==1 and await pg.locator("#docList .dwhy[data-why=Apostil]").count()==1)
             seen=0
             for k in ["Pasport","Diplom","Baholar","TilSertifikat","Apostil","Tarjima","CIMEA","Foto"]:
-                await pg.click(f"#appList .dwhy[data-why={k}]");await pg.wait_for_timeout(150)
+                await pg.click(f"#docList .dwhy[data-why={k}]");await pg.wait_for_timeout(150)
                 t=await pg.inner_text("#infoBody");seen+=len(t)>60 and "undefined" not in t
                 if k=="Pasport":
                     await pg.wait_for_timeout(2000);await pg.screenshot(path=f"/tmp/m_why_{w}.png")
@@ -73,12 +75,12 @@ async def run():
                 else: await pg.keyboard.press("Escape")
                 ck("why closes "+k,not await pg.locator("#infoSheet").is_visible())
             ck(f"all reasons {seen}",seen==8)
+            await pg.evaluate("show('apps')");await pg.wait_for_timeout(300)
             ck("card stays open",await pg.locator("#appList .areq").count()==1)
             # ordered to-do list follows the status
             await pg.click("#appList [data-aopen='3']");await pg.wait_for_timeout(100);await pg.click("#appList [data-aopen='3']");await pg.wait_for_timeout(250)
             keys=lambda:pg.locator("#appList .task").evaluate_all("l=>l.map(x=>x.dataset.k)")
             ck("preparing list "+str(await keys()),await keys()==["req","docs","rec","cv","mot","portal","fee","sent"])
-            ck("letters not repeated in documents",await pg.locator("#appList .dwhy[data-why=CV], #appList .dwhy[data-why=Tavsiyanoma], #appList .dwhy[data-why^=MX_]").count()==0)
             ck("one current step",await pg.locator("#appList .task.now").count()==1)
             await wide("tasks");await pg.locator("#appList .tasks").screenshot(path=f"/tmp/m_tasks_{w}.png")
             async def guide(k):
@@ -99,32 +101,21 @@ async def run():
             for st,want in ((1,"mail check grant talk money backup"),(2,"check grant talk money backup"),(3,"read prep send"),(4,"cond meet proof dep home"),(5,"confirm dep letter home visa insur"),(6,"why other improve")):
                 await pg.select_option("#appList [data-st='3']",str(st));await pg.wait_for_timeout(250)
                 ck(f"st{st} list "+str(await keys()),await keys()==want.split()+["docs"])
-                ck(f"st{st} documents folded",await pg.locator("#appList .task.docs").count()==1 and await pg.locator("#appList .dpanel").count()==0)
+                ck(f"st{st} documents row",await pg.locator("#appList .task.docs .dgo").count()==1)
                 for k in want.split():
                     await guide(k);await pg.keyboard.press("Escape")
                 await wide(f"tasks st{st}")
             await pg.select_option("#appList [data-st='3']","0");await pg.wait_for_timeout(250)
-            # upload from inside the application
-            async with pg.expect_file_chooser() as fc:
-                await pg.locator("#appList .dln:has([data-why=Pasport]) button:not(.dwhy)").click()
-            await (await fc.value).set_files(files=[dict(name="pasport.pdf",mimeType="application/pdf",buffer=b"%PDF-1.4 test")])
-            await pg.wait_for_timeout(500);await pg.screenshot(path=f"/tmp/m_up_{w}.png")
-            ck("upload window opens",await pg.locator(".sheet:visible, .ov:visible, dialog[open]").count()>=1 or bool((await S()).get("docf")))
-            # non-application documents live under the list
+            # visa and grant papers are in the documents section too
             await load({**state([app("Politecnico di Torino",206,st=5,cc=21)],edu="s11",cc=21),"chosen":0})
-            await pg.wait_for_timeout(300)
-            ex=pg.locator("#appDocsBox .dgrp")
-            titles=await ex.evaluate_all("l=>l.map(x=>x.dataset.g)")
-            ck("extra groups "+str(titles),"app" not in titles and "visa" in titles)
-            await ex.first.locator("summary").first.click();await pg.wait_for_timeout(200);await wide("extra docs")
-            await pg.locator("#appDocsBox").screenshot(path=f"/tmp/m_extra_{w}.png")
-            await load(state([]));ck("no apps: documents still reachable",await pg.locator("#appDocsBox .dgrp[data-g=app]").count()==1)
+            await pg.evaluate("show('docs')");await pg.wait_for_timeout(300);await pg.click("#docSeg [data-dtab=gen]");await pg.wait_for_timeout(200)
+            titles=await pg.locator("#docList .dgrp").evaluate_all("l=>l.map(x=>x.dataset.g)")
+            ck("groups "+str(titles),"visa" in titles and "app" in titles)
+            await load(state([]));await pg.evaluate("show('docs')");await pg.wait_for_timeout(300)
+            ck("no apps: documents reachable",await pg.locator("#docList .dgrp[data-g=app]").count()==1 and await pg.locator("#docSeg [data-dtab=uni]").count()==0)
             # studying already: keeps the documents tab
             await load(state([],mode="study",cc=21));ck("study mode keeps docs tab",await pg.locator(".tabs [data-v=docs]").is_visible())
             await pg.evaluate("show('docs')");await pg.wait_for_timeout(300);ck("study docs listed",await pg.locator("#docList .dwhy").count()>0)
-            # old links to the documents screen land inside the applications
-            await load(state([MIT]));await pg.evaluate("show('home')");await pg.evaluate("show('docs')");await pg.wait_for_timeout(300)
-            ck("docs link goes to applications",await pg.locator("#v-apps.on").count()==1 and await pg.locator("#appList .dwhy").count()>0)
             # master's and PhD: own list, own documents, own advice
             for edu,lv,uni,uid,cc in (("ba","M","Politecnico di Milano",86,21),("ma","D","KAIST",64,10)):
                 await load(state([app(uni,uid,cc=cc)],edu=edu,cc=cc));await pg.click("[data-aopen='0']");await pg.wait_for_timeout(250)
@@ -135,7 +126,10 @@ async def run():
                 box=await pg.inner_text("#appList .dlb")
                 if lv=="M": ck("M date "+box,"25.02.2027" in box and await pg.input_value("#appList [data-dl='0']")=="2027-02-25")
                 else: ck("D not announced "+box,await pg.input_value("#appList [data-dl='0']")=="" and await pg.locator("#appList .dlb.none a").count()==1)
-                docs=await pg.locator("#appList .dwhy").evaluate_all("l=>l.map(x=>x.dataset.why)")
+                await pg.evaluate("show('docs')");await pg.wait_for_timeout(200);await pg.click("#docSeg [data-dtab=gen]");await pg.wait_for_timeout(150)
+                docs=await pg.locator("#docList .dwhy").evaluate_all("l=>l.map(x=>x.dataset.why)")
+                await pg.evaluate("show('apps')");await pg.wait_for_timeout(250)
+                if not await pg.locator("#appList .task").count(): await pg.click("[data-aopen='0']");await pg.wait_for_timeout(200)
                 ck(f"{lv} documents {docs}",len(docs)==len(set(docs)) and "SAT" not in docs and (("BakDiplom" in docs)==(lv=="D")))
                 for key in want:
                     await pg.click(f"#appList .task[data-k={key}] .tt");await pg.wait_for_timeout(120)
