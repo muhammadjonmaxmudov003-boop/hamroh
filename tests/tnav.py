@@ -23,7 +23,7 @@ async def run():
       for j in range(2): await cards.nth(k).locator("input").nth(j).check()
     await pg.click("[data-ob=pick]");await pg.wait_for_timeout(200)
     R["after_onb"]=await view()
-    await pg.click(".tabs [data-v=apps]");await pg.click("#v-apps [data-go2=grants]");R["grants_from_apps"]=await view();await pg.click(".tabs [data-v=docs]")
+    await pg.click(".tabs [data-v=apps]");await pg.click("#v-apps [data-go2=grants]");R["grants_from_apps"]=await view();await pg.click(".tabs [data-v=ai]")
     await back();R["tab_to_home"]=await view()
     await pg.click(".tabs [data-v=apps]");await pg.click("#addUni");await pg.wait_for_timeout(150);R["unis"]=await view()
     await pg.evaluate("document.querySelector('#uList .uc').click()");await pg.wait_for_timeout(150);R["sheet_open"]=await pg.evaluate("!document.getElementById('uSheet').hidden")

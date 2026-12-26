@@ -23,7 +23,10 @@ async def main():
       S=lambda:pg.evaluate("JSON.parse(localStorage.getItem('hamroh.v2'))")
       tx=lambda s:pg.evaluate("s=>[...document.querySelectorAll(s)].map(x=>x.innerText).join(' | ')",s)
       async def go(s,v):
-        await pg.goto(U);await pg.evaluate("s=>localStorage.setItem('hamroh.v2',s)",json.dumps(s));await pg.goto(U+"#"+v);await pg.reload();await pg.wait_for_timeout(250)
+        # file:// da yuklama koʻp boʻlsa Chromium yozuvni yoʻqotib qoʻyadi (ilova oʻchirmaydi; http da kuzatilmadi) — qayta urinamiz
+        for _ in range(8):
+          await pg.goto(U);await pg.evaluate("s=>localStorage.setItem('hamroh.v2',s)",json.dumps(s));await pg.goto(U+"#"+v);await pg.reload();await pg.wait_for_timeout(250)
+          if await pg.evaluate("!!localStorage.getItem('hamroh.v2')"):break
       inv=lambda s:pg.evaluate("s=>{const e=document.querySelector(s);if(!e)return 0;const r=e.getBoundingClientRect(),t=document.querySelector('#tabs'),y=t.hidden||innerWidth>=1024?innerHeight:t.getBoundingClientRect().top;return r.height>0&&r.top>=0&&r.bottom<=y+1&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e}",s)
       # 1-2: keraksiz kartalar yoʻq
       await go(st(apps=[TUM]),"home");ck(f"{w} xat kartasi yoʻq",await pg.locator("#v-home [data-mailgo]").count()==0)
@@ -51,20 +54,25 @@ async def main():
       await pg.click("#appList [data-dv=Pasport]");await pg.click("[data-dok=Pasport]");await pg.wait_for_timeout(100)
       s=await S();ck("nomlandi",s["docs"].get("Pasport")=="Karimov_Aziz_Pasport.png",s["docs"])
       await pg.click("[data-aopen='0']");await pg.click("[data-aopen='1']");ck("ikkinchi arizada ham bor",await pg.locator("#appList [data-dv=Pasport]").count()==1)
-      await pg.reload();await pg.evaluate("show('docs')");ck("Hujjatlarda","Karimov_Aziz_Pasport.png" in await tx("#docList"));ck("motivatsion xat har univerga",await pg.locator("#docList [data-up^=MX_]").count()==2)
-      await pg.click("#docList [data-dv=Pasport]");await pg.wait_for_selector(".dprev");ck("fayl qayta ochildi",await pg.evaluate("fetch(document.querySelector('.dprev').src).then(r=>r.blob()).then(b=>b.size)")==len(PNG))
+      await pg.reload();await pg.evaluate("show('docs')");ck("Hujjatlarda","Karimov_Aziz_Pasport.png" in await tx("#appList"));mx=set()
+      for i in (1,0):
+        if not await pg.locator(f"#appList [data-aopen='{i}'][aria-expanded=true]").count():await pg.click(f"#appList [data-aopen='{i}']")
+        mx|=set(await pg.evaluate("[...document.querySelectorAll('#appList [data-up^=MX_]')].map(e=>e.dataset.up)"))
+      ck("motivatsion xat har univerga",len(mx)==2,mx)
+      await pg.evaluate("document.querySelectorAll('#appList details.dbox').forEach(d=>d.open=true)")
+      await pg.click("#appList [data-dv=Pasport]:visible");await pg.wait_for_selector(".dprev");ck("fayl qayta ochildi",await pg.evaluate("fetch(document.querySelector('.dprev').src).then(r=>r.blob()).then(b=>b.size)")==len(PNG))
       await pg.click("[data-dx]")
-      await pg.wait_for_timeout(120);ck("oyna yopildi, sahifa qoldi",await pg.is_hidden("#dSheet") and await pg.evaluate("document.querySelector('.view.on').id.slice(2)")=="docs")
-      await pg.click("#docList [data-dv=Pasport]");await pg.wait_for_timeout(80);await pg.click("[data-ddel]");await pg.click("[data-ddel]");await pg.wait_for_timeout(80);ck("oʻchirildi","Pasport" not in (await S())["docs"])
+      await pg.wait_for_timeout(120);ck("oyna yopildi, sahifa qoldi",await pg.is_hidden("#dSheet") and await pg.evaluate("document.querySelector('.view.on').id.slice(2)")=="apps")
+      await pg.click("#appList [data-dv=Pasport]:visible");await pg.wait_for_timeout(80);await pg.click("[data-ddel]");await pg.click("[data-ddel]");await pg.wait_for_timeout(80);ck("oʻchirildi","Pasport" not in (await S())["docs"])
       # notoʻgʻri fayl
-      async with pg.expect_file_chooser() as fc:await pg.click("#docList [data-up=Pasport]")
+      async with pg.expect_file_chooser() as fc:await pg.click("#appList [data-up=Pasport]:visible")
       await (await fc.value).set_files({"name":"a.exe","mimeType":"application/x-msdownload","buffer":b"x"});await pg.wait_for_timeout(80);ck("notoʻgʻri tur rad",await pg.is_hidden("#dSheet") and "Pasport" not in (await S()).get("docf",{}))
       # qadamda hujjat
       await go(st(apps=[TUM]),"home");
       if not await pg.locator(".std").count():await pg.click("[data-stg='0']")
       ck("qadamda yuklash",await pg.locator(".std [data-up]").count()>=1)
       # eski foydalanuvchi: fayl yoʻq
-      await go(st(apps=[TUM],docs={"Pasport":"A_Pasport.pdf"}),"docs");ck("eski yozuv: Fayl yoʻq","Fayl yoʻq" in await tx("#docList"))
+      await go(st(apps=[TUM],docs={"Pasport":"A_Pasport.pdf"}),"docs");await pg.evaluate("show('docs')");ck("eski yozuv: Fayl yoʻq","Fayl yoʻq" in await tx("#appList"))
       # 2-3: almashinuv
       await go(st(cur="phd",edu="ma",goal="ex"),"ex");ck("daraja qayta soʻralmaydi",await pg.locator("#exMe [data-lv]").count()==0 and "PhD" in await tx("#exMe"))
       n0=await pg.locator("#exRel .rl").count();i=await pg.evaluate("[...document.querySelectorAll('#xHome option')].find(o=>o.textContent.includes('TATU)')).value");await pg.select_option("#xHome",i)
