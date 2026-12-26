@@ -75,7 +75,7 @@ async def run():
     # 8 got/study
     await begin("got");await pg.select_option("#oCty","7");await pg.click("[data-ob=got]");ck("daraja shart","Darajani" in await tx("#oErr"))
     await pg.click("[data-sl=ma]");await pg.click("[data-ob=got]");s=await st();ck("got",s["prof"]["edu"]=="ba" and s["apps"][0].get("uid") is not None,s["apps"])
-    t=await tx("#nextCard");print("   got next:",t.replace("\n"," / "));await go("docs");ck("got diplom","Bakalavr diplomi" in await tx("#v-apps"))
+    t=await tx("#nextCard");print("   got next:",t.replace("\n"," / "));await go("docs");ck("got diplom","Bakalavr diplomi" in await tx("#v-docs"))
     await begin("study");await pg.select_option("#oCty","21");await pg.click("[data-sl=phd]");await pg.click("[data-ob=study]");await go("ex");t=await tx("#exTop");ck("study ex","PhD" in t,t);await go("prof");ck("prof",("PhD" in await tx("#scCard")))
     # 9 reset: eski filtr qolmaydi
     await go("grants");await pg.select_option("#gLv","S");await go("prof");await pg.click("#resetBtn");await pg.click("#resetYes")
