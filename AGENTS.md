@@ -46,6 +46,7 @@ Rolni faqat ega oʻzgartiradi.
 ## Topshirishdan oldin
 - `python tests/run.py` toʻliq oʻtishi kerak.
 - Telefon (320–390 px) va noutbuk ekranida oʻzgargan joylar koʻzdan kechiriladi, konsolda xato boʻlmasligi kerak.
+- Kartochka ochilganda yoki yakka qolganda yonida va tagida boʻsh katak qolmasin: koʻp ustunli toʻrga ochiladigan kartochka qoʻyilmaydi (`tests/tbosh.py` tekshiradi; yangi ekran qoʻshilsa, shu testga kiritiladi).
 
 ## Xavfsizlik
 - Repozitoriyga parol, kalit va foydalanuvchilarning shaxsiy maʼlumotlari yozilmaydi.

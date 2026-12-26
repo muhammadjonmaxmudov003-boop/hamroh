@@ -14,7 +14,7 @@ async def run():
     await pg.evaluate("location.replace('#home')");await pg.wait_for_timeout(150);r['to']=await pg.evaluate("document.querySelector('.view.on').id")
     await pg.click("#nextCard .btn");await pg.wait_for_timeout(200);r['next_to']=await pg.evaluate("document.querySelector('.view.on').id");r['lbl2']=await pg.is_visible("#matchBack")
     await pg.click("#matchBack");r['back2']=await pg.evaluate("document.querySelector('.view.on').id")
-    await pg.evaluate("location.hash='#ai'");await pg.wait_for_timeout(200);await pg.locator("#aiQs button").nth(2).click();await pg.wait_for_timeout(200)
+    await pg.evaluate("location.hash='#ai'");await pg.wait_for_timeout(200);await pg.click("#aiFaq>summary");await pg.locator("#aiQs button").nth(2).click();await pg.wait_for_timeout(200)
     r['srcl']=await pg.locator("#aiMsgs .srcl").last.get_attribute("href")
     await pg.evaluate("location.hash='#prof'");await pg.wait_for_timeout(200)
     await pg.click("#resetBtn");r['ask']=await pg.is_visible("#resetAsk");await pg.click("#resetNo");r['user_kept']=await pg.evaluate("!!JSON.parse(localStorage.getItem('hamroh.v2')).user")
