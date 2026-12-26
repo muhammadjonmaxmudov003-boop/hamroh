@@ -23,7 +23,10 @@ async def main():
       S=lambda:pg.evaluate("JSON.parse(localStorage.getItem('hamroh.v2'))")
       tx=lambda s:pg.evaluate("s=>[...document.querySelectorAll(s)].map(x=>x.innerText).join(' | ')",s)
       async def go(s,v):
-        await pg.goto(U);await pg.evaluate("s=>localStorage.setItem('hamroh.v2',s)",json.dumps(s));await pg.goto(U+"#"+v);await pg.reload();await pg.wait_for_timeout(250)
+        # file:// da yuklama koʻp boʻlsa Chromium yozuvni yoʻqotib qoʻyadi (ilova oʻchirmaydi; http da kuzatilmadi) — qayta urinamiz
+        for _ in range(8):
+          await pg.goto(U);await pg.evaluate("s=>localStorage.setItem('hamroh.v2',s)",json.dumps(s));await pg.goto(U+"#"+v);await pg.reload();await pg.wait_for_timeout(250)
+          if await pg.evaluate("!!localStorage.getItem('hamroh.v2')"):break
       inv=lambda s:pg.evaluate("s=>{const e=document.querySelector(s);if(!e)return 0;const r=e.getBoundingClientRect(),t=document.querySelector('#tabs'),y=t.hidden||innerWidth>=1024?innerHeight:t.getBoundingClientRect().top;return r.height>0&&r.top>=0&&r.bottom<=y+1&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e}",s)
       # 1-2: keraksiz kartalar yoʻq
       await go(st(apps=[TUM]),"home");ck(f"{w} xat kartasi yoʻq",await pg.locator("#v-home [data-mailgo]").count()==0)
