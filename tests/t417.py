@@ -75,7 +75,7 @@ async def run():
     # 8 got/study
     await begin("got");await pg.select_option("#oCty","7");await pg.click("[data-ob=got]");ck("daraja shart","Darajani" in await tx("#oErr"))
     await pg.click("[data-sl=ma]");await pg.click("[data-ob=got]");s=await st();ck("got",s["prof"]["edu"]=="ba" and s["apps"][0].get("uid") is not None,s["apps"])
-    t=await tx("#nextCard");print("   got next:",t.replace("\n"," / "));await go("docs");ck("got diplom","Bakalavr diplomi" in await tx("#docList"))
+    t=await tx("#nextCard");print("   got next:",t.replace("\n"," / "));await go("docs");ck("got diplom","Bakalavr diplomi" in await tx("#v-apps"))
     await begin("study");await pg.select_option("#oCty","21");await pg.click("[data-sl=phd]");await pg.click("[data-ob=study]");await go("ex");t=await tx("#exTop");ck("study ex","PhD" in t,t);await go("prof");ck("prof",("PhD" in await tx("#scCard")))
     # 9 reset: eski filtr qolmaydi
     await go("grants");await pg.select_option("#gLv","S");await go("prof");await pg.click("#resetBtn");await pg.click("#resetYes")
@@ -91,7 +91,7 @@ async def run():
     await pg.evaluate("[...document.querySelectorAll('.mu')].find(x=>/Italiya/.test(x.innerText)).querySelector('[data-uadd2]').click()")
     await go("home");ck("yoʻl roʻyxat davlatida",(await st())["user"]["cc"]==21);t=await tx("#nextCard");ck("dastur","Dasturni tanlang" in t,t)
     await pg.click("#nextCard [data-go]");await pg.fill("#appList [data-prog]","AI, MSc");await pg.dispatch_event("#appList [data-prog]","change")
-    await go("home");t=await tx("#nextCard");ck("muddat","muddatini kiriting" in t,t)
+    await go("home");t=await tx("#nextCard");ck("muddat",("muddatini kiriting" in t) or ("Arizalaringizni topshiring" in t and bool((await st())["apps"][0].get("dla"))),t)
     await pg.click("#nextCard [data-go]");await pg.fill("#appList input[type=date]","2027-03-01");await go("home");t=await tx("#nextCard");ck("topshirish","Arizalaringizni topshiring" in t,t)
     await pg.evaluate("document.querySelector('[data-ccsw=\\'7\\']')&&document.querySelector('[data-ccsw=\\'7\\']').click()");await pg.locator("[data-stg]").first.click();t=await tx("#stages");ck("Studienkolleg yoʻq","Studienkolleg" not in t and "baholanishini" in t,t[:200])
     await go("comm");await pg.click("[data-seg=ppl]");t=await tx("#v-comm");ck("namuna mentor","★" not in t,t[:200])

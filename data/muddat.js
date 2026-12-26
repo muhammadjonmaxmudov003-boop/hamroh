@@ -1,0 +1,28 @@
+/* Qabul muddatlari — FAQAT rasmiy sahifalardan. Har oyning 5-kuni yangilanadi (docs/muddatlar.md).
+   o = ariza ochiladigan sana (nomaʼlum boʻlsa boʻsh), c = yopiladigan sana, n = izoh [uz,ru,en],
+   f = faqat shu yoʻnalishlar uchun, reply = taklifni tasdiqlash muddati, enroll = roʻyxatdan oʻtish oraligʻi */
+window.HMUDDAT={checked:"2026-12-26",
+c:{
+"1":{B:{src:"https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546",r:[
+ {o:"2026-09-01",c:"2027-01-13",n:["UCAS: teng koʻrib chiqish muddati. Keyin ham topshirsa boʻladi, lekin joy kafolatlanmaydi.","UCAS: срок равного рассмотрения. Позже подать можно, но место не гарантируется.","UCAS equal consideration deadline. Later applications are possible but places are not guaranteed."]},
+ {f:["med"],c:"2026-10-15",n:["Tibbiyot, stomatologiya va veterinariya uchun muddat 15-oktyabr edi.","Для медицины, стоматологии и ветеринарии срок был 15 октября.","The deadline for medicine, dentistry and veterinary courses was 15 October."]}]}}},
+u:{
+"University of Oxford":{B:{src:"https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546",r:[{c:"2026-10-15",n:["Oxford va Cambridge muddati boshqalarnikidan erta.","Срок Oxford и Cambridge раньше, чем у других.","Oxford and Cambridge close earlier than other universities."]}]}},
+"University of Cambridge":{B:{src:"https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546",r:[{c:"2026-10-15",n:["Oxford va Cambridge muddati boshqalarnikidan erta.","Срок Oxford и Cambridge раньше, чем у других.","Oxford and Cambridge close earlier than other universities."]}]}},
+"Massachusetts Institute of Technology (MIT)":{B:{src:"https://mitadmissions.org/apply/firstyear/deadlines-requirements/",reply:"2027-05-01",r:[{c:"2027-01-04",n:["Regular Action","Regular Action","Regular Action"]}]}},
+"Stanford University":{B:{src:"https://admission.stanford.edu/apply/first-year/",reply:"2027-05-01",r:[{c:"2027-01-05",n:["Regular Decision","Regular Decision","Regular Decision"]}]}},
+"Harvard University":{B:{src:"https://college.harvard.edu/admissions/apply/first-year-applicants",reply:"2027-05-01",r:[{c:"2027-01-01",n:["Regular Decision","Regular Decision","Regular Decision"]}]}},
+"California Institute of Technology (Caltech)":{B:{src:"https://www.admissions.caltech.edu/apply/first-year-applicants/deadlines",r:[{c:"2027-01-04",n:["Regular Decision","Regular Decision","Regular Decision"]}]}},
+"KAIST":{M:{src:"https://admission.kaist.ac.kr/intl-graduate/Admission/YearlyTimelines",tba:["2027 kuzgi qabul sanasi hali chiqmagan. Odatda dekabrda (erta) va martda (asosiy) boʻladi.","Даты на осень 2027 ещё не объявлены. Обычно приём в декабре (ранний) и марте (основной).","Fall 2027 dates are not out yet. Usually December (early) and March (regular)."],r:[]},D:{src:"https://admission.kaist.ac.kr/intl-graduate/Admission/YearlyTimelines",tba:["2027 kuzgi qabul sanasi hali chiqmagan. Odatda dekabrda (erta) va martda (asosiy) boʻladi.","Даты на осень 2027 ещё не объявлены. Обычно приём в декабре (ранний) и марте (основной).","Fall 2027 dates are not out yet. Usually December (early) and March (regular)."],r:[]},B:{src:"https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",reply:"2027-07-31",r:[{o:"2026-11-10",c:"2027-01-14",n:["2027-yil kuzgi qabul. Tavsiyanoma 21-yanvargacha.","Приём на осень 2027. Рекомендация — до 21 января.","Fall 2027 intake. Recommendation letter due 21 January."]}]}},
+"Politecnico di Milano":{M:{src:"https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/deadlines",r:[
+ {o:"2027-01-12",c:"2027-02-25",n:["Muhandislik, 2-chaqiruv.","Инженерия, 2-й набор.","Engineering, second call."]},
+ {f:["arch","design"],o:"2026-10-01",c:"2027-01-28",n:["Arxitektura va dizayn.","Архитектура и дизайн.","Architecture and design."]}]}},
+"Alma Mater Studiorum - Università di Bologna":{M:{src:"https://corsi.unibo.it/s/3387/p/en/enrolling-new/call-for-admissions-2026-27.pdf/@@download/file/Call%20for%20admissions%202027-28.pdf",enroll:["2027-02-15","2027-11-22"],r:[
+ {f:["ai","ee","civil","chem"],o:"2026-11-26",c:"2027-01-12",n:["1-bosqich: faqat Yevropa Ittifoqidan tashqari fuqarolar (AI — hamma uchun).","1-й этап: только граждане стран вне ЕС (AI — для всех).","Intake 1: non-EU citizens only (AI is open to all)."]},
+ {f:["ai","ee","civil","chem"],o:"2027-01-13",c:"2027-03-09",n:["2-bosqich.","2-й этап.","Intake 2."]},
+ {f:["ai","ee","civil","chem"],o:"2027-03-10",c:"2027-04-08",n:["3-bosqich.","3-й этап.","Intake 3."]},
+ {f:["ai","ee","civil","chem"],o:"2027-04-09",c:"2027-05-18",n:["4-bosqich.","4-й этап.","Intake 4."]},
+ {f:["ai","ee","civil","chem"],o:"2027-05-19",c:"2027-07-01",n:["5-bosqich.","5-й этап.","Intake 5."]}]}},
+"Università di Padova":{M:{src:"https://www.unipd.it/en/ammissione-studenti-internazionali",r:[{o:"2026-12-01",c:"2027-03-01",n:["2-chaqiruv. Ayrim dasturlarda sana boshqacha.","2-й набор. У некоторых программ другие даты.","Second call. Some programmes have other dates."]}]}},
+"Technical University of Munich":{B:{src:"https://www.tum.de/en/studies/application/bachelor/application-bachelor",r:[{o:"2027-05-15",c:"2027-07-15",n:["Qishki semestr. uni-assist hujjatini ham 15.07 gacha soʻrang. Dasturga qarab tekshiring.","Зимний семестр. Документ uni-assist запросите тоже до 15.07. Проверьте по программе.","Winter semester. Request the uni-assist document before 15 July too. Check your programme."]}]}}
+}};

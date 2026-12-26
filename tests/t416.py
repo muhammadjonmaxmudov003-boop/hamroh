@@ -26,8 +26,8 @@ async def run():
     R["phd_lvl"]=await pg.evaluate("JSON.parse(localStorage.getItem(KEYN)).prof.edu".replace("KEYN",KEYJ))
     await pg.evaluate("location.hash='#home'");await pg.wait_for_timeout(150)
     R["phd_steps"]=await pg.evaluate("[...document.querySelectorAll('.stg.open .st label>span:not(.dot2)')].map(s=>s.childNodes[0].textContent).slice(0,7)")
-    await pg.click(".tabs [data-v=docs]");await pg.wait_for_timeout(100)
-    R["phd_docs"]=await pg.evaluate("[...document.querySelectorAll('#docList .nm')].map(x=>x.textContent)")
+    await pg.evaluate("show('docs')");await pg.wait_for_timeout(100)
+    R["phd_docs"]=await pg.evaluate("[...document.querySelectorAll('#appDocsBox .nm, #appList .dln .mi, #appList .task .tt')].map(x=>x.textContent)")
     if SHOT: await pg.screenshot(path="/tmp/s/p_phd_docs.png",full_page=True)
     # 2) Pupil grade 9
     await onb(pg,"sch",("0","7"),gr="9")
@@ -36,8 +36,8 @@ async def run():
     R["pup_open"]=await pg.evaluate("(document.querySelector('.stg.open>button')||{}).textContent")
     R["pup_next"]=await pg.evaluate("document.querySelector('#nextCard h2').textContent")
     if SHOT: await pg.screenshot(path="/tmp/s/p_pupil_home.png",full_page=True)
-    await pg.click(".tabs [data-v=docs]");await pg.wait_for_timeout(100)
-    R["pup_docs"]=await pg.evaluate("[...document.querySelectorAll('#docList h2')].map(x=>x.textContent)")
+    await pg.evaluate("show('docs')");await pg.wait_for_timeout(100)
+    R["pup_docs"]=await pg.evaluate("[...document.querySelectorAll('#appDocsBox h2')].map(x=>x.textContent)")
     # major chooser
     await pg.evaluate("show('major')");await pg.wait_for_timeout(100)
     await pg.click("#mjForm [data-mk=know] [data-mv=n]")
@@ -62,8 +62,8 @@ async def run():
     R["ex_sheet"]=await pg.evaluate("!document.getElementById('gSheet').hidden")
     if SHOT: await pg.screenshot(path="/tmp/s/p_ex_sheet.png")
     await pg.evaluate("closeGrant()") if await pg.evaluate("typeof closeGrant")=="function" else None
-    await pg.click(".tabs [data-v=docs]");await pg.wait_for_timeout(100)
-    R["ex_docs"]=await pg.evaluate("[...document.querySelectorAll('#docList .nm')].map(x=>x.textContent)")
+    await pg.evaluate("show('docs')");await pg.wait_for_timeout(100)
+    R["ex_docs"]=await pg.evaluate("[...document.querySelectorAll('#appDocsBox .nm, #appList .dln .mi, #appList .task .tt')].map(x=>x.textContent)")
     # 4) uni sheet stats
     await pg.evaluate("show('unis')");await pg.wait_for_timeout(100)
     await pg.evaluate("openSheet(0)");await pg.wait_for_timeout(100)
