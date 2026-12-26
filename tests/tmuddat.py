@@ -32,7 +32,7 @@ async def run():
             ck("date field filled",await pg.input_value("#appList [data-dl='0']")=="2027-01-04")
             await wide("card");await pg.locator("#appList .ac").first.screenshot(path=f"/tmp/m_card_{w}.png")
             # own date is kept, clearing returns the official one
-            await pg.fill("#appList [data-dl='0']","2027-01-02");await pg.wait_for_timeout(250)
+            ck("date shown once",await pg.locator("#appList [data-dl='0']").is_hidden());await pg.click("#appList [data-own='0']");await pg.fill("#appList [data-dl='0']","2027-01-02");await pg.wait_for_timeout(250)
             ck("own date shown with official",await box.count()==2 and "02.01.2027" in await box.first.inner_text())
             await pg.reload();await pg.wait_for_timeout(350);s=await S();ck("own date survives reload",s["apps"][0]["dl"]=="2027-01-02")
             await pg.evaluate("show('apps')");await pg.wait_for_timeout(250);await pg.click("[data-aopen='0']")

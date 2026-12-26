@@ -92,7 +92,7 @@ async def run():
     await go("home");ck("yoʻl roʻyxat davlatida",(await st())["user"]["cc"]==21);t=await tx("#nextCard");ck("dastur","Dasturni tanlang" in t,t)
     await pg.click("#nextCard [data-go]");await pg.fill("#appList [data-prog]","AI, MSc");await pg.dispatch_event("#appList [data-prog]","change")
     await go("home");t=await tx("#nextCard");ck("muddat",("muddatini kiriting" in t) or ("Arizalaringizni topshiring" in t and bool((await st())["apps"][0].get("dla"))),t)
-    await pg.click("#nextCard [data-go]");await pg.fill("#appList input[type=date]","2027-03-01");await go("home");t=await tx("#nextCard");ck("topshirish","Arizalaringizni topshiring" in t,t)
+    await pg.click("#nextCard [data-go]");(await pg.click("#appList [data-own]") if await pg.locator("#appList [data-own]").count() else None);await pg.fill("#appList input[type=date]","2027-03-01");await go("home");t=await tx("#nextCard");ck("topshirish","Arizalaringizni topshiring" in t,t)
     await pg.evaluate("document.querySelector('[data-ccsw=\\'7\\']')&&document.querySelector('[data-ccsw=\\'7\\']').click()");await pg.locator("[data-stg]").first.click();t=await tx("#stages");ck("Studienkolleg yoʻq","Studienkolleg" not in t and "baholanishini" in t,t[:200])
     await go("comm");await pg.click("[data-seg=ppl]");t=await tx("#v-comm");ck("namuna mentor","★" not in t,t[:200])
     await go("home");i=await pg.evaluate("[...document.querySelectorAll('.stg.lock button[data-stg]')].map(x=>x.dataset.stg)[0]");await pg.click(f"[data-stg='{i}']")
