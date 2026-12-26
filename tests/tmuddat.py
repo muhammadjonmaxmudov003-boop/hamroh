@@ -60,6 +60,8 @@ async def run():
             ck("docs tab hidden",not await pg.locator(".tabs [data-v=docs]").is_visible())
             rows=pg.locator("#appList .dln:has(.dwhy)");n=await rows.count();ck(f"doc rows with ! {n}",n>=8)
             ck("country documents",await pg.locator("#appList .dwhy[data-why=CIMEA]").count()==1 and await pg.locator("#appList .dwhy[data-why=Apostil]").count()==1)
+            ck("if-asked group folded",await pg.locator("#appList details.dopt").count()==1 and await pg.locator("#appList details.dopt[open]").count()==0)
+            await pg.click("#appList details.dopt>summary")
             seen=0
             for k in ["Pasport","Diplom","Baholar","TilSertifikat","Apostil","Tarjima","CIMEA","Foto"]:
                 await pg.click(f"#appList .dwhy[data-why={k}]");await pg.wait_for_timeout(150)
@@ -96,8 +98,8 @@ async def run():
             ck("letter done without file",await pg.locator("#appList .task[data-k=rec].done").count()==1)
             for st,want in ((1,"mail check grant talk money backup"),(2,"check grant talk money backup"),(3,"read prep send"),(4,"cond meet proof dep home"),(5,"confirm dep letter home visa insur"),(6,"why other improve")):
                 await pg.select_option("#appList [data-st='3']",str(st));await pg.wait_for_timeout(250)
-                ck(f"st{st} list "+str(await keys()),await keys()==want.split())
-                ck(f"st{st} documents folded",await pg.locator("#appList details.dbox").count()==1 and await pg.locator("#appList details.dbox[open]").count()==0)
+                ck(f"st{st} list "+str(await keys()),await keys()==want.split()+["docs"])
+                ck(f"st{st} documents folded",await pg.locator("#appList .task.docs").count()==1 and await pg.locator("#appList .dpanel").count()==0)
                 for k in want.split():
                     await guide(k);await pg.keyboard.press("Escape")
                 await wide(f"tasks st{st}")

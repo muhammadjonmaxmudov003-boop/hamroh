@@ -403,6 +403,12 @@ a.menu{color:inherit;text-decoration:none}#v-legal a{color:var(--link)}.choice.c
 #v-onb .choice,#v-onb input,#v-onb .btn{scroll-margin-bottom:96px}
 @media(min-width:1024px){.chipbar{flex-wrap:wrap;overflow:visible}}
 .stick{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);margin-top:8px;z-index:2}
+/* kirish ekrani: tugma atrofida qora toʻrtburchak yoʻq, tugmalar fondan aniq ajraladi */
+#v-onb .stick{background:none}#v-onb .stick.flat{position:static}
+#v-onb .stick .btn{width:100%;background:linear-gradient(180deg,#F8C862,#E7A534);color:#14222B;border:1px solid #FFE0A0;box-shadow:0 2px 0 #9A6A14,0 10px 24px rgba(0,0,0,.34);font-weight:700}
+#v-onb .lang button:not(.on),#v-onb .backl{border:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent);box-shadow:0 4px 12px rgba(0,0,0,.22)}
+#v-onb .lang button.on{border:1.5px solid #fff;box-shadow:0 0 0 2px var(--tq),0 4px 12px rgba(0,0,0,.25)}
+#v-onb .plink{display:flex;align-items:center;justify-content:center;width:max-content;margin:14px auto 8px;padding:0 20px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .asum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.asum b{font-size:18px}
 .chipbar{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}.chipbar::-webkit-scrollbar{display:none}
 .chipbar button,.chipbar select{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap}
@@ -492,6 +498,7 @@ a.menu{color:inherit;text-decoration:none}#v-legal a{color:var(--link)}.choice.c
 @media(max-width:359px){.tact{grid-column:2/-1}}
 .areq>h4::before{content:"";display:block;width:56px;height:3px;border-radius:2px;margin:0 0 8px;background:repeating-linear-gradient(90deg,var(--pri) 0 10px,var(--tq) 10px 16px,var(--gold) 16px 19px,var(--red) 19px 22px,var(--tq) 22px 28px)}
 .areq h4 .cnt{float:right}
+.dpanel{grid-column:1/-1;margin:4px 0 2px 12px;padding-left:12px;border-left:3px solid var(--tq)}.dsec{margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.dsec.ok{color:#2E9E6B}summary.dsec{cursor:pointer;min-height:44px;display:list-item;line-height:44px;margin:4px 0 0}
 .ach{position:relative}.ach::after{content:"";position:absolute;left:6px;top:58px;width:24px;height:24px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C49A50' stroke-width='1.4'%3E%3Cpath d='M5 5h14v14H5z'/%3E%3Cpath d='M12 2.1L21.9 12 12 21.9 2.1 12z'/%3E%3Ccircle cx='12' cy='12' r='2.6'/%3E%3C/svg%3E") center/contain no-repeat}
 .two label[hidden]{display:none}.owndl{display:inline-block;background:none;border:0;padding:0 2px;min-height:44px;font:inherit;font-size:13.5px;font-weight:600;color:var(--link);text-decoration:underline;cursor:pointer}
 .tmsg{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;background:var(--pri2);border-radius:12px;padding:12px;margin:0 0 8px}
@@ -1931,7 +1938,7 @@ function onb(){
    <label class="f"><span>Familiyangiz <i>(ixtiyoriy — hujjatlarni nomlash uchun)</i></span><input id="oSur" autocomplete="family-name" placeholder="Masalan: Maxmudov" value="${esc(O.sur)}" enterkeyhint="done"></label>
    <label class="f"><span>Qaysi davlatdansiz?</span><select id="oFrom">${ART.map(c=>`<option value="${c}"${c===O.from?" selected":""}>${esc(CTRY[c][0])}</option>`).join("")}</select></label>
    <p class="mut sm" id="fromNote"${O.from===57?" hidden":""} style="margin:-4px 0 12px">Viza va hujjat qoidalari hozircha Oʻzbekiston fuqarolari uchun yozilgan.</p>
-   <div class="stick"><div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="name">Boshlash</button></div>
+   <div class="stick flat"><div class="err" id="oErr" role="alert"></div><button class="btn" data-ob="name">Boshlash</button></div>
    <div class="trust"><span class="pill p-gold">Rasmiy manbalar asosida</span><span class="pill p-pri">Bepul</span><span class="pill p-pri">Agentliksiz</span></div>
    <button class="plink" data-ob="partner">Hamkorlik uchun →</button><p class="mut sm" style="text-align:center;margin:4px 0 0">«Boshlash»ni bosib, <button class="linkb" data-go2="legal">maxfiylik siyosati va shartlar</button>ga rozilik bildirasiz.</p></div>`;
   else{
@@ -2881,16 +2888,30 @@ function taskDone(a,k){if(k==="portal"||k==="fee"||k==="sent")return reqOk(a,k);
   if(k==="docs")return appDocs(a).filter(x=>!x[2]&&!TASKDOC.includes(x[0])).every(x=>dState(x[0])==="ok");
   const u=window.HMASLAHAT.T[k].up;return !!((a.ck&&a.ck["t_"+k])||(u&&dState(taskUp(a,k))==="ok"))}
 const tsv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const TIC={ok:tsv("M5 12.5l4.5 4.5L19 7.5"),up:tsv("M12 16V5M7 10l5-5 5 5M5 19h14"),eye:tsv("M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z")};
+const TIC={ok:tsv("M5 12.5l4.5 4.5L19 7.5"),up:tsv("M12 16V5M7 10l5-5 5 5M5 19h14"),open:tsv("M6 9l6 6 6-6"),shut:tsv("M6 15l6-6 6 6"),eye:tsv("M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z")};
 const tUp=(k,n)=>{if(n)DOCN[k]=n;const s=dState(k),x=s==="ok"?["data-dv","Koʻrish",TIC.eye]:s==="wait"?["data-dv","Tasdiqlash",TIC.eye]:["data-up","Yuklash",TIC.up];return `<button type="button" class="tbtn${s==="wait"?" go":""}" ${x[0]}="${k}">${x[2]}<span>${x[1]}</span></button>`};
-function taskBox(a,i){const l=taskKeys(a);if(!l.length)return "";let n=0,now=false;
-  return `<h4 translate="no">${TL("Hozir qilinadigan ishlar","Что делать сейчас","What to do now")} <span class="cnt">${l.filter(x=>taskDone(a,x.k)).length}/${l.length}</span></h4><ol class="tasks">${l.map(x=>{const M=window.HMASLAHAT.T[x.k],o=taskDone(a,x.k),next=!o&&!x.opt&&!now;if(next)now=true;n++;
-    const name=HL(M.t)+(x.k==="mot"?": "+shortU(a.uni):""),ck=x.k==="docs"?"":x.k==="portal"||x.k==="fee"||x.k==="sent"?`${i}|${x.k}`:M.up&&dState(taskUp(a,x.k))==="ok"?"":`${i}|t_${x.k}`;
+function taskBox(a,i){const l=taskKeys(a);if(!l.length)return `<h4>Hujjatlar</h4>${docPanel(a)}`;if(!l.some(x=>x.k==="docs"))l.push({k:"docs",extra:1});let n=0,now=false;
+  return `<h4 translate="no">${TL("Hozir qilinadigan ishlar","Что делать сейчас","What to do now")} <span class="cnt">${l.filter(x=>taskDone(a,x.k)).length}/${l.length}</span></h4><ol class="tasks">${l.map(x=>{const M=window.HMASLAHAT.T[x.k],o=taskDone(a,x.k),next=!o&&!x.opt&&!x.extra&&!now;if(next)now=true;n++;if(x.k==="docs")return docRow(a,i,x,n,o,next);
+    const name=HL(M.t)+(x.k==="mot"?": "+shortU(a.uni):""),ck=x.k==="portal"||x.k==="fee"||x.k==="sent"?`${i}|${x.k}`:M.up&&dState(taskUp(a,x.k))==="ok"?"":`${i}|t_${x.k}`;
     return `<li class="task${o?" done":""}${next?" now":""}" data-k="${x.k}"><span class="tn">${o?"✓":n}</span><button type="button" class="tt" data-task="${i}|${x.k}" translate="no">${esc(name)}${x.opt?` <small class="mut">${TL("soʻralsa","если просят","if asked")}</small>`:""}<i>›</i></button>
      ${M.up||ck?`<div class="tact">${M.up?tUp(taskUp(a,x.k),HL(M.t)):""}${ck?`<button type="button" class="tbtn chk${o?" on":""}" data-ckb="${ck}">${TIC.ok}<span>${o?"Qaytarish":"Bajarildi"}</span></button>`:""}</div>`:""}</li>`}).join("")}</ol>`}
-function docBox(a){const l=appDocs(a).filter(x=>!TASKDOC.includes(x[0]));
-  const rows=`<p class="mut sm" style="margin:0 0 4px">Bir marta yuklaysiz, hamma arizada ishlatiladi.</p>${l.map(x=>dLine(x[0],x[1],x[2])).join("")}`;
-  return a.st===0?`<h4>Hujjatlar</h4>${rows}`:`<details class="more dbox"><summary>Hujjatlar</summary>${rows}</details>`}
+const docList=a=>appDocs(a).filter(x=>!TASKDOC.includes(x[0]));
+const docMiss=a=>docList(a).some(x=>!x[2]&&dState(x[0])!=="ok");
+/* ochiq/yopiq holati: foydalanuvchi tanlovi saqlanadi, holat (status) oʻzgarsa qaytadan hisoblanadi */
+const docTog=new WeakMap();
+function docOpen(a){let t=docTog.get(a);if(!t||t[0]!==a.st){t=[a.st,a.st===0&&docMiss(a)];docTog.set(a,t)}return t[1]}
+function docPanel(a){const l=docList(a),ok=l.filter(x=>dState(x[0])==="ok"),rest=l.filter(x=>dState(x[0])!=="ok"),req=rest.filter(x=>!x[2]),opt=rest.filter(x=>x[2]);
+  const rows=q=>q.map(x=>dLine(x[0],x[1],x[2]===1?1:0)).join(""),cap=(t,n)=>`<span translate="no" data-noi18n>${t} · ${n}</span>`,was=document.querySelector("#appList details.dopt");
+  const oo=(was&&was.open)||opt.some(x=>dState(x[0])!=="none");
+  return `<p class="mut sm" style="margin:0 0 6px">Bir marta yuklaysiz, hamma arizada ishlatiladi.</p>
+  ${req.length?`<div class="dsec">${cap(TL("Majburiy","Обязательные","Required"),req.length)}</div>${rows(req)}`:""}
+  ${opt.length?`<details class="dopt"${oo?" open":""}><summary class="dsec">${cap(TL("Soʻralsa","Если попросят","If asked"),opt.length)}</summary>${rows(opt)}</details>`:""}
+  ${ok.length?`<div class="dsec ok">${cap(TL("Yuklangan","Загружено","Uploaded"),ok.length)}</div>${rows(ok)}`:""}`}
+function docRow(a,i,x,n,o,now){const r=docList(a).filter(d=>!d[2]),k=r.filter(d=>dState(d[0])==="ok").length,op=docOpen(a),
+  name=x.extra?TL("Hujjatlar","Документы","Documents"):HL(window.HMASLAHAT.T.docs.t);
+  return `<li class="task docs${o?" done":""}${now?" now":""}" data-k="docs"><span class="tn">${o?"✓":n}</span><button type="button" class="tt" ${x.extra?`data-dtog="${i}"`:`data-task="${i}|docs"`} translate="no">${esc(name)} <small class="mut">${k}/${r.length}</small>${x.extra?"":"<i>›</i>"}</button>
+   <div class="tact"><button type="button" class="tbtn" data-dtog="${i}" aria-expanded="${op}">${op?TIC.shut:TIC.open}<span translate="no" data-noi18n>${op?TL("Yopish","Скрыть","Close"):TL("Ochish","Открыть","Open")}</span></button></div>
+   ${op?`<div class="dpanel">${docPanel(a)}</div>`:""}</li>`}
 function taskOpen(i,k){const a=S.apps[i];if(!a)return;const M=window.HMASLAHAT,x=M.T[k],u=a.uid!=null?UNI[a.uid]:null,f=FLD.find(f=>f[0]===S.prof.mj),grp=(f&&M.g[f[0]])||"any",L=lvl()||"B",q=u?rqOf(u,L):null;
   const field=f?HTX(f[1]):TL("tanlangan yoʻnalish","выбранное направление","my chosen field"),h=t=>`<h4>${t}</h4>`;
   const date=a.dl?dmy(a.dl):TL("___","___","___"),how=x.how.map((s,n)=>((M.lv.how[k]||{})[L]||{})[n]||s),extra=((M.lv.how[k]||{})[L]||{}),more=Object.keys(extra).filter(n=>+n>=x.how.length).map(n=>extra[n]),focus=(M.lv.focus[L]||[]).concat(M.focus[grp]),msg=x.msg?HL(x.msg==="sup"?M.msgSup:M.msg).replace("{level}",HL(M.lv.word[L])).replace("{title}",L==="B"?"Teacher":"Professor").replace("{uni}",a.uni).replace("{field}",field).replace("{date}",date).replace("{name}",((S.user&&[S.user.name,S.user.surname].filter(Boolean).join(" "))||"___")):"";
@@ -2934,7 +2955,6 @@ function rApps(){
    ${a.uid!=null?`<button type="button" class="btn sm ghost" data-asheet="${a.uid}" style="margin:8px 0 0">Shartlar va imkoniyatni oshirish ›</button>`:""}
    ${stageBox(a,i)}
    ${taskBox(a,i)}
-   ${docBox(a)}
    ${a.st===6?"":`<div class="two" style="margin-top:12px"><label>Ariza toʻlovi, €<input type="number" min="0" inputmode="decimal" data-fee="${i}" value="${esc(a.fee||"")}" placeholder="0"></label><label>Portal havolasi<input type="url" data-portal="${i}" value="${esc(a.portal||"")}" placeholder="https://"></label></div>`}
    ${a.portal&&/^https?:\/\//.test(a.portal)?`<a class="srcl" href="${esc(a.portal)}" target="_blank" rel="noopener">Portalni ochish ↗</a>`:""}
    ${costBox(a,i)}
@@ -2948,6 +2968,7 @@ $("v-apps").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.asheet!=null){openSheet(+d.asheet)}
   else if(d.ckb!=null){const q=d.ckb.split("|"),a=S.apps[+q[0]],on=reqOk(a,q[1]),y=scrollY;if(q[1]==="sent"){if(!on){a.st=1;a.sd=new Date().toISOString().slice(0,10);toast("Belgilandi. Universitetdan tasdiq emaili kelganini ham tekshiring.")}else if(a.st===1)a.st=0;else toast("Holat allaqachon oʻzgargan. Uni «Holat» roʻyxatidan tanlang.")}else{a.ck=a.ck||{};if(on){delete a.ck[q[1]];if(q[1]==="portal")a.portal=""}else a.ck[q[1]]=1}save();rApps();scrollTo(0,y)}
+  else if(d.dtog!=null){const a=S.apps[+d.dtog];docTog.set(a,[a.st,!docOpen(a)]);const y=scrollY;rApps();scrollTo(0,y)}
   else if(d.own!=null){dlEd=S.apps[+d.own];const y=scrollY;rApps();scrollTo(0,y);const x=document.querySelector(`#appList [data-dl="${d.own}"]`);if(x)x.focus()}
   else if(d.req!=null){const a=S.apps[+d.req];a.req=!a.req;rApps()}
   else if(d.del!=null){const i=+d.del;appOpen=null;S.apps.splice(i,1);if(S.chosen===i)S.chosen=null;else if(S.chosen!==null&&S.chosen>i)S.chosen--;save();rApps()}
@@ -3474,13 +3495,41 @@ const AT=UL==="ru"?{h:"Известные выпускники",n:x=>`Учили
  :{h:"Mashhur bitiruvchilar",n:x=>`Shu yerda oʻqigan va Vikipediyada maqolasi borlar: ${x} kishi`,s:"Manba: Wikidata (ochiq ensiklopediya maʼlumoti). Oʻqib, bitirmaganlar ham kirishi mumkin."};
 const ALC={};
 async function sparql(q){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q),{signal:c.signal,headers:{Accept:"application/sparql-results+json"}});if(!r.ok)throw 0;return (await r.json()).results.bindings}finally{clearTimeout(t)}}
+/* oʻzbekcha izoh: Wikidata oʻzbekcha taʼrif bermaydi, shuning uchun lavozim, mukofot va kasbdan tuziladi */
+const UZC=Object.fromEntries("United States:AQSh|United Kingdom:Buyuk Britaniya|China:Xitoy|People's Republic of China:Xitoy|Republic of China:Xitoy Respublikasi|Taiwan:Tayvan|Japan:Yaponiya|South Korea:Janubiy Koreya|North Korea:Shimoliy Koreya|India:Hindiston|Pakistan:Pokiston|Bangladesh:Bangladesh|Germany:Germaniya|France:Fransiya|Italy:Italiya|Spain:Ispaniya|Portugal:Portugaliya|Netherlands:Niderlandiya|Belgium:Belgiya|Switzerland:Shveytsariya|Austria:Avstriya|Poland:Polsha|Czech Republic:Chexiya|Hungary:Vengriya|Romania:Ruminiya|Bulgaria:Bolgariya|Greece:Gretsiya|Turkey:Turkiya|Russia:Rossiya|Ukraine:Ukraina|Belarus:Belarus|Kazakhstan:Qozogʻiston|Uzbekistan:Oʻzbekiston|Kyrgyzstan:Qirgʻiziston|Tajikistan:Tojikiston|Turkmenistan:Turkmaniston|Azerbaijan:Ozarbayjon|Georgia:Gruziya|Armenia:Armaniston|Iran:Eron|Iraq:Iroq|Israel:Isroil|Lebanon:Livan|Jordan:Iordaniya|Syria:Suriya|Saudi Arabia:Saudiya Arabistoni|United Arab Emirates:BAA|Qatar:Qatar|Egypt:Misr|Tunisia:Tunis|Algeria:Jazoir|Morocco:Marokash|Sudan:Sudan|Ethiopia:Efiopiya|Kenya:Keniya|Nigeria:Nigeriya|Ghana:Gana|South Africa:Janubiy Afrika|Tanzania:Tanzaniya|Uganda:Uganda|Canada:Kanada|Mexico:Meksika|Brazil:Braziliya|Argentina:Argentina|Chile:Chili|Peru:Peru|Colombia:Kolumbiya|Venezuela:Venesuela|Cuba:Kuba|Australia:Avstraliya|New Zealand:Yangi Zelandiya|Indonesia:Indoneziya|Malaysia:Malayziya|Singapore:Singapur|Thailand:Tailand|Vietnam:Vyetnam|Philippines:Filippin|Myanmar:Myanma|Sri Lanka:Shri-Lanka|Nepal:Nepal|Mongolia:Moʻgʻuliston|Afghanistan:Afgʻoniston|Sweden:Shvetsiya|Norway:Norvegiya|Denmark:Daniya|Finland:Finlyandiya|Iceland:Islandiya|Ireland:Irlandiya|Serbia:Serbiya|Croatia:Xorvatiya|Slovenia:Sloveniya|Slovakia:Slovakiya|Lithuania:Litva|Latvia:Latviya|Estonia:Estoniya".split("|").map(x=>x.split(":")));
+/* tartib muhim: aniqroq ibora oldin turadi */
+const UZJ=("chess grandmaster:shaxmat grossmeysteri|chess player:shaxmatchi|theoretical physicist:nazariy fizik|astrophysicist:astrofizik|nuclear physicist:yadro fizigi|physicist:fizik|biochemist:biokimyogar|pharmacologist:farmakolog|malariologist:bezgak tadqiqotchisi|chemist:kimyogar|mathematician:matematik|computer scientist:informatika olimi|astronomer:astronom|astronaut:kosmonavt|geneticist:genetik|neuroscientist:neyrobiolog|biologist:biolog|physician:shifokor|surgeon:jarroh|psychologist:psixolog|psychiatrist:psixiatr|economist:iqtisodchi|sociologist:sotsiolog|anthropologist:antropolog|political scientist:siyosatshunos|historian:tarixchi|philosopher:faylasuf|linguist:tilshunos|theologian:ilohiyotchi|geologist:geolog|geographer:geograf|architect:meʼmor|civil engineer:qurilish muhandisi|electrical engineer:elektr muhandisi|engineer:muhandis|inventor:ixtirochi|programmer:dasturchi|entrepreneur:tadbirkor|businessperson:tadbirkor|businessman:tadbirkor|businesswoman:tadbirkor|banker:bankir|chief executive officer:kompaniya rahbari|investor:investor|diplomat:diplomat|politician:siyosatchi|statesman:davlat arbobi|lawyer:huquqshunos|jurist:huquqshunos|judge:sudya|revolutionary:inqilobchi|military officer:harbiy|journalist:jurnalist|television presenter:teleboshlovchi|novelist:yozuvchi|poet:shoir|playwright:dramaturg|screenwriter:ssenariynavis|translator:tarjimon|film director:kinorejissor|film producer:prodyuser|film actor:aktyor|actress:aktrisa|actor:aktyor|singer:qoʻshiqchi|composer:bastakor|conductor:dirijor|pianist:pianinochi|musician:musiqachi|rapper:reper|comedian:komik|painter:rassom|sculptor:haykaltarosh|photographer:fotograf|fashion designer:moda dizayneri|designer:dizayner|model:model|association football player:futbolchi|basketball player:basketbolchi|tennis player:tennischi|swimmer:suzuvchi|athletics competitor:yengil atletikachi|athlete:sportchi|writer:yozuvchi|author:muallif|research scientist:olim|scientist:olim|professor:professor|university teacher:universitet oʻqituvchisi|activist:jamoat faoli").split("|").map(x=>x.split(":"));
+const UZA=[[/Nobel Peace Prize/i,"Nobel tinchlik mukofoti"],[/Nobel Prize in Physics/i,"fizika boʻyicha Nobel mukofoti"],[/Nobel Prize in Chemistry/i,"kimyo boʻyicha Nobel mukofoti"],[/Nobel Prize in Physiology/i,"tibbiyot boʻyicha Nobel mukofoti"],[/Nobel Prize in Literature/i,"adabiyot boʻyicha Nobel mukofoti"],[/Nobel (Memorial )?Prize in Econom/i,"iqtisodiyot boʻyicha Nobel mukofoti"],[/^Fields Medal/i,"Fields medali"],[/Turing Award/i,"Turing mukofoti"],[/^Abel Prize/i,"Abel mukofoti"],[/^Pritzker/i,"Pritzker mukofoti"],[/^Pulitzer/i,"Pulitzer mukofoti"],[/^Academy Award for/i,"Oskar mukofoti"],[/^Grammy/i,"Grammy mukofoti"]];
+function uzPost(t){if(/^Secretary-General of the United Nations/i.test(t))return "BMT Bosh kotibi";
+  let m=t.match(/^(President|Vice President|Prime Minister|Premier|Chancellor) of (?:the )?([^,(]+?)(?: \(.*)?$/i);if(!m||!UZC[m[2]])return "";const r=m[1].toLowerCase();
+  return UZC[m[2]]+" "+(r==="president"?"prezidenti":r==="vice president"?"vitse-prezidenti":r==="chancellor"?"kansleri":"bosh vaziri")}
+function uzWhy(en,jobs,aw,pos){const out=[],low=" "+(en||"").toLowerCase()+" ";
+  const post=[...new Set(pos.map(uzPost).filter(Boolean))].sort((a,b)=>(/(^| )prezidenti/.test(b)-/(^| )prezidenti/.test(a)))[0];
+  const dm=(en||"").match(/\b(President|Prime Minister|Premier|Chancellor) of (?:the )?([A-Z][A-Za-z' ]+?)(?= \(| from |,|$| and )/);
+  const main=post||(dm?uzPost(dm[1]+" of "+dm[2]):"");if(main)out.push(main);
+  const pr=[...new Set(aw.map(a=>(UZA.find(x=>x[0].test(a))||[])[1]).filter(Boolean))].slice(0,2);if(pr.length)out.push(pr.join(", ")+" sohibi");
+  /* avval taʼrifda tilga olingan kasblar, keyin Wikidata roʻyxatidagilar */
+  const hit=[];let rest=low;for(const [e,u] of UZJ){const k=rest.search(new RegExp("\\b"+e+"s?\\b"));if(k>=0){hit.push([k,u]);rest=rest.slice(0,k)+"_".repeat(e.length)+rest.slice(k+e.length)}}
+  hit.sort((a,b)=>a[0]-b[0]);const have=new Set(jobs.map(x=>x.toLowerCase())),more=UZJ.filter(x=>have.has(x[0])).map(x=>x[1]);
+  let j=[...new Set(hit.map(x=>x[1]).concat(hit.length>1?[]:more))].filter(u=>!(main&&u==="siyosatchi"&&out.length>1));
+  if(j.includes("shaxmat grossmeysteri"))j=j.filter(u=>u!=="shaxmatchi");
+  if(j.some(u=>u!=="fizik"&&u.endsWith(" fizik")))j=j.filter(u=>u!=="fizik");
+  if(j.length>1)j=j.filter(u=>u!=="universitet oʻqituvchisi"&&u!=="muallif"&&u!=="professor");
+  if(j.length)out.push(j.slice(0,2).join(", "));
+  const t=out.join(" · ");return t?t[0].toUpperCase()+t.slice(1):""}
+async function alWhy(top){const ids=top.filter(x=>/^Q\d+$/.test(x.id)).map(x=>"wd:"+x.id).join(" ");if(!ids)return;
+  const r=await sparql(`SELECT ?p ?t ?vLabel WHERE { VALUES ?p { ${ids} } { ?p wdt:P106 ?v. BIND("o" AS ?t) } UNION { ?p wdt:P166 ?v. BIND("a" AS ?t) } UNION { ?p p:P39/ps:P39 ?v. BIND("p" AS ?t) } ?v rdfs:label ?vLabel FILTER(LANG(?vLabel)="en") }`);
+  for(const x of top){const q=t=>r.filter(y=>y.p.value.endsWith("/"+x.id)&&y.t.value===t).map(y=>y.vLabel.value);x.d=uzWhy(x.en,q("o"),q("a"),q("p"))}}
 async function alLoad(name){const n=name.replace(/\s*\([^)]*\)/g,"").replace(/^Alma Mater Studiorum - /,"");
   const s=await wpj("list=search&srlimit=1&srsearch="+encodeURIComponent(n)),title=s.query&&s.query.search&&s.query.search[0]&&s.query.search[0].title;if(!title)return null;
   const d=await wpj("prop=pageprops&ppprop=wikibase_item&titles="+encodeURIComponent(title)),pg=d.query&&d.query.pages&&d.query.pages[0],id=pg&&pg.pageprops&&pg.pageprops.wikibase_item;if(!/^Q\d+$/.test(id||""))return null;
   const w=`?p wdt:P69 wd:${id}; wikibase:sitelinks ?k.`;
   const [cnt,top]=await Promise.all([sparql(`SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ${w} FILTER(?k>0) }`),
     sparql(`SELECT ?p ?pLabel ?pDescription ?k WHERE { ${w} FILTER(?k>=20) SERVICE wikibase:label { bd:serviceParam wikibase:language "${UL==="ru"?"ru,en":"en"},mul". } } ORDER BY DESC(?k) LIMIT 8`)]);
-  return {n:+((cnt[0]&&cnt[0].n&&cnt[0].n.value)||0),top:top.filter(x=>x.pLabel&&!/^Q\d+$/.test(x.pLabel.value)).map(x=>({name:x.pLabel.value,d:x.pDescription&&x.pDescription["xml:lang"]===UL?x.pDescription.value:""}))}}
+  const list=top.filter(x=>x.pLabel&&!/^Q\d+$/.test(x.pLabel.value)).map(x=>{const t=x.pDescription&&x.pDescription.value||"",lg=x.pDescription&&x.pDescription["xml:lang"];return {id:String(x.p&&x.p.value||"").split("/").pop(),name:x.pLabel.value,en:lg==="en"?t:"",d:lg===UL?t:""}});
+  /* qoʻshimcha soʻrov muvaffaqiyatsiz boʻlsa, taʼrifdan olinganicha qoladi */
+  if(UL==="uz"){list.forEach(x=>x.d=uzWhy(x.en,[],[],[]));try{await alWhy(list)}catch(e){}}
+  return {n:+((cnt[0]&&cnt[0].n&&cnt[0].n.value)||0),top:list}}
 async function uAlumni(i){const u=UNI[i],box=$("uAl");if(!box||!window.fetch||navigator.onLine===false)return;
   let a;try{a=await(ALC[u.n]||(ALC[u.n]=alLoad(u.n)))}catch(e){delete ALC[u.n];return}
   if(sheetUid!==i||!box.isConnected||!a||!a.n||!box.hidden)return;
@@ -4088,7 +4137,7 @@ function show(v,pop){
   if(!S.user&&v!=="partner"&&v!=="legal"&&v!=="trip")v="onb";else if(S.user&&v==="onb")v="home";
   if(v==="apps"&&S.user&&S.user.mode==="study")v="home";
   /* hujjatlar endi arizalar ichida: eski havolalar shu yerga olib boradi */
-  const toDocs=v==="docs"&&S.user&&S.user.mode!=="study";if(toDocs){v="apps";if(appOpen===null&&S.apps.length)appOpen=S.chosen!==null?S.chosen:0}
+  const toDocs=v==="docs"&&S.user&&S.user.mode!=="study";if(toDocs){v="apps";if(appOpen===null&&S.apps.length)appOpen=S.chosen!==null?S.chosen:0;const a=S.apps[appOpen];if(a)docTog.set(a,[a.st,true])}
   {const cur=document.querySelector(".view.on");if(v==="unis"&&cur&&cur.id!=="v-unis"&&cur.id!=="v-onb"&&cur.id!=="v-match")unisFrom=cur.id.slice(2)}
   if(curView()==="mail"&&v!=="mail"){M.res=null;M.undo=null;$("mTx").value=""}
   if(S.user)STAGES=guideStages(S.user.cc);if(v==="trip")HKONF.enter();
@@ -4104,8 +4153,7 @@ function show(v,pop){
   const h=v==="partner"?"hamkorlik":v;if(v!=="onb"&&location.hash!=="#"+h)try{history.replaceState(history.state,"","#"+h)}catch(e){}
   ({onb,home:rHome,apps:rApps,ai:rAi,docs:rDocs,comm:rComm,prof:rProf,match:rMatch,partner:rPartner,unis:rUnis,grants:rGrants,trip:rTrip,legal:()=>{},mail:rMail,ex:rEx,major:rMajor}[v])();
   window.scrollTo(0,0);
-  if(toDocs){const d=document.querySelector("#appList details.dbox");if(d)d.open=true}
-  if(toDocs){const t=$("appDocsBox").firstElementChild||document.querySelector("#appList .areq");if(t)t.scrollIntoView({block:"start"})}
+  if(toDocs){const t=document.querySelector("#appList .dpanel")||document.querySelector("#appList .areq");if(t)t.scrollIntoView({block:"start"})}
 }
 const SHARE=(()=>{try{const q=new URLSearchParams(location.search);const t=[q.get("st"),q.get("sx"),q.get("su")].filter(Boolean).join("\n").trim();if(t){history.replaceState(history.state,"",location.pathname+"#mail");return t}}catch(e){}return null})();
 const closeSheets=()=>{["uSheet","gSheet","stSheet","infoSheet","dSheet"].forEach(id=>{$(id).hidden=true});document.body.style.overflow=""};
