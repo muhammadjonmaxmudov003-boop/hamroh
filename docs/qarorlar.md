@@ -14,3 +14,4 @@ Egasi tasdiqlagan qarorlar. Oʻzgartirishdan oldin egadan soʻraladi.
 | 2026-12-25 | Tanlangan davlatlar tugmalari telefonda bir qatorda turadi va yon tomonga suriladi. |
 | 2026-12-25 | Universitet joylashuvi xaritada ochiladi; foydalanuvchi xarita ilovasini bir marta tanlaydi. |
 | 2026-12-25 | Raqobat sonlari faqat universitet yoki davlatning rasmiy hisobotidan olinadi; boʻlmasa "raqam yoʻq" deb yoziladi. |
+| 2026-12-29 | Faktlar uch darajada: viza, muddat, grant, talab va ariza/toʻlov havolasi faqat rasmiy saytdan; kontrakt va yotoqxona narxi rasmiydan tasdiqlanmasa "taxminiy" belgisi bilan qoʻyiladi; tavsif, bitiruvchilar va reytingga istalgan ishonarli manba. |

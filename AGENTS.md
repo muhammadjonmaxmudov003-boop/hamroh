@@ -17,7 +17,11 @@ Oʻzbekiston yoshlariga chet elda oʻqishga, Work and Travel va konferensiyaga b
 - Ixcham, tushunarli, qulay; milliy va chiroyli dizayn.
 - Uch til: oʻzbek, rus, ingliz. Har bir yangi matn uchala tilda yoziladi.
 - Foydalanuvchidan kam soʻraladi, koʻp yoʻl koʻrsatiladi. Kiritilgan maʼlumot qayta soʻralmaydi.
-- Faktlar (muddat, grant, viza, talab) faqat rasmiy saytdan tekshirib yoziladi, manbasi koʻrsatiladi. Ishonch boʻlmasa, yozilmaydi.
+- Faktlar uch darajada (29.12.2026, egasi qarori):
+  - **Qattiq** (viza talabi, topshirish muddati, grant sharti, qabul talabi, toʻlov qilinadigan yoki ariza havolasi): faqat rasmiy sayt, manbasi koʻrsatiladi. Ishonch boʻlmasa, yozilmaydi.
+  - **Oʻrtacha** (kontrakt, yotoqxona narxi): rasmiy saytdan tasdiqlanmasa ham qoʻyiladi, lekin “taxminiy, rasmiy sahifada tekshiring” yozuvi va rasmiy havola bilan.
+  - **Erkin** (tavsif, tanlash sabablari, bitiruvchilar, reyting, talabalar fikri): istalgan ishonarli manba (Wikipedia, X, yangilik); manba koʻrsatiladi, fikr “talabalar fikri” deb alohida belgilanadi, matn oʻz soʻzimiz bilan.
+- Toʻliq boʻlmagan maydon ilovani chiqarishga toʻsqinlik qilmaydi.
 
 ## Rollar
 | Kim | Vazifasi | Kodga tegadimi |
@@ -60,5 +64,5 @@ Diqqat: koʻp testlar natijani chop etadi, lekin oʻzi tekshirmaydi (`assert` yo
 - Natija `docs/research/YYYY-MM-DD-mavzu.md` fayliga yoziladi. Tadqiqot vaqtida boshqa fayllar oʻzgartirilmaydi.
 - Fayl qisqa boʻladi (1–2 bet): avval xulosa, keyin faktlar.
 - Har bir faktning yonida rasmiy sahifa havolasi va tekshirilgan sana turadi.
-- Rasmiy manba topilmasa, "tasdiqlanmagan" deb belgilanadi va ilovaga kiritilmaydi.
+- Rasmiy manba topilmasa, "tasdiqlanmagan" deb belgilanadi; ilovaga kiritish “Mahsulot qoidalari”dagi uch daraja boʻyicha.
 - Repozitoriy ommaviy boʻlishi mumkin: shaxsiy maʼlumot yozilmaydi.
