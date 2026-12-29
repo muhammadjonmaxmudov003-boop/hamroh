@@ -52,7 +52,7 @@ with sync_playwright() as p:
     pg.locator("[data-cf=open]").last.click();pg.click("[data-cf=del]");pg.click("[data-cf=delno]");pg.click("[data-cf=del]");pg.click("[data-cf=delyes]");assert len(conf())==1
     pg.click("[data-ttab=wt]");assert pg.locator(".cfc").count()==0 and pg.locator("[data-trip=wt0]").count()==1
     # oʻqish yoʻli bor foydalanuvchi: bosh sahifadagi tugma
-    pg.click("#tripStudy");pg.click("[data-mode=study]");pg.select_option("#oCty","7");pg.click("[data-sl=ba]");pg.click("[data-ob=study]")
+    pg.click("#tripStudy");pg.click("[data-mode=study]");pg.select_option("#oCty","7");pg.select_option("#oUni",index=1);pg.click("[data-sl=ba]");pg.click("[data-ob=study]")
     pg.click("#tripBtn [data-tt=conf]");assert pg.locator("#v-trip.on .choice").count()==3 and len(conf())==1
     # bosh sahifa: faqat yoʻliga qoʻshgani koʻrinadi, bosilsa shu konferensiya ochiladi
     pg.click("[data-go2=back] >> visible=true");assert pg.locator("#v-home.on").count()==1
