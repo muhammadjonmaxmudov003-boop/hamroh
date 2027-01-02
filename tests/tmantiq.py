@@ -6,13 +6,15 @@ with sync_playwright() as p:
     b=p.chromium.launch(); err=[]
     def new():
         g=b.new_page(viewport={'width':360,'height':780}); g.on('pageerror',lambda e:err.append(str(e))); g.goto(URL); g.wait_for_timeout(800)
-        g.fill('#oName','Ali'); tap(g,'[data-ob=name]'); tap(g,'[data-purp=study]'); return g
+        tap(g,'[data-ob=name]'); return g
     def tap(g,s): g.locator(s+':visible').first.click(); g.wait_for_timeout(350)
     def pick(g,t): g.locator('#v-onb button:visible').filter(has_text=t).first.click(); g.wait_for_timeout(350)
     def plan(g,lv):
         tap(g,'[data-mode=plan]'); pick(g,lv)
         if lv=='Maktab': g.locator('#v-onb button:visible').get_by_text('11',exact=True).click(); g.wait_for_timeout(350)
         else: pick(g,'Magistraturaga')
+        tap(g,'[data-ob=next]')
+        for _ in range(4): tap(g,'[data-ob=skip]')
         tap(g,'[data-cty="21"]'); tap(g,'[data-ob=cnext]'); tap(g,'[data-ob=no]')
     def wt(g):
         tap(g,'#matchDone'); g.locator('nav button:visible').filter(has_text='Yoʻlim').click(); g.wait_for_timeout(350); tap(g,'[data-tt=wt]')

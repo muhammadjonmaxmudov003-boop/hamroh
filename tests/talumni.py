@@ -28,7 +28,7 @@ async def run():
             else:j={"query":{"pages":[]}}
             await route.fulfill(json=j,headers={"access-control-allow-origin":"*"})
         await pg.route("**/query.wikidata.org/**",wd);await pg.route("**/*.wikipedia.org/**",wp)
-        await pg.goto(URL);await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]")
+        await pg.goto(URL);await pg.click("[data-ob=name]");
         await pg.click("[data-mode=plan]");await pg.wait_for_timeout(200)
         # rasmiy roʻyxati yoʻq universitet (oxirgilaridan biri); tarmoq javobi soxta, shuning uchun qaysi biri muhim emas
         await pg.evaluate("openSheet(400)");await pg.wait_for_selector(".alum li",timeout=8000)

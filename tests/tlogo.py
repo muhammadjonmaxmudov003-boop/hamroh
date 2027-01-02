@@ -1,4 +1,5 @@
 # universitet logolari va «ustiga bosilsa maʼlumot» (tarmoq javoblari soxta)
+from kirish import yol
 import asyncio,json,pathlib,base64,re,urllib.parse
 from playwright.async_api import async_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[1];URL=(ROOT/"index.html").as_uri()
@@ -29,7 +30,7 @@ async def run():
                 await pg.click("#usClose");await pg.wait_for_timeout(250)
             await pg.goto(URL)
             await pg.evaluate("l=>{localStorage.clear();localStorage.setItem('hamroh.lang',l)}",lang);await pg.reload();await pg.wait_for_timeout(300)
-            await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]")
+            await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
             await pg.click("[data-lv=bak]") if await pg.locator("[data-lv=bak]").count() else None
             state=dict(user=dict(name="Ali",surname="Valiyev",cc=21,ccs=[21],mode="plan"),prof=dict(cur="sch",home=57,edu="s11",gs="100",gv="86",et="ielts",es="6",mj="ee"),
                 apps=[dict(uni="Politecnico di Torino",uid=None,prog="",st=0,dl="",fee="",portal="",note=""),dict(uni="Mening maktabim",prog="",st=0,dl="",fee="",portal="",note="")])
@@ -73,8 +74,8 @@ async def run():
             ck(W("no sideways scroll"),await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
             # kirishdagi tanlash roʻyxati
             await pg.evaluate("l=>{localStorage.clear();localStorage.setItem('hamroh.lang',l)}",lang);await pg.reload();await pg.wait_for_timeout(300)
-            await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]")
-            await pg.click("[data-lv=sch]");await pg.click("[data-gr='11']");await pg.click("[data-cty='21']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]");await pg.wait_for_timeout(900)
+            await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]")
+            await pg.click("[data-lv=sch]");await pg.click("[data-gr='11']");await yol(pg);await pg.click("[data-cty='21']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=yes]");await pg.wait_for_timeout(900)
             row=pg.locator("#v-onb .chk:visible").first
             await row.locator(".ui-i").click();await pg.wait_for_timeout(500)
             ck(W("pick info opens"),await sheet.is_visible());await shut()

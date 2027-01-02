@@ -40,7 +40,7 @@ async def run():
                         if view=="docs": await pg.locator("#docSeg button").nth(t).click()
                         await look(f"{view}{t}")
                         if view=="home":
-                            ws=await pg.evaluate("['homeScene','nextCard','pathCard','tripBtn'].map(i=>document.getElementById(i)).filter(e=>e&&e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().width))")
+                            ws=await pg.evaluate("['homeHead','nextCard','pathCard','tripBtn'].map(i=>document.getElementById(i)).filter(e=>e&&e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().width))")
                             if ws and (min(ws)<600 or max(ws)-min(ws)>40): bad.setdefault("home blocks have different widths",f"{w} {label} {ws}")
                         # open the expandable things one at a time
                         sel=".view.on summary, .view.on .ach[aria-expanded=false]"

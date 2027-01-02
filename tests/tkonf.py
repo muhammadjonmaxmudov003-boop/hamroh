@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.goto(U);pg.evaluate("l=>localStorage.setItem('hamroh.lang',l)",lang);pg.reload()
     conf=lambda:json.loads(pg.evaluate("localStorage.getItem('hamroh.v2')")).get("conf",[])
-    pg.fill("#oName","Ali");pg.click("[data-ob=name]");pg.click("[data-purp=conf]")
+    pg.click("[data-ob=name]");pg.click("[data-purp=conf]")
     # kirishda aynan uchta boʻlim, roʻyxat esa boʻlim ichida
     assert pg.eval_on_selector_all("#v-trip .choice","e=>e.map(x=>x.dataset.id)")==["full","part","self"] and pg.locator(".cfc").count()==0
     ids=lambda:pg.eval_on_selector_all(".cfc [data-cf=add]","e=>e.map(b=>b.dataset.id)")

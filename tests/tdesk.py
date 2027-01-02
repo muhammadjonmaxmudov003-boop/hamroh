@@ -1,3 +1,4 @@
+from kirish import yol
 import os
 import asyncio,sys
 from playwright.async_api import async_playwright
@@ -10,7 +11,7 @@ async def run():
       pg=await b.new_page(viewport={"width":w,"height":hgt},is_mobile=mob,has_touch=mob);pg.on("pageerror",lambda e:errs.append(str(e)))
       await pg.goto(U);await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{lang}')");await pg.goto(U)
       if w==1440 and lang=="uz": await pg.screenshot(path=f"/tmp/d_onb.png")
-      await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']")
+      await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr=\'11\']");await yol(pg)
       if w==390: await pg.screenshot(path=f"/tmp/m_cty.png")
       await pg.click(f"[data-cty='{cty}']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]")
       await pg.evaluate("location.hash='#home'");await pg.wait_for_timeout(300)
