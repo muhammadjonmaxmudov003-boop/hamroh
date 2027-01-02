@@ -1,5 +1,6 @@
 # Ulashilgan xat: serverga yuborilmaydi, keshda qolmaydi, ekrandan chiqqach qaytmaydi.
 # Yakuniy kartochka uch tilda tarjima qilingan.
+from kirish import yol
 import asyncio,functools,http.server,os,threading
 from playwright.async_api import async_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
@@ -13,7 +14,7 @@ U=f"http://127.0.0.1:{srv.server_port}/"
 CACHED="caches.keys().then(ks=>Promise.all(ks.map(k=>caches.open(k).then(c=>c.keys())))).then(a=>a.flat().map(q=>q.url))"
 async def enter(pg,lang):
   await pg.goto(U);await pg.evaluate(f"localStorage.clear();localStorage.setItem('hamroh.lang','{lang}')");await pg.goto(U)
-  await pg.fill("#oName","Ali");await pg.click("[data-ob=name]");await pg.click("[data-purp=study]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr='11']")
+  await pg.click("[data-ob=name]");await pg.click("[data-mode=plan]");await pg.click("[data-lv=sch]");await pg.click("[data-gr='11']");await yol(pg)
   await pg.click("[data-cty='21']");await pg.click("[data-ob=cnext]");await pg.click("[data-ob=no]")
 async def run():
   async with async_playwright() as p:
